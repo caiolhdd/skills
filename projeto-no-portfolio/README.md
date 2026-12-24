@@ -10,6 +10,7 @@ Inclui, tira ou atualiza um projeto no seu site, só com o que dá para conferir
 ## O que você recebe
 
 - Telas do projeto no computador e no celular
+- Mensagem para pedir a autorização, se ainda não houver
 - Texto que só serve para aquele projeto
 - Publicação depois do seu ok
 

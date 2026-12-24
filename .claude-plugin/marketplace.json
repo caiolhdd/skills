@@ -1,6 +1,6 @@
 {
   "name": "caio",
-  "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude.",
+  "description": "Skills em português para achar clientes, criar carrosséis, reels, vídeos e páginas, e fechar com orçamento e contrato.",
   "owner": {
     "name": "Caio"
   },
@@ -8,7 +8,7 @@
     {
       "name": "skills-do-caio",
       "source": "./",
-      "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude."
+      "description": "Skills em português para achar clientes, criar carrosséis, reels, vídeos e páginas, e fechar com orçamento e contrato."
     }
   ]
 }

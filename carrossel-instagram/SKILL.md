@@ -56,5 +56,6 @@ Olhe todas em tamanho de celular. O texto tem que ser lido sem ampliar, e nada i
 ## Entregar
 
 - Imagens soltas, na ordem, e a legenda num bloco só, pronta para copiar.
+- Se o pedido leva a um link, use um por peça (`?utm_source=instagram&utm_content=nome-da-peca`), para saber de qual post veio a conversa.
 - Pessoa em foto só com autorização dela.
 - Publique só com o ok para aquele post. Mudou algo depois do ok, peça de novo.

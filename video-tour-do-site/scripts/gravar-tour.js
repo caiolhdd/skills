@@ -1,5 +1,5 @@
 // Grava um tour de um site no computador, com cursor visível. Uso: node gravar-tour.js roteiro.json saida.mp4
-// roteiro.json: { "url": "https://...", "passos": [{ "acao": "...", ... }] }
+// roteiro.json: { "url": "https://...", "tela": { "largura": 1920, "altura": 1080 }, "passos": [{ "acao": "...", ... }] }
 const { abrirNavegador } = require('./navegador.js');
 const { execFileSync } = require('node:child_process');
 const { mkdtempSync, readFileSync, writeFileSync, rmSync } = require('node:fs');
@@ -7,18 +7,23 @@ const { tmpdir } = require('node:os');
 const { join, resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const TELA = { width: 1440, height: 900 };
 const QUADROS_POR_SEGUNDO = 30;
 const [arquivoDoRoteiro, saida] = process.argv.slice(2);
 if (!arquivoDoRoteiro || !saida) throw new Error('Uso: node gravar-tour.js roteiro.json saida.mp4');
 const roteiro = JSON.parse(readFileSync(arquivoDoRoteiro, 'utf8'));
+const { largura = 1440, altura = 900 } = roteiro.tela ?? {};
+// O H.264 só aceita medidas pares.
+if (![largura, altura].every((n) => Number.isInteger(n) && n > 0 && n % 2 === 0)) throw new Error('tela: largura e altura precisam ser números pares');
+const TELA = { width: largura, height: altura };
+const CENTRO = { x: largura / 2, y: altura / 2 };
 
-function cursorNaPagina() {
+function cursorNaPagina(centro) {
   if (window !== window.top) return;
   const criar = () => {
     const c = document.createElement('div');
     c.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M4 2l15 12-7 1 4 7-3 1-4-7-5 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
-    c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transform:translate(720px,450px)';
+    c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none';
+    c.style.transform = `translate(${centro.x}px,${centro.y}px)`;
     document.documentElement.append(c);
     addEventListener('mousemove', (e) => (c.style.transform = `translate(${e.clientX - 5}px,${e.clientY - 3}px)`), true);
   };
@@ -30,7 +35,7 @@ function cursorNaPagina() {
   const pasta = mkdtempSync(join(tmpdir(), 'tour-'));
   const navegador = await abrirNavegador();
   const contexto = await navegador.newContext({ viewport: TELA, locale: 'pt-BR' });
-  await contexto.addInitScript(cursorNaPagina);
+  await contexto.addInitScript(cursorNaPagina, CENTRO);
   const pagina = await contexto.newPage();
   pagina.setDefaultTimeout(10_000);
   // Endereço sem https:// é um arquivo ao lado do roteiro.
@@ -46,7 +51,7 @@ function cursorNaPagina() {
     cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
   });
   // O cursor já começa no lugar: o primeiro quadro vira a miniatura do vídeo.
-  await pagina.mouse.move(720, 450);
+  await pagina.mouse.move(CENTRO.x, CENTRO.y);
   await pagina.waitForTimeout(200);
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: TELA.width, maxHeight: TELA.height });
 
@@ -70,9 +75,11 @@ function cursorNaPagina() {
   const ACOES = {
     esperar: (p) => pagina.waitForTimeout(p.ms),
     rolar: (p) => rolar(p.px, p.ms ?? 1500),
+    topo: async (p) => rolar(-(await pagina.evaluate(() => scrollY)), p.ms ?? 1500),
     mostrar: (p) => irAte(pagina.locator(p.seletor).first()),
     clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await pagina.waitForTimeout(300); await a.click(); },
     digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
+    escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.selectOption(p.opcao); },
   };
   for (const [i, passo] of roteiro.passos.entries()) {
     if (!Object.hasOwn(ACOES, passo.acao)) throw new Error(`Passo ${i + 1}: ação desconhecida "${passo.acao}"`);
