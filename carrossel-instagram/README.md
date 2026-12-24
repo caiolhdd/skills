@@ -2,7 +2,22 @@
 
 Transforma material real em carrossel ou stories com texto que vende. Você aprova primeiro o texto, depois uma tela, e só então saem as outras.
 
-![Três telas de uma padaria fictícia](exemplo/previa.jpg)
+![Carrossel de seis telas de uma padaria fictícia](exemplo/previa.jpg)
+
+## O mesmo pedido, sem e com a skill
+
+> Crie um carrossel de Instagram para a minha padaria, a Fornada da Vila, com estas fotos. Eu faço pão de fermentação natural em casa e quero encomendas pelo direct. Falo com quem mora no bairro. Pode fazer tudo de uma vez, com a opção que você recomendar.
+
+![Carrossel sem a skill em cima e com a skill embaixo](exemplo/antes-depois.jpg)
+
+| | Sem a skill | Com a skill |
+| --- | --- | --- |
+| **Foto** | Divide a tela com um bloco de cor em quatro das seis | Ocupa a tela inteira |
+| **Capa** | “Pão de verdade”, sem dizer qual | Diz o que é: fermentação natural, no seu bairro |
+| **Como pedir** | Três informações para a pessoa mandar | Três passos e uma palavra: mande “PÃO” |
+| **Última tela** | Fundo liso, sem foto | O pão, o serviço e um pedido só |
+
+Rodei uma vez cada, com o mesmo modelo e as mesmas fotos, sem retoque. O pedido dispensou as pausas; no uso normal, a skill mostra o texto e uma tela para você aprovar antes de fazer o resto.
 
 ## Peça assim
 

@@ -1,14 +1,22 @@
-# Skills do Caio
+# Skills to sell your services
 
 [Português](README.md) · English
 
 Claude skills for creating content and selling your services: Instagram carousels, reels, narration, videos and quotes. **The instructions and default output are in Brazilian Portuguese**; you can ask for another language in your request.
 
-![Reel, carousel and website tour made with these skills](.github/midia/capa.gif)
+[![Carousel for a bakery, made with the skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
 
-*Samples use fictional companies. [Watch the reel with sound](reel-de-portfolio/exemplo/reel.mp4).*
+*Five photos and one request became these six slides. The bakery is fictional.*
 
 A skill is a playbook Claude reads before working. These tell it what to ask first, when to stop for your approval, and what to check before delivering.
+
+## Same request, without and with the skill
+
+![Without the skill on top, with the skill below](carrossel-instagram/exemplo/antes-depois.jpg)
+
+Same model, same photos, one attempt each.
+
+More samples, with sound: [service reel](reel-de-servico/exemplo/video.mp4), [children's animation](video-animado-infantil/exemplo/video.mp4) and [portfolio reel](reel-de-portfolio/exemplo/reel.mp4).
 
 ## Skills
 

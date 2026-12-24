@@ -1,16 +1,33 @@
-# Skills do Caio
+# Skills para vender o seu serviço
 
 Português · [English](README.en.md)
 
-Skills em português para o Claude criar conteúdo e vender o seu serviço: carrossel, reels, narração, vídeos e orçamento.
+Dez skills em português para o Claude criar carrossel, reels, narração, vídeos e orçamento com o material que você já tem. Feitas pelo [Caio](https://github.com/caiolhdd), a partir do que ele usa no dia a dia.
 
-![Reel, carrossel e tour de site feitos com as skills](.github/midia/capa.gif)
+[![Carrossel de uma padaria feito com a skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
 
-*Exemplos com empresas fictícias. [Assista ao reel com som](reel-de-portfolio/exemplo/reel.mp4).*
+*Cinco fotos e um pedido viraram estas seis telas. A padaria é fictícia.*
 
-Uma skill é um roteiro que o Claude lê antes de trabalhar. As minhas dizem o que perguntar antes de começar, quando parar para você aprovar e o que conferir antes de entregar. É isso que evita refazer.
+## Comece em 1 minuto
 
-**[Instalar](#instalar)** · [As skills](#as-skills) · [Testes](#testes) · [Novidades](CHANGELOG.md)
+Funciona no computador e no celular, sem chave e sem programa para instalar.
+
+1. No Claude, ligue a **execução de código** em [Configurações › Capacidades](https://claude.ai/settings/capabilities).
+2. Abra [claude.ai/customize/plugins](https://claude.ai/customize/plugins), toque em **Adicionar › Adicionar marketplace** e digite `caiolhdd/skills`.
+3. Adicione o plugin **skills-do-caio**.
+4. Numa conversa nova, anexe algumas fotos do seu trabalho e peça:
+
+> Crie um carrossel com estas fotos. Meu negócio é [o quê], falo com [quem] e quero que a pessoa [mande mensagem].
+
+As skills ficam na sua conta: você adiciona no navegador e elas aparecem também no app do celular. Usa Claude Code, Codex ou Cursor? Veja [outras formas de instalar](#instalar).
+
+## O mesmo pedido, sem e com a skill
+
+[![Carrossel sem a skill em cima e com a skill embaixo](carrossel-instagram/exemplo/antes-depois.jpg)](carrossel-instagram/#o-mesmo-pedido-sem-e-com-a-skill)
+
+Mesmo modelo, mesmas fotos, uma tentativa cada. Com a skill, a foto ocupa a tela, a capa diz o que está à venda e o fim tem um pedido só. [Veja o pedido e a comparação](carrossel-instagram/#o-mesmo-pedido-sem-e-com-a-skill).
+
+O maior ganho não aparece na imagem: a skill pergunta o que falta antes de começar e mostra o texto e uma tela para você aprovar. É isso que evita refazer.
 
 ## As skills
 
@@ -36,19 +53,18 @@ Saíram de trabalhos meus e podem servir para você.
 | [**projeto-no-portfolio**](projeto-no-portfolio/) | Projeto novo no portfólio do seu site | Claude Code |
 | [**dominio-na-vercel**](dominio-na-vercel/) | Domínio próprio ligado a um projeto | Celular ou computador |
 
+## Mais exemplos
+
+| Reel de serviço | Animação | Reel de portfólio, carrossel e tour |
+| --- | --- | --- |
+| [![Reel de uma padaria](reel-de-servico/exemplo/previa.jpg)](reel-de-servico/exemplo/video.mp4) | [![Nina e o girassol](video-animado-infantil/exemplo/previa.gif)](video-animado-infantil/exemplo/video.mp4) | [![Reel, carrossel e tour](.github/midia/capa.gif)](reel-de-portfolio/exemplo/reel.mp4) |
+| [Assista com som](reel-de-servico/exemplo/video.mp4) | [Assista com som](video-animado-infantil/exemplo/video.mp4) | [Assista com som](reel-de-portfolio/exemplo/reel.mp4) |
+
+*Todas as empresas são fictícias.*
+
 ## Instalar
 
-### Computador e celular, pelo Claude
-
-Este caminho instala todas de uma vez e vale para a sua conta: você adiciona pelo navegador ou pelo app de computador, e elas aparecem também no app do celular.
-
-1. Em [Configurações › Capacidades](https://claude.ai/settings/capabilities), ligue a **execução de código e criação de arquivos**.
-2. Abra [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
-3. Toque em **Adicionar** e depois em **Adicionar marketplace**.
-4. Digite `caiolhdd/skills` e adicione o plugin **skills-do-caio**.
-5. Numa conversa nova, peça: “crie um carrossel com estas fotos”.
-
-Os nomes dos menus podem mudar um pouco conforme a versão do app.
+O caminho pelo Claude está em [Comece em 1 minuto](#comece-em-1-minuto). Os nomes dos menus podem mudar um pouco conforme a versão do app.
 
 ### Claude Code
 
@@ -77,7 +93,7 @@ cp -r skills/carrossel-instagram ~/.claude/skills/
 
 ## Preparar o computador
 
-As skills de imagem, vídeo e PDF usam programas gratuitos. Se faltar algum, o script diz qual é.
+Só para quem usa Claude Code ou outro agente no próprio computador. As skills de imagem, vídeo e PDF usam programas gratuitos. Se faltar algum, o script diz qual é.
 
 | Programa | Para quê | Como instalar |
 | --- | --- | --- |
@@ -134,6 +150,6 @@ Achou um erro ou tem uma ideia? [Abra uma issue](https://github.com/caiolhdd/ski
 
 ## Licença
 
-[MIT](LICENSE): use, mude e compartilhe. As fontes incluídas (Archivo, Cinzel, EB Garamond, Montserrat, Playfair Display e Poppins) seguem a [SIL Open Font License](https://openfontlicense.org).
+[MIT](LICENSE): use, mude e compartilhe. As fontes incluídas (Archivo, Baloo 2, Cinzel, EB Garamond, Montserrat, Playfair Display e Poppins) seguem a [SIL Open Font License](https://openfontlicense.org). As fotos dos exemplos são [CC0](carrossel-instagram/exemplo/fotos/CREDITOS.md).
 
 Feito por [Caio](https://github.com/caiolhdd).

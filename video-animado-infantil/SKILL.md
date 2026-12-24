@@ -34,7 +34,8 @@ Quando ele pedir "um para eu ver", entregue um. Fazer todos gasta tempo e tokens
 ## Produzir
 
 - Personagens e cenários próprios, em vetor, numa biblioteca reaproveitada em todas as cenas. Nada de foto ou pintura da internet sem pedido.
-- A cena é função do tempo (`quadro(t)`), para tirar qualquer quadro sem renderizar tudo.
+- Parta de `exemplo/cena.html` e `exemplo/personagens.js`. A cena define `window.cena` (tamanho e duração) e `window.quadro(t)`, que desenha qualquer instante.
+- Confira com `node scripts/gravar-cena.js --quadros 1,4,8 cena.html quadros.jpg`. Depois grave com `node scripts/gravar-cena.js cena.html video.mp4 [audio]`. O caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`.
 - Mostre a ação em vez de escrevê-la. Texto na tela só quando a criança precisa ler.
 - No telão, letra grande o bastante para o fundo da sala.
 - Voz: use a skill `narracao-elevenlabs`, se estiver instalada. Mande amostras de duas opções com a mesma frase. Depois sincronize pelo tempo de cada palavra.

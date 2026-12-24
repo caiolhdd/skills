@@ -16,9 +16,21 @@ async function exportar(html, pasta) {
     for (const [i, tela] of telas.entries()) {
       const { width, height } = await tela.boundingBox();
       if (width !== 1080 || ![1350, 1920].includes(height)) throw new Error(`Tela ${i + 1} tem ${width}×${height}; use 1080×1350 ou 1080×1920`);
-      const estoura = await tela.evaluate((t) => t.scrollWidth > t.clientWidth || t.scrollHeight > t.clientHeight);
-      if (estoura) throw new Error(`Tela ${i + 1}: conteúdo passa da borda`);
-      await tela.screenshot({ path: join(pasta, `tela-${i + 1}.jpg`), type: 'jpeg', quality: 93 });
+      // Só o texto é conferido: foto e enfeite podem passar da borda, que corta de propósito.
+      const cortado = await tela.evaluate((t) => {
+        const borda = t.getBoundingClientRect();
+        const nos = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+        const trecho = document.createRange();
+        while (nos.nextNode()) {
+          if (!nos.currentNode.data.trim()) continue;
+          trecho.selectNodeContents(nos.currentNode);
+          const r = trecho.getBoundingClientRect();
+          if (r.width && (r.left < borda.left || r.right > borda.right || r.top < borda.top || r.bottom > borda.bottom)) return nos.currentNode.data.trim();
+        }
+        return null;
+      });
+      if (cortado) throw new Error(`Tela ${i + 1}: o texto "${cortado}" passa da borda`);
+      await tela.screenshot({ path: join(pasta, `${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 93 });
     }
     console.log(`${telas.length} telas em ${pasta}`);
   } finally {

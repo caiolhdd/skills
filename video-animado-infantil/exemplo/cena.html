@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>O girassol da Nina (exemplo)</title>
+<style>
+  @font-face { font-family: Baloo; src: url(baloo-2.woff2); font-weight: 400 800; }
+  body { margin: 0; overflow: hidden; background: #bfe8f7; }
+  svg { display: block; width: 1920px; height: 1080px; }
+  .letra { font: 800 132px Baloo, sans-serif; text-anchor: middle; fill: #fff; stroke: #d5402f; stroke-width: 22px; stroke-linejoin: round; paint-order: stroke; }
+</style>
+<svg id="palco" viewBox="0 0 1920 1080"></svg>
+<script src="personagens.js"></script>
+<script>
+  window.cena = { largura: 1920, altura: 1080, duracao: 13 };
+  const FRASE = 'Feliz aniversário, Nina!';
+  const CHAO = 900, FLOR = 1300;
+
+  // Curvas: tudo depende só de t, por isso qualquer quadro sai sozinho.
+  const parte = (t, de, ate) => Math.min(1, Math.max(0, (t - de) / (ate - de)));
+  const suave = (x) => x * x * (3 - 2 * x);
+  const mola = (x) => (x >= 1 ? 1 : 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2);
+  const mistura = (a, b, x) => a + (b - a) * x;
+  const piscar = (t) => (t % 3.1 > 2.95 ? 0 : 1);
+  const largura = document.createElement('canvas').getContext('2d');
+
+  function cenario(t) {
+    const raios = Array.from({ length: 12 }, (_, i) => `<rect x="-9" y="-158" width="18" height="46" rx="9" transform="rotate(${i * 30 + t * 9})"/>`).join('');
+    const nuvem = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle r="52"/><circle cx="62" cy="-22" r="64"/><circle cx="132" r="50"/><rect x="-10" y="4" width="150" height="48" rx="24"/></g>`;
+    const flores = [[120, 960, '#ff8fa3'], [330, 1020, '#fff'], [560, 985, '#ffd84d'], [860, 1040, '#ff8fa3'], [1420, 1000, '#fff'], [1610, 965, '#ffd84d'], [1800, 1035, '#ff8fa3']]
+      .map(([x, y, cor], i) => `<g transform="translate(${x} ${y}) rotate(${Math.sin(t * 1.6 + i) * 6})"><path d="M0 0v-34" stroke="#3b8f3f" stroke-width="7"/>${[0, 72, 144, 216, 288].map((a) => `<circle cx="0" cy="-12" r="10" fill="${cor}" transform="translate(0 -40) rotate(${a})"/>`).join('')}<circle cy="-40" r="8" fill="#f39a1f"/></g>`).join('');
+    return `<rect x="-200" y="-200" width="2320" height="1500" fill="#bfe8f7"/>
+      <g transform="translate(1660 190)" fill="#ffd54a">${raios}<circle r="92"/></g>
+      ${nuvem(230 + t * 9, 210, 1)}${nuvem(1080 + t * 6, 130, 0.72)}
+      <path d="M-200 800Q240 560 760 770T1500 690T2140 780V1300H-200z" fill="#9bd68a"/>
+      <path d="M-200 ${CHAO - 40}Q500 ${CHAO - 110} 1100 ${CHAO - 50}T2140 ${CHAO - 70}V1300H-200z" fill="#6bbf5e"/>${flores}`;
+  }
+
+  function regador(t, vira) {
+    const agua = parte(t, 4.1, 4.3) * (1 - parte(t, 6.2, 6.4));
+    const gotas = agua && Array.from({ length: 16 }, (_, i) => { const q = (t * 1.7 + i / 16) % 1; return `<ellipse cx="${FLOR - 52 + (i % 4) * 20 + q * 16}" cy="${mistura(CHAO - 190, CHAO - 12, q * q)}" rx="6" ry="11" fill="#3d9be0" opacity="${agua}"/>`; }).join('');
+    const corpo = `<g transform="translate(46 -128) rotate(${mistura(0, 82, vira)})"><path d="M-6 0q30-46 62 0" fill="none" stroke="#1d5fa3" stroke-width="11"/><path d="M-22 0h88l-8 84h-72z" fill="#2f7fd1"/><path d="M62 62l66-58" stroke="#2f7fd1" stroke-width="18"/><path d="M112-16l34 38" stroke="#1d5fa3" stroke-width="15" stroke-linecap="round"/></g>`;
+    return { corpo, gotas: gotas || '' };
+  }
+
+  function frase(t) {
+    largura.font = '800 132px Baloo';
+    const total = largura.measureText(FRASE).width;
+    return [...FRASE].map((letra, i) => {
+      const x = 960 - total / 2 + largura.measureText(FRASE.slice(0, i)).width + largura.measureText(letra).width / 2;
+      const y = 250 + ((x - 960) / 900) ** 2 * 70 + Math.sin(t * 3 + i * 0.5) * 5;
+      return `<text class="letra" transform="translate(${x} ${y}) scale(${Math.max(0.001, mola(parte(t, 8.7 + i * 0.05, 9.15 + i * 0.05)))})">${letra}</text>`;
+    }).join('');
+  }
+
+  window.quadro = (t) => {
+    const anda = parte(t, 0, 3.1), andando = 1 - parte(t, 2.9, 3.2);
+    const festa = parte(t, 8.1, 8.3);
+    const pulo = (fase) => festa * Math.abs(Math.sin((t - 8.1) * 4.2 + fase)) * 78;
+    const vira = suave(parte(t, 3.5, 4.1)) * (1 - suave(parte(t, 6.3, 6.8)));
+    const { corpo, gotas } = regador(t, vira);
+    const guardou = parte(t, 7.7, 8); // larga o regador no chão antes de comemorar
+    const comemora = Math.sin(t * 9) * 14 * festa;
+    const zoom = 1 + 0.32 * suave(parte(t, 3.1, 4.4)) * (1 - suave(parte(t, 7.5, 8.6)));
+    const xNina = mistura(-160, 950, anda), xCao = mistura(-560, 610, parte(t, 0, 3.3)), andaCao = 1 - parte(t, 3.1, 3.4);
+    const petalas = Array.from({ length: 34 }, (_, i) => {
+      const q = t - 8.3 - (i % 9) * 0.22; if (q < 0) return '';
+      return `<ellipse cx="${(i * 283) % 1920 + Math.sin(q * 2 + i) * 40}" cy="${-30 + q * (190 + (i % 5) * 34)}" rx="15" ry="9" fill="${['#ff8fa3', '#ffc928', '#fff', '#5bb8ee'][i % 4]}" transform="rotate(${q * 90 + i * 40} ${(i * 283) % 1920} ${-30 + q * 200})"/>`;
+    }).join('');
+    document.getElementById('palco').innerHTML = `
+      <g transform="translate(${1080 * (1 - zoom)} ${700 * (1 - zoom)}) scale(${zoom})">${cenario(t)}
+        <ellipse cx="${FLOR}" cy="${CHAO + 4}" rx="74" ry="20" fill="#7b4a2a"/>
+        <g transform="translate(${FLOR} ${CHAO}) rotate(${Math.sin(t * 2.2) * 2 + Math.sin((t - 8.1) * 8.4) * 5 * festa})">${girassol({ altura: mistura(34, 400, mola(parte(t, 5, 7.3)) ), abertura: mola(parte(t, 7.1, 8)), giro: t * 6, piscada: piscar(t + 1) })}</g>
+        <ellipse cx="${xCao}" cy="${CHAO + 34}" rx="110" ry="14" fill="#4f9f47" opacity=".6"/><ellipse cx="${xNina}" cy="${CHAO + 24}" rx="88" ry="14" fill="#4f9f47" opacity=".6"/>
+        <g transform="translate(${xCao} ${CHAO + 34 - pulo(1) - andando * Math.abs(Math.sin(t * 9)) * 8})">${cachorro({ passo: t * 11, amp: 26 * andaCao, rabo: Math.sin(t * (festa ? 22 : 12)) * 18, orelha: Math.sin(t * 9) * 8 * Math.max(andaCao, festa), lingua: t > 3.3 })}</g>
+        ${guardou >= 1 ? `<g transform="translate(790 ${CHAO + 20})"><path d="M-22-84h88l-8 84h-72z" fill="#2f7fd1"/><path d="M-6-84q30-46 62 0" fill="none" stroke="#1d5fa3" stroke-width="11"/><path d="M62-22l66-58" stroke="#2f7fd1" stroke-width="18"/><path d="M112-100l34 38" stroke="#1d5fa3" stroke-width="15" stroke-linecap="round"/></g>` : ''}
+        <g transform="translate(${xNina} ${CHAO + 24 - pulo(0) - andando * Math.abs(Math.sin(t * 7)) * 10})">${menina({ passo: t * 7, amp: 24 * andando, bracoEsq: mistura(12 - Math.sin(t * 7) * 20 * andando, 128 + comemora, festa), bracoDir: mistura(mistura(-10, -72, vira), -128 - comemora, festa), piscada: piscar(t), boca: Math.max(festa, 0.3 * parte(t, 5.2, 5.6)), objeto: guardou >= 1 ? '' : corpo })}</g>
+        ${gotas}</g>
+      ${petalas}${t > 8.7 ? frase(t) : ''}`;
+  };
+</script>
+</html>

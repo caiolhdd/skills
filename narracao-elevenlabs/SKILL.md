@@ -33,7 +33,7 @@ Quem guarda a chave é a pessoa: nunca peça a chave na conversa, não a escreva
 
 ## 2. Escolher a voz, e parar
 
-1. `python3 scripts/narrar.py vozes --busca feminina` lista as vozes da conta.
+1. `python3 scripts/narrar.py vozes --busca "feminina brasileira"` lista as vozes da conta.
 2. `python3 scripts/narrar.py amostras amostras/ --vozes ID1,ID2 --texto "Primeira frase do texto"` grava a mesma frase em cada uma.
 
 Mande duas ou três amostras, com uma recomendada, e espere a escolha. Voz clonada só com autorização de quem é o dono dela.

@@ -1,5 +1,13 @@
 # Novidades
 
+## 1.2.0 (24/12/2026)
+
+- A página abre com o carrossel, um começo em 1 minuto e o mesmo pedido feito sem e com a skill.
+- **reel-de-servico**: exemplo com som e um modelo de reel feito de fotos.
+- **video-animado-infantil**: exemplo com som, personagens prontos para reaproveitar e um script que grava a cena.
+- **carrossel-instagram**: exemplo com fotos reais; aceita “faça tudo de uma vez”; só descreve o que a foto mostra; a exportação não recusa mais foto maior que a tela, e os arquivos saem como `01.jpg`, `02.jpg`.
+- **narracao-elevenlabs**: a busca de vozes agora entende português, como `feminina brasileira`.
+
 ## 1.1.0 (24/12/2026)
 
 Correções que saíram de testar sete skills com pedidos de verdade.

@@ -1,7 +1,7 @@
 """Narração com a ElevenLabs, numa tomada só e com um arquivo por fala. Só usa a biblioteca padrão do Python 3.9+.
 
   python3 narrar.py conta                                     confere a chave e mostra o saldo
-  python3 narrar.py vozes [--busca feminina]                  lista as vozes da conta
+  python3 narrar.py vozes [--busca "feminina brasileira"]     lista as vozes da conta
   python3 narrar.py amostras <pasta> --vozes A,B --texto "…"  a mesma frase em cada voz
   python3 narrar.py gerar <fala.txt|roteiro.json> <pasta> [--voz A]
   python3 narrar.py cortar <audio> <fala.txt|roteiro.json> <pasta>   sem chave: divide um áudio pronto pelas pausas
@@ -127,12 +127,28 @@ def conta(_):
     print(f"Chave ok. Plano {r['tier']}: {r['character_limit'] - r['character_count']} de {r['character_limit']} créditos livres.")
 
 
+# A ElevenLabs descreve as vozes em inglês; aqui a busca também aceita português.
+ROTULOS = {
+    "feminina": "female", "mulher": "female", "masculina": "male", "homem": "male",
+    "jovem": "young", "adulta": "middle_aged", "idosa": "old",
+    "brasileira": "brazilian", "brasileiro": "brazilian", "calma": "calm", "casual": "casual",
+}
+
+
+def combina(palavra, nome, rotulos):
+    rotulo = ROTULOS.get(palavra, palavra)
+    return rotulo in rotulos or palavra in nome.lower()
+
+
 def vozes(args):
+    achou = False
     for v in chamar("/v1/voices")["voices"]:
-        rotulos = ", ".join(str(x) for x in (v.get("labels") or {}).values())
-        linha = f"{v['voice_id']}  {v['name']}  ({rotulos})"
-        if not args.busca or args.busca.lower() in linha.lower():
-            print(linha)
+        rotulos = [str(x).lower() for x in (v.get("labels") or {}).values()]
+        if all(combina(palavra, v["name"], rotulos) for palavra in (args.busca or "").lower().split()):
+            print(f"{v['voice_id']}  {v['name']}  ({', '.join(rotulos)})")
+            achou = True
+    if not achou:
+        print("Nenhuma voz com essa busca. Sem --busca, saem todas.")
 
 
 def amostras(args):

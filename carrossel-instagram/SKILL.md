@@ -18,6 +18,8 @@ A ordem que evita retrabalho é texto, uma tela pronta e só depois o conjunto. 
 
 **O que não for dito, assuma e avise:** de 6 a 7 telas de 1080×1350, foto na tela inteira com texto por cima e legenda com 5 hashtags.
 
+Se a pessoa disser para fazer tudo de uma vez, siga com a opção recomendada sem parar e conte no fim o que você escolheu por ela.
+
 ## 1. Texto, e parar
 
 Mande três ganchos diferentes de verdade, com um recomendado, e o texto de todas as telas do recomendado.
@@ -32,7 +34,9 @@ Mande três ganchos diferentes de verdade, com um recomendado, e o texto de toda
 - O gancho fala da vida de quem lê, não do serviço.
 - A última tela diz o serviço ou o produto por extenso e faz um pedido só.
 - Número, resultado e depoimento só com fonte. Dado técnico solto não vende.
-- Não invente preço, prazo nem garantia.
+- Não invente preço, prazo nem garantia. Sem esses dados, a tela de como pedir diz que eles saem na conversa.
+- Só descreva o que a foto mostra ou a pessoa contou. Nome de arquivo não confirma sabor nem material.
+- Olhe os detalhes da foto antes de escolher: marca, medida ou objeto estranho vira assunto. Mude o corte ou use a favor.
 
 ## 2. Uma tela pronta, e parar
 
@@ -43,7 +47,7 @@ Monte a primeira tela no visual final e mostre. Só siga com o ok.
 
 ## 3. O conjunto
 
-Parta de `exemplo/carrossel.html`. Monte as telas como `<section class="tela">` de 1080×1350 num HTML e rode `node scripts/exportar-telas.js carrossel.html saida/` (Node e Playwright; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`).
+Parta de `exemplo/carrossel.html`, que já tem foto em tela cheia e texto legível por cima. Monte as telas como `<section class="tela">` de 1080×1350 num HTML e rode `node scripts/exportar-telas.js carrossel.html saida/` (Node e Playwright; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`).
 
 Olhe todas em tamanho de celular. O texto tem que ser lido sem ampliar, e nada importante fica nas bordas, porque a miniatura do perfil corta.
 

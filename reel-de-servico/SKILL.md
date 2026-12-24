@@ -50,6 +50,7 @@ O texto tem que vender. "A extratora lava o veludo" só descreve. "Pensando em t
 - Para a voz, use a skill `narracao-elevenlabs`, se estiver instalada.
 - Gere a voz primeiro e monte as cenas pela duração real de cada frase, com uma pausa entre elas.
 - Voz natural, um pouco mais lenta, gravada numa tomada só. Evite voz de locutor de rede social.
+- Reel de fotos: parta de `exemplo/reel.html` e grave com `node scripts/gravar-cena.js reel.html reel.mp4 narracao.mp3` (o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Com `--quadros 0,5,12` antes do arquivo, sai uma folha para conferir. Vídeos: corte e junte com ffmpeg.
 - Corte seco ou movimento de câmera. Efeito que volta à cena anterior parece travamento.
 - Logo sem fundo. Sem caixa colorida atrás de texto, sem lupa, código de cor ou explicação técnica.
 - Confira alguns quadros antes do render final e transcreva o áudio para ver se a fala saiu certa.

@@ -8,9 +8,12 @@ const DESTINOS = {
     'carrossel-instagram/scripts',
     'proposta-comercial-pdf/modelo',
     'reel-de-portfolio/scripts',
+    'reel-de-servico/scripts',
+    'video-animado-infantil/scripts',
     'video-letra-telao/scripts',
     'video-tour-do-site/scripts',
   ],
+  'gravar-cena.js': ['reel-de-servico/scripts', 'video-animado-infantil/scripts'],
   'narrar.py': ['narracao-elevenlabs/scripts', 'reel-de-portfolio/scripts'],
 };
 
