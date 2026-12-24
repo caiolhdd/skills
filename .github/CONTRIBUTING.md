@@ -25,7 +25,7 @@ description: "O que faz. Use em 'frase real', 'outra frase'."
 
 Uma frase com o resultado e o erro que a skill evita.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 ## Fazer
 ## Conferir e entregar
 ```

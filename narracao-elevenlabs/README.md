@@ -2,6 +2,8 @@
 
 Grava narração natural em português com a sua conta da ElevenLabs, divide o áudio por fala e confere se os nomes saíram certos.
 
+[Ouça um exemplo](exemplo/narracao-do-reel.mp3), a narração do reel de portfólio.
+
 ## Peça assim
 
 - “Narre este texto com uma voz feminina.”

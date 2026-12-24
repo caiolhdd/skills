@@ -7,16 +7,16 @@ description: "Cria carrossel ou stories de Instagram com material real e copy qu
 
 A ordem que evita retrabalho é texto, uma tela pronta e só depois o conjunto. Corrigir texto com a arte pronta é fazer duas vezes.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. De quem é o perfil e para quem ele fala.
 2. Material real: fotos do trabalho, telas do produto.
 3. O que a pessoa deve fazer no fim: mensagem, link, salvar, seguir.
 
-**Pergunte junto:** uma peça de que a pessoa gosta e uma de que não gosta. O gosto aparece mais rápido comparando do que descrevendo.
+**Pergunte na mesma mensagem, sem travar o trabalho:** uma peça de que a pessoa gosta e uma de que não gosta. O gosto aparece mais rápido comparando do que descrevendo.
 
-**Se ela não disser:** de 6 a 7 telas de 1080×1350, foto na tela inteira com texto por cima e legenda com 5 hashtags.
+**O que não for dito, assuma e avise:** de 6 a 7 telas de 1080×1350, foto na tela inteira com texto por cima e legenda com 5 hashtags.
 
 ## 1. Texto, e parar
 
@@ -25,11 +25,12 @@ Mande três ganchos diferentes de verdade, com um recomendado, e o texto de toda
 | Tipo | Caminho das telas |
 | --- | --- |
 | **Dor** | A dor em cena, a virada, a solução funcionando, uma lista para salvar, o pedido |
+| **Produto** | O desejo em cena, o que ele tem de só dele, como comprar ou encomendar, o pedido |
 | **Caso** | O valor para o cliente, como era antes, o que mudou, um detalhe só dele, o pedido |
 
 - Uma ideia por tela. Título com até 12 palavras.
 - O gancho fala da vida de quem lê, não do serviço.
-- A última tela diz o serviço por extenso e faz um pedido só.
+- A última tela diz o serviço ou o produto por extenso e faz um pedido só.
 - Número, resultado e depoimento só com fonte. Dado técnico solto não vende.
 - Não invente preço, prazo nem garantia.
 

@@ -9,28 +9,31 @@ Preço errado num PDF enviado custa mais que uma pergunta. Por isso os valores s
 
 ## Escolher o documento
 
-- **Orçamento:** até 2 páginas, objetivo e formal. É o padrão.
-- **Proposta:** quando há mais de uma opção ou é preciso convencer. Usa o visual do cliente e imagens do trabalho.
+- **Orçamento:** até 2 páginas, objetivo e formal, com uma ou mais opções de preço. É o padrão e tem modelo pronto.
+- **Proposta:** quando é preciso convencer. Usa o visual do cliente e imagens do trabalho.
 - **Contrato:** quando o cliente já fechou. Tem partes, obrigações, prazos e saída.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. Cliente e serviço.
 2. Valor de cada opção. Se o texto for ambíguo, repita o que entendeu numa tabela curta e peça o ok.
-3. Parcelas e forma de pagamento.
+3. Parcelas e forma de pagamento. Diga se o parcelamento vale para todas as opções.
+4. Nome da empresa, WhatsApp e o que entra no serviço.
 
-**Só para contrato, trava também:**
-4. Nome completo e CPF ou CNPJ de cada parte. Quem assina pela empresa?
-5. Entrada, prazo de entrega e o que acontece se o cliente sair.
-6. O que muda entre os planos. Dois planos com a mesma lista confundem o cliente.
-7. Comissão: percentual, sobre qual valor e quando é paga.
+**Para contrato, também:**
+5. Nome completo e CPF ou CNPJ de cada parte. Quem assina pela empresa?
+6. Entrada, prazo de entrega e o que acontece se o cliente sair.
+7. O que muda entre os planos. Dois planos com a mesma lista confundem o cliente.
+8. Comissão: percentual, sobre qual valor e quando é paga.
 
-**Se a pessoa não disser, assuma e avise:**
+**O que não for dito, assuma e avise:**
 | O quê | Padrão |
 | --- | --- |
 | Pagamento | Pix ou cartão |
 | Extras | Documento à parte, fora do contrato |
+| Imagem do trabalho | Opcional. Sem ela, o orçamento sai em 1 página |
+| Revisões | Não aparecem. Só entram com confirmação |
 | Prazo | Não aparece. Prazo só entra com confirmação |
 
 ## Orçamento pelo modelo

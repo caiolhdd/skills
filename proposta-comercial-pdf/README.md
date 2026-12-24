@@ -12,7 +12,7 @@ Monta o documento com os valores confirmados antes e as contas feitas por códig
 ## O que você recebe
 
 - Tabela para confirmar valores
-- PDF de até 2 páginas, com a sua marca
+- Orçamento em PDF de até 2 páginas, com a sua marca
 - Rascunho de contrato para um advogado revisar
 
 ## O que precisa

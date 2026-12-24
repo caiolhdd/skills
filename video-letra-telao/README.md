@@ -2,7 +2,7 @@
 
 Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por tela, no tempo da música.
 
-![Uma tela do vídeo de exemplo](exemplo/previa.jpg)
+![Uma tela do vídeo de exemplo](exemplo/previa.gif)
 
 ## Peça assim
 
@@ -25,7 +25,7 @@ Para instalar, veja o [guia na página inicial](../README.md#instalar).
 Nesta pasta:
 
 ```bash
-# ponha um arquivo musica.mp3 na pasta de onde você roda
+# ponha um arquivo musica.mp3 na pasta exemplo
 node scripts/gerar.js exemplo/roteiro.json letra.mp4
 ```
 

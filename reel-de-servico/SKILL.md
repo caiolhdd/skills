@@ -9,18 +9,20 @@ Para mostrar projetos digitais, use `reel-de-portfolio`.
 
 Um bom reel de serviço abre com o trabalho acontecendo, vende uma ideia e termina num pedido. O retrabalho vem de gerar o vídeo antes de aprovar roteiro, quadros e voz.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. Qual cliente.
 2. Os vídeos e as fotos do atendimento, em original. Print e vídeo reenviado perdem qualidade.
 3. O pedido do fim: orçamento por foto, link, visita.
 
-**Pergunte junto:** logo em PNG sem fundo, se alguém pode aparecer e um reel de que a pessoa goste.
+**Pergunte na mesma mensagem, sem travar o trabalho:** logo em PNG sem fundo, se alguém pode aparecer e um reel de que a pessoa goste.
 
-**Se ela não disser:** 1080×1920, de 20 a 23 s, narração em português, sem rosto, WhatsApp no fim.
+**O que não for dito, assuma e avise:** 1080×1920, de 20 a 23 s, narração em português, sem rosto, WhatsApp no fim.
 
-Leia o que já foi anotado sobre o cliente: voz, cores e o que foi reprovado.
+Se houver memória ou arquivos do projeto sobre o cliente, leia antes: voz, cores e o que foi reprovado. Se a pessoa citar uma pasta do Drive e ele estiver conectado, procure lá.
+
+Faltou o "antes"? Não simule: conte o processo e feche no resultado. Se o "depois" está molhado, peça uma foto seca.
 
 ## 1. Analisar as mídias
 
@@ -60,4 +62,4 @@ O texto tem que vender. "A extratora lava o veludo" só descreve. "Pensando em t
 - Voz gerada por IA: diga antes de postar e pergunte se a pessoa quer o rótulo da rede.
 - Publicar só com o ok para aquele post.
 
-Anote o que foi aprovado e o que não foi, com o motivo.
+No fim, diga o que foi aprovado e reprovado, com o motivo, para a pessoa guardar ou para a memória do projeto.

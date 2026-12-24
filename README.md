@@ -1,14 +1,16 @@
 # Skills do Caio
 
-Skills em português para o Claude criar carrosséis, reels, narração, vídeos e propostas. São as que eu uso no dia a dia, prontas para você instalar.
+Português · [English](README.en.md)
+
+Skills em português para o Claude criar conteúdo e vender o seu serviço: carrossel, reels, narração, vídeos e orçamento.
+
+![Reel, carrossel e tour de site feitos com as skills](.github/midia/capa.gif)
+
+*Exemplos com empresas fictícias. [Assista ao reel com som](reel-de-portfolio/exemplo/reel.mp4).*
 
 Uma skill é um roteiro que o Claude lê antes de trabalhar. As minhas dizem o que perguntar antes de começar, quando parar para você aprovar e o que conferir antes de entregar. É isso que evita refazer.
 
-[![Carrossel de uma padaria fictícia](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
-
-[![Reel com dois sites fictícios](reel-de-portfolio/exemplo/previa.jpg)](reel-de-portfolio/)
-
-*Exemplos feitos com as skills. As empresas são fictícias.*
+**[Instalar](#instalar)** · [As skills](#as-skills) · [Testes](#testes) · [Novidades](CHANGELOG.md)
 
 ## As skills
 
@@ -22,8 +24,15 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
 | [**video-tour-do-site**](video-tour-do-site/) | Vídeo de um site em uso no computador | Computador |
 | [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens para crianças | Computador |
-| [**video-letra-telao**](video-letra-telao/) | Letra de música para projetar no telão | Celular ou computador |
 | [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Orçamento, proposta e contrato em PDF | Celular ou computador |
+
+### Extras
+
+Saíram de trabalhos meus e podem servir para você.
+
+| Skill | Para que serve | Onde funciona melhor |
+| --- | --- | --- |
+| [**video-letra-telao**](video-letra-telao/) | Letra de música para projetar no telão | Celular ou computador |
 | [**projeto-no-portfolio**](projeto-no-portfolio/) | Projeto novo no portfólio do seu site | Claude Code |
 | [**dominio-na-vercel**](dominio-na-vercel/) | Domínio próprio ligado a um projeto | Celular ou computador |
 
@@ -108,6 +117,16 @@ O retrabalho quase sempre começa antes da peça. Por isso, toda skill daqui seg
 3. Imagem parada aprovada antes do movimento.
 4. Um item pronto para validar antes de fazer a série.
 5. Nada é publicado ou enviado sem um ok para aquela peça.
+
+## Testes
+
+A pasta [evals](evals/) tem pedidos reais e o comportamento esperado de cada skill: pedir o material antes de criar, confirmar valores antes do PDF, recusar uma chave colada na conversa. Para rodar no Claude Code, na pasta do repositório:
+
+```bash
+claude plugin eval .
+```
+
+A cada envio, o GitHub também confere os links, a estrutura das skills e se não entrou nenhuma chave.
 
 ## Contribuir
 

@@ -2,7 +2,9 @@
 
 Mostra seus projetos digitais funcionando na tela, num vídeo vertical com título, câmera, narração e capa.
 
-![Quadros de um reel com dois sites fictícios](exemplo/previa.jpg)
+![Quadros de um reel com dois sites fictícios](exemplo/previa.gif)
+
+[Assista com som](exemplo/reel.mp4) (19 s, narração feita com a skill [narracao-elevenlabs](../narracao-elevenlabs/)).
 
 ## Peça assim
 

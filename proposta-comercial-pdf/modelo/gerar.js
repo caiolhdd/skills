@@ -72,14 +72,16 @@ function validar(o, pasta) {
   exigir(o.whatsapp?.numero && o.whatsapp.exibicao, "whatsapp (numero e exibicao)");
   if (o.empresa.logo) exigir(fs.existsSync(path.join(pasta, o.empresa.logo)), `o logo ${o.empresa.logo}`);
   exigir(o.titulo && o.objeto, "titulo ou objeto");
-  exigir(o.tela?.imagem && o.tela.legenda, "tela (imagem e legenda)");
+  if (o.tela) {
+    exigir(o.tela.imagem && o.tela.legenda, "imagem ou legenda em tela");
+    exigir(fs.existsSync(path.join(pasta, o.tela.imagem)), `a imagem ${o.tela.imagem}`);
+  }
   exigir(o.servicos?.length, "servicos");
   for (const s of o.servicos) exigir(s.nome && s.valor > 0, "nome ou valor em um serviço");
   exigir(o.escopo?.length, "escopo");
   if (o.dominio) exigir(o.dominio.opcoes.filter((d) => d.incluso).length === 1, "uma (só uma) opção de domínio com incluso");
   const fontes = new Set(FONTES.map(([familia]) => familia));
   for (const f of [o.tema.fonteTitulo, o.tema.fonteTexto]) exigir(fontes.has(f), `a fonte "${f}" em gerar.js`);
-  exigir(fs.existsSync(path.join(pasta, o.tela.imagem)), `a imagem ${o.tela.imagem}`);
 }
 
 function estilos(tema) {
@@ -99,23 +101,27 @@ function montar(o, pasta) {
   const { nome, descricao, logo } = o.empresa;
   const marca = logo ? `<img src="${url(pasta, logo)}" alt="${escapar(nome)}">` : `<b>${escapar(nome)}</b>`;
   const rodape = (n) =>
-    `<div class="rodape"><span>${escapar(descricao ? `${nome}, ${descricao}` : nome)}</span><span>${n} / 2</span></div>`;
+    `<div class="rodape"><span>${escapar(descricao ? `${nome}, ${descricao}` : nome)}</span><span>${n} / ${o.tela ? 2 : 1}</span></div>`;
   const definicoes = (itens) =>
     itens.map((it) => `<div class="item"><h3>${escapar(it.titulo)}</h3><p>${rico(it.texto)}</p></div>`).join("");
 
-  const proposta = `<section class="pg">
+  // Sem imagem, tudo cabe numa página só.
+  const divisao = o.tela
+    ? `${rodape(1)}</section><section class="pg"><div class="topo">${marca}<span>${escapar(o.cliente)}</span></div>`
+    : "";
+  const figura = o.tela
+    ? `<figure class="tela"><img src="${url(pasta, o.tela.imagem)}" alt=""><figcaption>${escapar(o.tela.legenda)}</figcaption></figure>`
+    : "";
+
+  const paginas = `<section class="pg">
     <div class="topo">${marca}<span>${escapar(o.data)}</span></div>
     <h1>${rico(o.titulo)}</h1>
     <p class="cliente"><b>${escapar(o.cliente)}</b>${o.qualificacao ? `<br>${escapar(o.qualificacao)}` : ""}</p>
     <p class="objeto">${rico(o.objeto)}</p>
-    <figure class="tela"><img src="${url(pasta, o.tela.imagem)}" alt=""><figcaption>${escapar(o.tela.legenda)}</figcaption></figure>
+    ${figura}
     <h2>Escopo</h2>
     <div class="lista">${definicoes(o.escopo)}</div>
-    ${rodape(1)}
-  </section>`;
-
-  const valores = `<section class="pg">
-    <div class="topo">${marca}<span>${escapar(o.cliente)}</span></div>
+    ${divisao}
     <h2>Investimento</h2>
     <table><thead><tr><th>Serviço</th>${o.dominio ? "<th>Domínio</th>" : ""}<th>Valor total</th><th>Parcelamento</th></tr></thead>
       <tbody>${linhasDePreco(o)
@@ -125,10 +131,10 @@ function montar(o, pasta) {
     <div class="condicoes">${definicoes(o.condicoes)}</div>
     <h2>Aprovação</h2>
     <p class="objeto">${rico(o.aprovacao)} <a href="https://wa.me/${o.whatsapp.numero}">${escapar(o.whatsapp.exibicao)}</a>.</p>
-    ${rodape(2)}
+    ${rodape(o.tela ? 2 : 1)}
   </section>`;
 
-  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Orçamento, ${escapar(o.cliente)}, ${escapar(nome)}</title><style>${estilos(o.tema)}</style></head><body>${proposta}${valores}</body></html>`;
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Orçamento, ${escapar(o.cliente)}, ${escapar(nome)}</title><style>${estilos(o.tema)}</style></head><body>${paginas}</body></html>`;
 }
 
 async function main() {

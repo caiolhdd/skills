@@ -9,14 +9,14 @@ description: "Cria vídeo de animação com personagens desenhados (Natal, igrej
 
 Para vídeo só com a letra da música, use `video-letra-telao`.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. O roteiro, PDF ou mensagem. Se ele disser "o print" e não houver anexo, peça o arquivo.
 2. Quem fala: narração gerada, gravação que ele vai pôr depois ou sem voz.
 3. Onde vai passar: telão (1920×1080) ou celular (1080×1920).
 
-**Pergunte junto, com sugestão:**
+**Pergunte na mesma mensagem, com uma sugestão em cada:**
 - De que cena até que cena, e quanto tempo no total.
 - Quantas crianças, quantas meninas e quantos meninos. Repita a conta para ele confirmar.
 - Nome de quem recebe e como se pronuncia.

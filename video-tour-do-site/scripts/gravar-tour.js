@@ -45,6 +45,9 @@ function cursorNaPagina() {
     quadros.push({ nome, instante: metadata.timestamp });
     cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
   });
+  // O cursor já começa no lugar: o primeiro quadro vira a miniatura do vídeo.
+  await pagina.mouse.move(720, 450);
+  await pagina.waitForTimeout(200);
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: TELA.width, maxHeight: TELA.height });
 
   const rolar = async (distancia, ms) => {
@@ -71,7 +74,6 @@ function cursorNaPagina() {
     clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await pagina.waitForTimeout(300); await a.click(); },
     digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
   };
-  await pagina.mouse.move(720, 450);
   for (const [i, passo] of roteiro.passos.entries()) {
     if (!Object.hasOwn(ACOES, passo.acao)) throw new Error(`Passo ${i + 1}: ação desconhecida "${passo.acao}"`);
     try { await ACOES[passo.acao](passo); } catch (erro) { throw new Error(`Passo ${i + 1} (${passo.acao} ${passo.seletor ?? ''}): ${erro.message}`); }

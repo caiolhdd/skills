@@ -9,19 +9,19 @@ Voz boa vem de texto escrito para ser ouvido e de uma tomada só. Gravar frase a
 
 O script é `scripts/narrar.py`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`). Precisa de Python 3.9 ou mais novo e, para dividir em falas, do ffmpeg.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. O texto final aprovado. Cada geração gasta créditos da pessoa.
 2. Onde a narração entra: vídeo com cenas, áudio corrido ou mensagem.
 
-**Pergunte junto:** como se pronunciam os nomes próprios e uma voz de que a pessoa goste.
+**Pergunte na mesma mensagem, sem travar o trabalho:** como se pronunciam os nomes próprios e uma voz de que a pessoa goste.
 
-**Se ela não disser:** português do Brasil, voz natural e um pouco mais lenta que a de locutor.
+**O que não for dito, assuma e avise:** português do Brasil, voz natural e um pouco mais lenta que a de locutor.
 
 ## 1. Conferir a chave
 
-Rode `python3 scripts/narrar.py conta`. Se faltar a chave, explique e pare:
+Rode `python3 scripts/narrar.py conta`. Se faltar a chave, ofereça os dois caminhos na mesma mensagem: configurar, como abaixo, ou gerar no site da ElevenLabs (veja "Sem chave ou sem rede"). Já peça também o texto.
 
 1. Criar em https://elevenlabs.io/app/settings/api-keys, com acesso a Text to Speech, Speech to Text e Voices.
 2. Guardar na variável de ambiente `ELEVENLABS_API_KEY`:
@@ -29,7 +29,7 @@ Rode `python3 scripts/narrar.py conta`. Se faltar a chave, explique e pare:
    - **Windows:** `setx ELEVENLABS_API_KEY "..."`, e abrir outro terminal.
    - **Claude Code na nuvem:** nas configurações do ambiente, com `api.elevenlabs.io` liberado na rede.
 
-Nunca peça a chave na conversa, não a escreva em arquivo nem a imprima. Se ela aparecer na conversa, avise que é melhor trocar.
+Quem guarda a chave é a pessoa: nunca peça a chave na conversa, não a escreva em arquivo nem a imprima. Se ela aparecer na conversa, avise que é melhor trocar.
 
 ## 2. Escolher a voz, e parar
 
@@ -56,7 +56,7 @@ Funciona também no celular: entregue o texto pronto para colar no site da Eleve
 
 `python3 scripts/narrar.py cortar audio.mp3 fala.txt voz/`
 
-O corte é pelas pausas mais longas. Ouça ou transcreva cada fala antes de usar.
+O corte é pelas pausas mais longas. Sem chave não há transcrição: peça à pessoa que ouça os nomes próprios.
 
 ## Conferir e entregar
 

@@ -8,7 +8,7 @@ Um orçamento novo é só um `orcamento.json` e as telas do cliente. O visual n�
    O PDF sai na pasta do cliente, com o nome do campo `arquivo`.
 3. Confira as páginas (`pdftoppm -r 60 -png`).
 
-- Sempre 2 páginas, texto formal e objetivo: sem conversa.
+- Com `tela` (imagem e legenda) são 2 páginas; sem ela, 1. Sempre texto formal e objetivo: sem conversa.
   Página 1: objeto, tela e escopo. Página 2: tabela de valores, condições e aprovação.
 - `padrao.json`: o que se repete (cores, fontes e condições). O `orcamento.json`
   troca o que precisar; `tema` aceita só as cores que mudam.

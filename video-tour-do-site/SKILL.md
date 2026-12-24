@@ -7,11 +7,11 @@ description: "Grava vídeo de tour de um site no computador, com cursor, rolagem
 
 O vídeo mostra o site inteiro funcionando na **tela do computador**. Grave a versão de celular só se a pessoa pedir.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:** o link do site, já na versão que o cliente vai ver.
+**Só comece com:** o link do site, já na versão que o cliente vai ver.
 
-**Se a pessoa não disser, assuma:**
+**O que não for dito, assuma e avise:**
 | O quê | Padrão |
 | --- | --- |
 | Tela | Computador, 1440×900 |
@@ -44,7 +44,7 @@ O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O
    - `mostrar` rola até o elemento e leva o cursor. `clicar` e `digitar` fazem isso antes de agir.
    - `pausa` é o tempo parado depois do passo, em ms (padrão 900). Dê mais tempo onde há texto para ler.
 2. Rode `node scripts/gravar-tour.js roteiro.json saida.mp4`. Se um passo falhar, o erro diz qual é.
-3. Tire quadros e olhe: `ffmpeg -i saida.mp4 -vf "fps=1/3,scale=480:-1,tile=4x4" -frames:v 1 quadros.jpg`.
+3. Tire quadros e olhe: `ffmpeg -i saida.mp4 -vf "fps=1/3,scale=480:-1,tile=4x4" -frames:v 1 quadros.jpg`. Em vídeo de até 20 s, use `fps=1`.
 
 ## Conferir antes de entregar
 

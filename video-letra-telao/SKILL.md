@@ -7,13 +7,13 @@ description: "Gera vídeo de letra para telão (fundo preto, letra grande) a par
 
 Um verso por tela, em letra grande, no tempo da música.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. O áudio.
-2. A letra, enviada por quem pede. Não copie de sites de letras, por causa dos direitos autorais.
+2. O título e a letra, enviada por quem pede. Não copie de sites de letras, por causa dos direitos autorais.
 
-**Pergunte junto:** existe uma versão cantada? Playback sem voz obriga a estimar o tempo; com a voz ele fica certo.
+**Pergunte na mesma mensagem, sem travar o trabalho:** existe uma versão cantada? Playback sem voz obriga a estimar o tempo; com a voz ele fica certo.
 
 ## Fazer
 
@@ -31,9 +31,12 @@ Um verso por tela, em letra grande, no tempo da música.
 }
 ```
 
-   `texto` vazio marca trecho instrumental e mostra o próximo verso em cinza.
+   - `audio` é o caminho a partir da pasta do roteiro.
+   - `numero` é opcional e mostra "Música 1" na abertura.
+   - O título fica na tela de 0 s até o primeiro trecho. `texto` vazio marca trecho instrumental e mostra o próximo verso em cinza.
+   - `\n` separa os versos. Cada verso ocupa até duas linhas.
 
-2. Marque os tempos. Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. A tela entra 0,35 s antes do canto.
+2. Marque os tempos. Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. Em `inicio`, ponha o segundo do canto menos 0,35, para a tela entrar um pouco antes.
 3. Rode `node scripts/gerar.js roteiro.json saida.mp4` (Node, Playwright e ffmpeg; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Sai em 1920×1080.
 
 Com várias músicas, entregue uma e espere o ok antes das outras.

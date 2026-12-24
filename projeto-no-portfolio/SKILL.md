@@ -7,17 +7,18 @@ description: "Adiciona, tira ou atualiza um projeto no portfólio de um site e p
 
 O portfólio é prova de venda: só entra projeto entregue e autorizado, descrito pelo que dá para conferir.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. O endereço ou os arquivos do projeto. Abra antes de registrar: endereço digitado de cabeça costuma vir errado. Se não abrir, procure o certo e avise qual usou.
 2. O projeto está entregue, e o cliente autorizou aparecer? Proposta e protótipo não entram.
 
-**Pergunte junto:**
+**Pergunte na mesma mensagem, sem travar o trabalho:**
+- Qual é o site ou repositório do portfólio, se não estiver aberto aqui?
 - A pessoa retratada autorizou a foto? O ok de quem pede não é o dela. Sem isso, mostre marca ou produto. Foto com terceiros fica fora.
 - Ao receber uma lista nova, o que acontece com quem está no site e não foi citado? Pergunte pelo nome antes de tirar.
 
-**Se a pessoa não disser:** a mudança fica pronta, e a publicação espera o ok.
+**O que não for dito, assuma e avise:** sem autorização da foto, a capa usa a marca ou a tela do projeto. A mudança fica pronta, e a publicação espera o ok.
 
 ## Fazer
 

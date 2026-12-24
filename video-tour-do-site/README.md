@@ -2,7 +2,7 @@
 
 Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 
-![Três momentos do tour de uma livraria fictícia](exemplo/previa.jpg)
+![Três momentos do tour de uma livraria fictícia](exemplo/previa.gif)
 
 ## Peça assim
 

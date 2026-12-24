@@ -7,15 +7,15 @@ description: "Liga um domínio (.com.br no Registro.br ou outro) a um projeto na
 
 Quem tem o domínio costuma mudar o DNS pelo celular. O que mais atrasa é copiar valor de tabela e achar que o DNS foi salvo quando não foi.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. O domínio exato, já registrado, e quem tem o login do Registro.br.
 2. O que vai ser publicado: repositório, site pronto ou nada ainda.
 
-**Pergunte junto:** já existe site ou e-mail nesse domínio? Trocar o DNS pode derrubar os dois. Guarde os registros atuais (`dig A`, `dig MX`, `dig TXT`, `dig NS`) antes de mudar qualquer coisa.
+**Pergunte na mesma mensagem, sem travar o trabalho:** já existe site ou e-mail nesse domínio? Trocar o DNS pode derrubar os dois. Guarde os registros atuais (`dig A`, `dig MX`, `dig TXT`, `dig NS`) antes de mudar qualquer coisa.
 
-**Se a pessoa não disser:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
+**O que não for dito, assuma e avise:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
 
 ## Fazer
 

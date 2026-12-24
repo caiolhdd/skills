@@ -9,13 +9,13 @@ Mostra projetos reais funcionando, para quem assiste querer um também. A ordem 
 
 Para o vídeo de um serviço feito (limpeza, reforma), use `reel-de-servico`.
 
-## Cobrar antes de começar
+## Perguntar antes de começar
 
-**Trava:**
+**Só comece com:**
 1. Qual é a ideia: mostrar o conjunto, apresentar as pessoas por trás ou contar um caso só. São vídeos diferentes.
 2. Quais projetos podem aparecer. Só entra o que o cliente autorizou.
 
-**Se a pessoa não disser, assuma e avise:**
+**O que não for dito, assuma e avise:**
 | O quê | Padrão |
 | --- | --- |
 | Tela | Versão de computador, em vídeo vertical 1080×1920 |
