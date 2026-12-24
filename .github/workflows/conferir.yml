@@ -1,0 +1,18 @@
+name: Conferir
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/ferramentas/sincronizar.mjs --conferir
+      - run: node .github/ferramentas/conferir.mjs
+      - run: python3 -m py_compile .github/comum/narrar.py

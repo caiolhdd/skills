@@ -1,0 +1,34 @@
+/* Só cores sólidas e bordas: transparência, sombra borrada e transformações
+   viram blocos pretos no leitor de PDF do iPhone. As cores e fontes vêm do
+   "tema" do orcamento.json (variáveis injetadas por gerar.js). */
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-variant-numeric:lining-nums;color:var(--texto);font:400 10.5pt/1.5 var(--fonte-texto)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:700;color:var(--titulo);line-height:1.15}
+mark{display:inline-block;line-height:1.08;white-space:nowrap;background:var(--destaque);color:inherit;font-style:var(--destaque-estilo);padding:0 1.2mm}
+.pg{width:210mm;height:297mm;padding:16mm 18mm 12mm;background:var(--fundo);display:flex;flex-direction:column;page-break-after:always;overflow:hidden}
+.pg:last-child{page-break-after:auto}
+.topo{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:var(--suave);padding-bottom:5mm;border-bottom:1px solid var(--titulo)}
+.topo img{height:8mm}
+.rodape{margin-top:auto;padding-top:4mm;border-top:1px solid var(--linha);display:flex;justify-content:space-between;font-size:8pt;color:var(--suave)}
+h1{font-size:27pt;margin-top:9mm}
+h2{font-size:17pt;margin:9mm 0 4mm}
+.cliente{margin-top:3mm;color:var(--suave)}
+.cliente b{color:var(--titulo);font-weight:600}
+.objeto{margin-top:5mm;max-width:168mm}
+h2+.objeto{margin-top:0}
+.objeto a{color:var(--titulo);font-weight:600;white-space:nowrap}
+.tela{margin-top:7mm;align-self:center;width:138mm}
+.tela img{display:block;width:100%;border:1px solid var(--linha)}
+.tela figcaption{font-size:8.5pt;color:var(--suave);margin-top:1.5mm}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm}
+.item h3{font:600 10.5pt/1.4 var(--fonte-texto)}
+.item p{color:var(--suave);font-size:9.5pt;line-height:1.45}
+table{width:100%;border-collapse:collapse}
+th{background:var(--escuro);color:var(--no-escuro);font-weight:600;font-size:9.5pt;text-align:left;padding:3mm 4mm}
+td{padding:4.5mm 4mm;border-bottom:1px solid var(--linha)}
+td.valor{font:700 16pt/1.1 var(--fonte-titulo);color:var(--titulo);white-space:nowrap}
+.condicoes .item{display:grid;grid-template-columns:44mm 1fr;gap:6mm;padding:3.5mm 0;border-top:1px solid var(--linha)}
+.condicoes .item p{font-size:10pt}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Serrote (empresa fictícia)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 20px/1.45 "Trebuchet MS", sans-serif; background: #2a1710; color: #ffe9cf; }
+  header { padding: 28px 64px; font-size: 30px; font-weight: 700; }
+  .topo { text-align: center; padding: 40px 64px 60px; }
+  h1 { font-size: 92px; line-height: 0.98; letter-spacing: -0.03em; }
+  .topo p { font-size: 24px; margin-top: 22px; }
+  .moagens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 64px 80px; }
+  button { font: inherit; color: inherit; text-align: left; background: #40251a; border: 3px solid transparent; border-radius: 18px; padding: 34px; min-height: 400px; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; transition: 0.3s; }
+  button svg { margin-bottom: auto; }
+  button b { font-size: 34px; }
+  button:hover, button:focus { background: #f0a03c; color: #2a1710; }
+</style>
+<header>Café Serrote</header>
+<div class="topo"><h1>Moído na hora<br>em que você pede.</h1><p>Escolha a moagem da sua cafeteira.</p></div>
+<div class="moagens">
+  <button id="fina"><svg width="150" height="150" viewBox="0 0 100 100" fill="currentColor"><g id="g"><circle cx="20" cy="24" r="4"/><circle cx="42" cy="18" r="4"/><circle cx="66" cy="26" r="4"/><circle cx="30" cy="46" r="4"/><circle cx="54" cy="44" r="4"/><circle cx="78" cy="50" r="4"/><circle cx="20" cy="70" r="4"/><circle cx="46" cy="72" r="4"/><circle cx="70" cy="74" r="4"/></g></svg><b>Fina</b>Para o expresso</button>
+  <button id="media"><svg width="150" height="150" viewBox="0 0 100 100" fill="currentColor"><circle cx="24" cy="26" r="9"/><circle cx="58" cy="22" r="9"/><circle cx="82" cy="50" r="9"/><circle cx="42" cy="54" r="9"/><circle cx="20" cy="78" r="9"/><circle cx="66" cy="80" r="9"/></svg><b>Média</b>Para o coador</button>
+  <button id="grossa"><svg width="150" height="150" viewBox="0 0 100 100" fill="currentColor"><circle cx="28" cy="30" r="17"/><circle cx="72" cy="38" r="17"/><circle cx="40" cy="76" r="17"/></svg><b>Grossa</b>Para a prensa</button>
+</div>
+</html>

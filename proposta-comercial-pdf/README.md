@@ -1,0 +1,32 @@
+# Orçamento, proposta e contrato em PDF
+
+Monta o documento com os valores confirmados antes e as contas feitas por código.
+
+![Orçamento de um estúdio fictício](exemplo/previa.jpg)
+
+## Peça assim
+
+- “Crie um orçamento de R$ 1.000 em 4 vezes para esta cliente.”
+- “Transforme esta conversa numa proposta.”
+
+## O que você recebe
+
+- Tabela para confirmar valores
+- PDF de até 2 páginas, com a sua marca
+- Rascunho de contrato para um advogado revisar
+
+## O que precisa
+
+Node 18+, Playwright.
+
+Para instalar, veja o [guia na página inicial](../README.md#instalar).
+
+## Testar o exemplo
+
+Nesta pasta:
+
+```bash
+node modelo/gerar.js exemplo
+```
+
+O passo a passo que o Claude segue está no [SKILL.md](SKILL.md).

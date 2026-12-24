@@ -1,0 +1,14 @@
+{
+  "name": "caio",
+  "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude.",
+  "owner": {
+    "name": "Caio"
+  },
+  "plugins": [
+    {
+      "name": "skills-do-caio",
+      "source": "./",
+      "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude."
+    }
+  ]
+}

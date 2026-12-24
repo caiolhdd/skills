@@ -1,0 +1,34 @@
+{
+  "name": "skills-do-caio",
+  "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude.",
+  "author": {
+    "name": "Caio",
+    "url": "https://github.com/caiolhdd"
+  },
+  "repository": "https://github.com/caiolhdd/skills",
+  "license": "MIT",
+  "keywords": [
+    "portugues",
+    "instagram",
+    "video",
+    "elevenlabs",
+    "proposta"
+  ],
+  "network": {
+    "hosts": [
+      "api.elevenlabs.io"
+    ]
+  },
+  "skills": [
+    "./carrossel-instagram",
+    "./dominio-na-vercel",
+    "./narracao-elevenlabs",
+    "./projeto-no-portfolio",
+    "./proposta-comercial-pdf",
+    "./reel-de-portfolio",
+    "./reel-de-servico",
+    "./video-animado-infantil",
+    "./video-letra-telao",
+    "./video-tour-do-site"
+  ]
+}

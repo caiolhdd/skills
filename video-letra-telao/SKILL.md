@@ -1,0 +1,43 @@
+---
+name: video-letra-telao
+description: "Gera vídeo de letra para telão (fundo preto, letra grande) a partir de um áudio e da letra enviada. Use em 'letra no telão', 'vídeo com a letra da música', 'playback da igreja'."
+---
+
+# Vídeo de letra para telão
+
+Um verso por tela, em letra grande, no tempo da música.
+
+## Cobrar antes de começar
+
+**Trava:**
+1. O áudio.
+2. A letra, enviada por quem pede. Não copie de sites de letras, por causa dos direitos autorais.
+
+**Pergunte junto:** existe uma versão cantada? Playback sem voz obriga a estimar o tempo; com a voz ele fica certo.
+
+## Fazer
+
+1. Escreva o roteiro:
+
+```json
+{
+  "numero": 1,
+  "titulo": "Nome da música",
+  "audio": "musica.mp3",
+  "trechos": [
+    { "inicio": 10.5, "texto": "" },
+    { "inicio": 17.6, "texto": "Primeiro verso" }
+  ]
+}
+```
+
+   `texto` vazio marca trecho instrumental e mostra o próximo verso em cinza.
+
+2. Marque os tempos. Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. A tela entra 0,35 s antes do canto.
+3. Rode `node scripts/gerar.js roteiro.json saida.mp4` (Node, Playwright e ffmpeg; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Sai em 1920×1080.
+
+Com várias músicas, entregue uma e espere o ok antes das outras.
+
+## Conferir e entregar
+
+Olhe quadros do começo, do meio e do fim. Diga com franqueza onde o tempo foi estimado. Para ajustar, a pessoa diz "o verso X entra no segundo Y": mude o roteiro e gere de novo.

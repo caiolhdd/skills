@@ -1,0 +1,55 @@
+---
+name: carrossel-instagram
+description: "Cria carrossel ou stories de Instagram com material real e copy que vende, com aprovação do texto e das imagens. Use em 'crie um carrossel', 'post nesse estilo', 'stories'."
+---
+
+# Carrossel de Instagram
+
+A ordem que evita retrabalho é texto, uma tela pronta e só depois o conjunto. Corrigir texto com a arte pronta é fazer duas vezes.
+
+## Cobrar antes de começar
+
+**Trava:**
+1. De quem é o perfil e para quem ele fala.
+2. Material real: fotos do trabalho, telas do produto.
+3. O que a pessoa deve fazer no fim: mensagem, link, salvar, seguir.
+
+**Pergunte junto:** uma peça de que a pessoa gosta e uma de que não gosta. O gosto aparece mais rápido comparando do que descrevendo.
+
+**Se ela não disser:** de 6 a 7 telas de 1080×1350, foto na tela inteira com texto por cima e legenda com 5 hashtags.
+
+## 1. Texto, e parar
+
+Mande três ganchos diferentes de verdade, com um recomendado, e o texto de todas as telas do recomendado.
+
+| Tipo | Caminho das telas |
+| --- | --- |
+| **Dor** | A dor em cena, a virada, a solução funcionando, uma lista para salvar, o pedido |
+| **Caso** | O valor para o cliente, como era antes, o que mudou, um detalhe só dele, o pedido |
+
+- Uma ideia por tela. Título com até 12 palavras.
+- O gancho fala da vida de quem lê, não do serviço.
+- A última tela diz o serviço por extenso e faz um pedido só.
+- Número, resultado e depoimento só com fonte. Dado técnico solto não vende.
+- Não invente preço, prazo nem garantia.
+
+## 2. Uma tela pronta, e parar
+
+Monte a primeira tela no visual final e mostre. Só siga com o ok.
+
+- **Funciona:** foto real em tela cheia, escurecida o bastante para ler, título grande e uma cor de destaque.
+- **Evite:** bloco de cor ao lado da foto, pílula colorida com texto, antes e depois de modelo pronto, banco de imagem no lugar da foto real, logo com caixa branca.
+
+## 3. O conjunto
+
+Parta de `exemplo/carrossel.html`. Monte as telas como `<section class="tela">` de 1080×1350 num HTML e rode `node scripts/exportar-telas.js carrossel.html saida/` (Node e Playwright; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`).
+
+Olhe todas em tamanho de celular. O texto tem que ser lido sem ampliar, e nada importante fica nas bordas, porque a miniatura do perfil corta.
+
+**Stories:** 1080×1920. Deixe livre o espaço da figurinha e diga qual pôr e com que texto.
+
+## Entregar
+
+- Imagens soltas, na ordem, e a legenda num bloco só, pronta para copiar.
+- Pessoa em foto só com autorização dela.
+- Publique só com o ok para aquele post. Mudou algo depois do ok, peça de novo.

@@ -1,0 +1,49 @@
+{
+  "empresa": {
+    "nome": "Estúdio Fictício",
+    "descricao": "fotografia de produtos"
+  },
+  "whatsapp": {
+    "numero": "5500000000000",
+    "exibicao": "(00) 00000-0000"
+  },
+  "cliente": "Ateliê Exemplo",
+  "qualificacao": "Cliente fictício",
+  "data": "1 de janeiro de 2027",
+  "arquivo": "orcamento-exemplo.pdf",
+  "objeto": "Fotografia das peças do ateliê para catálogo e redes sociais.",
+  "tela": {
+    "imagem": "telas/topo.png",
+    "legenda": "Capa do catálogo apresentado."
+  },
+  "escopo": [
+    {
+      "titulo": "Sessão no ateliê",
+      "texto": "Um dia de fotos, com luz e fundo montados no local."
+    },
+    {
+      "titulo": "Peças",
+      "texto": "Vinte peças, com três ângulos de cada uma."
+    },
+    {
+      "titulo": "Tratamento",
+      "texto": "Ajuste de cor e recorte de todas as fotos entregues."
+    },
+    {
+      "titulo": "Arquivos",
+      "texto": "Versões para impressão e para redes sociais."
+    }
+  ],
+  "servicos": [
+    {
+      "nome": "Sessão de fotos",
+      "valor": 1000,
+      "parcelas": 4
+    },
+    {
+      "nome": "Sessão de fotos e vídeo curto",
+      "valor": 1600,
+      "parcelas": 4
+    }
+  ]
+}

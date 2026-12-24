@@ -1,0 +1,65 @@
+---
+name: narracao-elevenlabs
+description: "Gera narração em português com a ElevenLabs: escolhe a voz, grava, divide por fala e confere os nomes. Use em 'narre esse texto', 'voz para o vídeo', 'gere o áudio', 'troque a voz'."
+---
+
+# Narração com a ElevenLabs
+
+Voz boa vem de texto escrito para ser ouvido e de uma tomada só. Gravar frase a frase sai picotado, e nome próprio errado só se descobre conferindo.
+
+O script é `scripts/narrar.py`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`). Precisa de Python 3.9 ou mais novo e, para dividir em falas, do ffmpeg.
+
+## Cobrar antes de começar
+
+**Trava:**
+1. O texto final aprovado. Cada geração gasta créditos da pessoa.
+2. Onde a narração entra: vídeo com cenas, áudio corrido ou mensagem.
+
+**Pergunte junto:** como se pronunciam os nomes próprios e uma voz de que a pessoa goste.
+
+**Se ela não disser:** português do Brasil, voz natural e um pouco mais lenta que a de locutor.
+
+## 1. Conferir a chave
+
+Rode `python3 scripts/narrar.py conta`. Se faltar a chave, explique e pare:
+
+1. Criar em https://elevenlabs.io/app/settings/api-keys, com acesso a Text to Speech, Speech to Text e Voices.
+2. Guardar na variável de ambiente `ELEVENLABS_API_KEY`:
+   - **macOS e Linux:** linha `export ELEVENLABS_API_KEY="..."` no `~/.zshrc` ou `~/.bashrc`, e abrir outro terminal.
+   - **Windows:** `setx ELEVENLABS_API_KEY "..."`, e abrir outro terminal.
+   - **Claude Code na nuvem:** nas configurações do ambiente, com `api.elevenlabs.io` liberado na rede.
+
+Nunca peça a chave na conversa, não a escreva em arquivo nem a imprima. Se ela aparecer na conversa, avise que é melhor trocar.
+
+## 2. Escolher a voz, e parar
+
+1. `python3 scripts/narrar.py vozes --busca feminina` lista as vozes da conta.
+2. `python3 scripts/narrar.py amostras amostras/ --vozes ID1,ID2 --texto "Primeira frase do texto"` grava a mesma frase em cada uma.
+
+Mande duas ou três amostras, com uma recomendada, e espere a escolha. Voz clonada só com autorização de quem é o dono dela.
+
+## 3. Escrever para o ouvido
+
+- Um bloco por fala, com uma linha em branco entre eles.
+- Frases curtas. Número, sigla e endereço por extenso, como se fala.
+- Nome difícil: escreva como soa e guarde a grafia certa para a tela.
+
+## 4. Gerar
+
+`python3 scripts/narrar.py gerar fala.txt voz/ --voz ID`
+
+Sai `tomada.mp3` (inteira), `f0.wav`, `f1.wav`… (uma por fala), `duracoes.json` e `tempos.json` (o tempo de cada letra, para legenda). Monte o vídeo pela duração real das falas.
+
+## Sem chave ou sem rede
+
+Funciona também no celular: entregue o texto pronto para colar no site da ElevenLabs, com as falas separadas por linha em branco, e peça o mp3 de volta. Depois:
+
+`python3 scripts/narrar.py cortar audio.mp3 fala.txt voz/`
+
+O corte é pelas pausas mais longas. Ouça ou transcreva cada fala antes de usar.
+
+## Conferir e entregar
+
+1. `python3 scripts/narrar.py conferir voz/tomada.mp3` transcreve com o segundo de cada palavra. Compare com o texto e aponte os nomes duvidosos.
+2. Entregue o mp3, a duração, a voz usada e quantos créditos restam.
+3. Diga que a voz é gerada por IA e pergunte se a pessoa quer o rótulo da rede ao publicar.

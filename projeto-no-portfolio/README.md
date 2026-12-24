@@ -1,0 +1,22 @@
+# Projeto no portfólio
+
+Inclui, tira ou atualiza um projeto no seu site, só com o que dá para conferir e com autorização.
+
+## Peça assim
+
+- “Adicione este projeto ao meu portfólio.”
+- “Tire este trabalho do site.”
+
+## O que você recebe
+
+- Telas do projeto no computador e no celular
+- Texto que só serve para aquele projeto
+- Publicação depois do seu ok
+
+## O que precisa
+
+O código do seu site e um navegador para as telas.
+
+Para instalar, veja o [guia na página inicial](../README.md#instalar).
+
+O passo a passo que o Claude segue está no [SKILL.md](SKILL.md).

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livraria Maré (empresa fictícia)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font: 19px/1.5 Georgia, serif; color: #12302c; background: #f3efe4; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 26px 64px; }
+  header strong { font-size: 28px; }
+  nav a { color: inherit; margin-left: 30px; text-decoration: none; }
+  .topo { padding: 60px 64px 90px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+  h1 { font-size: 84px; line-height: 1; letter-spacing: -0.03em; }
+  .topo p { margin: 26px 0 34px; font-size: 23px; max-width: 24em; }
+  .botao { display: inline-block; border: 0; background: #0e6b5c; color: #fff; padding: 17px 30px; border-radius: 8px; font: 700 19px sans-serif; text-decoration: none; cursor: pointer; }
+  .estante { display: flex; align-items: flex-end; gap: 10px; height: 430px; border-bottom: 14px solid #8a5a34; }
+  .lombada { flex: 1; border-radius: 5px 5px 0 0; writing-mode: vertical-rl; display: grid; place-items: center; color: #fff; font-size: 24px; }
+  section { padding: 90px 64px; background: #fff; }
+  h2 { font-size: 50px; margin-bottom: 36px; }
+  .livros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .capa { height: 330px; border-radius: 8px; padding: 28px; color: #fff; font-size: 38px; line-height: 1.05; margin-bottom: 16px; }
+  form { max-width: 620px; display: grid; gap: 16px; }
+  input { font: 19px sans-serif; padding: 16px; border: 2px solid #b7c6c0; border-radius: 8px; }
+</style>
+<header><strong>Livraria Maré</strong><nav><a href="#livros">Livros</a><a href="#clube">Clube</a></nav></header>
+<div class="topo">
+  <div>
+    <h1>Um livro para cada maré.</h1>
+    <p>Conte como foi a sua semana e a gente separa a próxima leitura.</p>
+    <a class="botao" href="#livros">Ver a estante</a>
+  </div>
+  <div class="estante" aria-hidden="true">
+    <div class="lombada" style="background:#0e6b5c;height:88%">Sal na janela</div>
+    <div class="lombada" style="background:#d9572b;height:72%">Ressaca</div>
+    <div class="lombada" style="background:#12302c;height:96%">Farol de domingo</div>
+    <div class="lombada" style="background:#c79a2b;height:80%">Areia fina</div>
+    <div class="lombada" style="background:#5c7f8f;height:66%">Vazante</div>
+  </div>
+</div>
+<section id="livros">
+  <h2>Na estante desta semana</h2>
+  <div class="livros">
+    <article><div class="capa" style="background:#0e6b5c">Sal na janela</div><p>Para ler devagar.</p></article>
+    <article><div class="capa" style="background:#d9572b">Ressaca</div><p>Para quem gosta de mistério.</p></article>
+    <article><div class="capa" style="background:#12302c">Farol de domingo</div><p>Para dar de presente.</p></article>
+  </div>
+</section>
+<section id="clube" style="background:#dfe9e2">
+  <h2>Entre para o clube</h2>
+  <form onsubmit="return false"><input id="nome" placeholder="Seu nome" aria-label="Seu nome"><button class="botao">Quero participar</button></form>
+</section>
+</html>

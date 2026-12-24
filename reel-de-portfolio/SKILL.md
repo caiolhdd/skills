@@ -1,0 +1,63 @@
+---
+name: reel-de-portfolio
+description: "Cria reel que mostra projetos digitais do portfólio funcionando na tela, com copy, narração, capa e legenda. Use em 'reel do portfólio', 'mostre meus projetos em vídeo'."
+---
+
+# Reel de portfólio
+
+Mostra projetos reais funcionando, para quem assiste querer um também. A ordem que evita retrabalho é copy, prévia sem som, narração e vídeo final, com uma aprovação em cada parada.
+
+Para o vídeo de um serviço feito (limpeza, reforma), use `reel-de-servico`.
+
+## Cobrar antes de começar
+
+**Trava:**
+1. Qual é a ideia: mostrar o conjunto, apresentar as pessoas por trás ou contar um caso só. São vídeos diferentes.
+2. Quais projetos podem aparecer. Só entra o que o cliente autorizou.
+
+**Se a pessoa não disser, assuma e avise:**
+| O quê | Padrão |
+| --- | --- |
+| Tela | Versão de computador, em vídeo vertical 1080×1920 |
+| Duração | De 30 a 40 s |
+| Pessoas | Nome e produto, sem foto. Foto só com autorização dela |
+| Voz | Natural, em português |
+
+## 1. Copy, e parar
+
+Abra cada projeto e escolha uma coisa que só ele faz. Mande numa tabela: projeto, o que aparece, texto na tela, fala. Junte a legenda e duas aberturas alternativas. **Não grave antes do ok.**
+
+- Evite contar clientes. Um número pequeno diminui; mostre que existe um portfólio.
+- Uma fala curta por projeto, com a ação que se vê: "Esse deixa ler um capítulo antes de comprar."
+- O fim faz um pedido só e retoma o vídeo.
+
+## 2. Prévia sem som, e parar
+
+Os scripts ficam em `scripts/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e precisam de Node, Playwright e ffmpeg. A narração usa Python 3.9 ou mais novo.
+
+1. Copie `exemplo/roteiro.json`. Ali ficam marca, cores, textos, falas, câmera e o que filmar em cada site.
+2. `node scripts/gravar-cenas.js roteiro.json cenas/` grava os sites. A gravação só navega: nunca envie formulário nem conclua compra.
+3. `node scripts/montar.js --quadros 1,5,10 roteiro.json cenas/ quadros.jpg` mostra alguns quadros. Olhe antes de seguir.
+4. `node scripts/montar.js roteiro.json cenas/ previa.mp4` monta a prévia.
+
+Entregue dizendo que ainda está sem som e pergunte do visual.
+
+## 3. Narração
+
+A chave da ElevenLabs fica na variável de ambiente `ELEVENLABS_API_KEY`. Nunca peça a chave na conversa.
+
+1. Ponha o id da voz em `voz.id`, no roteiro. Para escolher, liste com `python3 scripts/narrar.py vozes` e mande a mesma fala em duas ou três, com `amostras`.
+2. `python3 scripts/narrar.py gerar roteiro.json falas/` grava tudo numa tomada só e separa uma fala por cena. Frase a frase sai picotado.
+3. `node scripts/montar.js roteiro.json cenas/ reel.mp4 falas/` ajusta cada cena à fala.
+4. `node scripts/capa.js roteiro.json cenas/ capa.jpg` faz a capa.
+
+Se a chave ou a rede faltar, a pessoa pode gerar o áudio no site da ElevenLabs e anexar: `python3 scripts/narrar.py cortar audio.mp3 roteiro.json falas/` divide pelas pausas.
+
+Transcreva com `python3 scripts/narrar.py conferir falas/tomada.mp3` e compare os nomes próprios. Diga em que segundo está o nome duvidoso, para a pessoa ouvir.
+
+## 4. Entregar e publicar
+
+- Entregue o mp4, a capa e a legenda pronta, com 5 hashtags.
+- Se a copy mudou, diga qual arquivo antigo não deve ser postado.
+- Publique só com o ok **para aquele vídeo**. O ok de um não vale para o outro.
+- Avise que a voz é gerada por IA e pergunte se a pessoa quer o rótulo da rede.

@@ -1,0 +1,50 @@
+{
+  "marca": {"perfil": "@seuperfil", "cores": {"fundo": "#14181f", "destaque": "#f2b544", "claro": "#f6f4ee"}},
+  "voz": {"id": "ID_DA_VOZ_NA_ELEVENLABS"},
+  "abertura": {
+    "fala": "Esse é o nosso portfólio. E nenhum projeto é igual ao outro.",
+    "estimativa": 4,
+    "titulo": ["Nosso portfólio", "<b>em produção.</b>"],
+    "corpo": 122,
+    "segunda": 0.12
+  },
+  "cenas": [
+    {
+      "id": "livraria",
+      "nome": "Livraria Maré",
+      "site": "livrariamare.exemplo",
+      "texto": ["A estante", "da semana"],
+      "fala": "Essa livraria separa o livro pela sua semana.",
+      "estimativa": 2.6,
+      "cores": ["#0e6b5c", "#f3efe4"],
+      "camera": [[0.6, 640, 530, 1], [2.2, 640, 420, 1.4]],
+      "gravacao": {"url": "livraria.html", "acoes": [{"quadro": 70, "seletor": ".topo .botao", "clicar": false}]}
+    },
+    {
+      "id": "cafe",
+      "nome": "Café Serrote",
+      "site": "cafeserrote.exemplo",
+      "texto": ["Escolha", "a moagem"],
+      "fala": "E esse café é moído na hora em que você pede.",
+      "estimativa": 2.6,
+      "cores": ["#f0a03c", "#2a1710"],
+      "camera": [[0.6, 640, 530, 1], [2.2, 640, 640, 1.25]],
+      "gravacao": {
+        "url": "cafe.html",
+        "acoes": [
+          {"quadro": 60, "seletor": "#media", "clicar": true},
+          {"quadro": 110, "seletor": "#grossa", "clicar": true}
+        ]
+      }
+    }
+  ],
+  "final": {
+    "fala": "Falta o seu. Quer um também? Chama no link da bio.",
+    "estimativa": 4,
+    "titulo": ["Falta <b>o seu.</b>"],
+    "corpo": 146,
+    "vaga": "O seu",
+    "chama": "Quer um",
+    "convite": "Toque no link da bio"
+  }
+}

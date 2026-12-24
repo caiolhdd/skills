@@ -1,0 +1,9 @@
+{
+  "url": "livraria.html",
+  "passos": [
+    { "acao": "esperar", "ms": 600 },
+    { "acao": "clicar", "seletor": "nav a[href='#livros']", "pausa": 1200 },
+    { "acao": "mostrar", "seletor": "#livros .capa" },
+    { "acao": "digitar", "seletor": "#nome", "texto": "Maria Exemplo", "pausa": 1000 }
+  ]
+}

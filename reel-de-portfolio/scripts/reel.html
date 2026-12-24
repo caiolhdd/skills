@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>
+@font-face{font-family:Archivo;src:url(archivo-latin.woff2);font-weight:400 900;font-stretch:100% 125%}
+@font-face{font-family:Montserrat;src:url(montserrat-latin.woff2);font-weight:500 800}
+:root{--fundo:#14181f;--destaque:#f2b544;--claro:#f6f4ee}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--fundo);font-family:Montserrat;position:relative}
+.cheio,.cena,.fundo{position:absolute;inset:0;overflow:hidden}
+.nome{position:absolute;left:58px;top:232px;font-weight:700;font-size:42px}
+.titulo{position:absolute;left:58px;top:294px;font:800 118px/1.02 Archivo;font-stretch:108%;letter-spacing:-.025em}
+.linha{display:block;overflow:hidden;padding:0 8px 10px 0;margin-bottom:-10px;white-space:nowrap}.linha>span{display:block}
+.palco{position:absolute;inset:0;perspective:2400px}
+.janela{position:absolute;left:58px;top:590px;width:964px;height:850px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.34)}
+.barra{height:52px;background:#e9eaee;display:flex;align-items:center;gap:10px;padding:0 22px;color:#3b3f4a;font-weight:600;font-size:23px}
+.barra i{width:15px;height:15px;border-radius:50%;background:#c3c6cf}.barra b{font-weight:600;margin-left:16px}
+.visor{position:relative;width:964px;height:798px;overflow:hidden}
+.visor img{position:absolute;left:0;top:0;width:1280px;height:1060px;transform-origin:0 0}
+.fila{position:absolute;left:58px;top:1494px;width:964px;display:flex;gap:16px}
+.fila img{flex:1;min-width:0;max-width:220px;height:88px;object-fit:cover;object-position:top;border-radius:9px}
+.anel{position:absolute;left:540px;top:1090px;transform-style:preserve-3d}
+.anel img{position:absolute;width:640px;height:530px;left:-320px;top:-265px;border-radius:18px;backface-visibility:hidden}
+.grande{position:absolute;left:58px;top:240px;color:var(--claro);font:800 146px/1.02 Archivo;font-stretch:108%;letter-spacing:-.03em}
+.grande b{color:var(--destaque);font-weight:inherit}
+.grade{position:absolute;left:58px;top:440px;width:964px;display:grid;grid-template-columns:repeat(3,1fr);gap:17px;perspective:1800px}
+.grade>*{width:310px;height:257px;border-radius:14px;object-fit:cover}
+.vaga{border:5px dashed var(--destaque);color:var(--destaque);display:grid;place-items:center;font:800 60px Archivo;font-stretch:108%}
+.pe{position:absolute;left:58px;right:58px;top:1300px;color:var(--claro);display:flex;align-items:center;gap:34px}
+.pe img{width:170px}.pe strong{font-size:50px;font-weight:800;display:block;color:var(--destaque)}.pe span{font-size:36px;font-weight:600}
+</style><body><script>
+let R,T,N,C=[],pronto=false;const TROCA=.55;
+const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sai=x=>1-Math.pow(1-lim(x),3),vai=x=>{x=lim(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},mix=(a,b,t)=>a+(b-a)*t;
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const linhas=a=>a.map(l=>`<span class="linha"><span>${l}</span></span>`).join('');
+const sobe=(raiz,t,ini,passo=.09)=>raiz.querySelectorAll('.linha>span').forEach((s,i)=>s.style.transform=`translateY(${(1-sai((t-ini-i*passo)/.45))*115}%)`);
+let ab,fi,anel,fila;
+async function montar(roteiro,tempos,quadros,logo){R=roteiro;T=tempos;N=R.cenas.length;
+ for(const [nome,cor] of Object.entries(R.marca.cores||{}))document.documentElement.style.setProperty('--'+nome,cor);
+ const tela=c=>`${quadros}/${c.id}/${String(c.tela??149).padStart(3,'0')}.jpg`;
+ ab=el(`<div class="cheio"><div class="grande" style="font-size:${R.abertura.corpo}px">${linhas(R.abertura.titulo)}</div><div class="palco" style="perspective-origin:50% 58%"><div class="anel"></div></div></div>`);
+ document.body.append(ab);anel=ab.querySelector('.anel');
+ R.cenas.forEach((c,i)=>{const m=new Image;m.src=tela(c);anel.append(m)});
+ R.cenas.forEach((c,i)=>{const d=el(`<div class="cena" style="color:${c.cores[1]}"><div class="fundo" style="background:${c.cores[0]}"><div class="nome">${c.nome}</div><div class="titulo">${linhas(c.texto)}</div></div><div class="palco"><div class="janela"><div class="barra"><i></i><i></i><i></i><b>${c.site}</b></div><div class="visor"><img></div></div></div></div>`);document.body.append(d);C.push({...c,d,img:d.querySelector('.visor img'),base:quadros+'/'+c.id+'/'})});
+ fila=el(`<div class="fila">${R.cenas.map(c=>`<img src="${tela(c)}">`).join('')}</div>`);document.body.append(fila);
+ fi=el(`<div class="cheio" style="background:var(--fundo)"><div class="grande" style="font-size:${R.final.corpo}px">${linhas(R.final.titulo)}</div><div class="grade">${R.cenas.map(c=>`<img src="${tela(c)}">`).join('')}<div class="vaga" style="width:auto;grid-column:${N%3+1}/-1">${R.final.vaga}</div></div><div class="pe">${logo?`<img src="${logo}">`:""}<div><strong>${R.final.convite}</strong><span>${R.marca.perfil}</span></div></div></div>`);document.body.append(fi);
+ await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode()));}
+async function desenhar(t){
+ // abertura: anel de sites girando, termina com o primeiro cliente na frente
+ const f0=T.cenas[0].ini;ab.style.display=t<f0+TROCA?'':'none';
+ if(t<f0+TROCA){const g=ab.querySelectorAll('.linha>span');g[0].style.transform=`translateY(${(1-sai((t+.3)/.4))*115}%)`;g[1].style.transform=`translateY(${(1-sai((t-T.segunda)/.45))*115}%)`;
+  const giro=-450*(1-Math.pow(1-lim((t+.25)/(f0+.35)),1.7))+90;anel.style.transform=`translateZ(-700px) rotateX(-5deg) rotateY(${giro}deg)`;
+  [...anel.children].forEach((m,i)=>m.style.transform=`rotateY(${i*360/N}deg) translateZ(${108*N}px)`);}
+ const espera=[];
+ C.forEach((c,i)=>{const {ini,fim}=T.cenas[i],l=t-ini,s=t-fim,v=l>=0&&s<TROCA;c.d.style.display=v?'':'none';if(!v)return;
+  c.d.querySelector('.fundo').style.clipPath=`inset(${(1-vai(l/TROCA))*100}% 0 0 0)`;
+  sobe(c.d,l,.22);const n=c.d.querySelector('.nome');n.style.opacity=lim((l-.25)/.2);
+  const e=sai(l/.7),o=vai(s/TROCA),j=c.d.querySelector('.janela');
+  j.style.transform=s>0&&i<N-1?`translateX(${-1150*o}px) translateZ(${-300*o}px) rotateY(${55*o}deg)`:`translateX(${1150*(1-e)}px) translateZ(${-300*(1-e)}px) rotateY(${-55*(1-e)}deg)`;
+  const [a,b]=c.camera,k=vai((l-a[0])/(b[0]-a[0])),z=mix(a[3],b[3],k)*(964/1280)*(1+.014*Math.max(0,l)),x=mix(a[1],b[1],k),y=mix(a[2],b[2],k);
+  c.img.style.transform=`translate(${482-x*z}px,${399-y*z}px) scale(${z})`;
+  const q=String(Math.round(lim(l*30*1.2,0,149))).padStart(3,'0'),src=c.base+q+'.jpg';
+  if(c.src!==src){c.src=src;c.img.src=src;espera.push(c.img.decode())}});
+ const at=T.cenas.findLastIndex(c=>t>=c.ini);fila.style.display=at>=0&&t<T.final+TROCA?'':'none';
+ fila.style.transform=`translateY(${(1-sai((t-f0-.2)/.6))*420}px)`;
+ [...fila.children].forEach((m,i)=>{const p=T.cenas[i],w=sai((t-p.ini)/.4)*(1-sai((t-p.fim)/.4)*(i<N-1));m.style.opacity=mix(.42,1,w);m.style.transform=`translateY(${-14*w}px) scale(${1+.14*w})`});
+ const l=t-T.final;fi.style.display=l>=0?'':'none';
+ if(l>=0){fi.style.clipPath=`inset(${(1-vai(l/TROCA))*100}% 0 0 0)`;sobe(fi,l,.25);
+  [...fi.querySelector('.grade').children].forEach((m,i)=>{const e=sai((l-.2-i*.09)/.6);m.style.opacity=lim(e*2);let z=1;if(i==N)z+=.05*Math.sin(Math.max(0,l-T.convite)*5)*(l>T.convite);m.style.transform=`translateY(${(1-e)*260}px) rotateX(${(1-e)*-60}deg) scale(${z})`;if(i==N){const a=sai((l-T.convite)/.4);m.style.background=`color-mix(in srgb,var(--destaque) ${a*100}%,transparent)`;m.style.color=a>.5?'var(--fundo)':'var(--destaque)'}});
+  fi.querySelector('.grade').style.transform=`scale(${1+.006*Math.max(0,l)})`;const p=fi.querySelector('.pe'),e=sai((l-T.convite-.2)/.5);p.style.opacity=e;p.style.transform=`translateY(${(1-e)*60}px)`}
+ await Promise.all(espera);return true}
+</script></body></html>

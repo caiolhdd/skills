@@ -1,0 +1,10 @@
+{
+  "numero": 1,
+  "titulo": "Canção de exemplo",
+  "audio": "musica.mp3",
+  "trechos": [
+    { "inicio": 2, "texto": "" },
+    { "inicio": 4, "texto": "Cada voz que chega\nfaz a sala cantar" },
+    { "inicio": 7, "texto": "E quem veio de longe\njá pode ficar" }
+  ]
+}

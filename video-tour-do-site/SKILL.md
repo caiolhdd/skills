@@ -1,0 +1,57 @@
+---
+name: video-tour-do-site
+description: "Grava vídeo de tour de um site no computador, com cursor, rolagem e cliques, para mandar ao cliente. Use em 'faça o vídeo do site', 'mostre o site em vídeo', 'vídeo clicando nas coisas'."
+---
+
+# Vídeo de tour do site
+
+O vídeo mostra o site inteiro funcionando na **tela do computador**. Grave a versão de celular só se a pessoa pedir.
+
+## Cobrar antes de começar
+
+**Trava:** o link do site, já na versão que o cliente vai ver.
+
+**Se a pessoa não disser, assuma:**
+| O quê | Padrão |
+| --- | --- |
+| Tela | Computador, 1440×900 |
+| Conteúdo | O site inteiro, passando por tudo que o cliente pediu |
+| Duração | O que o site precisar, em geral de 40 a 90 s |
+| Som | Sem narração |
+
+Se o cliente fez pedidos em prints ou mensagens, liste-os: cada um precisa aparecer no vídeo.
+
+## Gravar
+
+O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O caminho é a partir da pasta desta skill (`${CLAUDE_SKILL_DIR}`). Há um exemplo pronto em `exemplo/`.
+
+1. Escreva o `roteiro.json`:
+
+```json
+{
+  "url": "https://exemplo.com.br",
+  "passos": [
+    { "acao": "esperar", "ms": 1000 },
+    { "acao": "clicar", "seletor": "nav a[href='#livros']" },
+    { "acao": "mostrar", "seletor": "#livros img" },
+    { "acao": "rolar", "px": 900, "ms": 1800 },
+    { "acao": "digitar", "seletor": "#nome", "texto": "Maria Exemplo", "pausa": 1200 }
+  ]
+}
+```
+
+   - `url` aceita um site no ar ou um arquivo HTML ao lado do roteiro.
+   - `mostrar` rola até o elemento e leva o cursor. `clicar` e `digitar` fazem isso antes de agir.
+   - `pausa` é o tempo parado depois do passo, em ms (padrão 900). Dê mais tempo onde há texto para ler.
+2. Rode `node scripts/gravar-tour.js roteiro.json saida.mp4`. Se um passo falhar, o erro diz qual é.
+3. Tire quadros e olhe: `ffmpeg -i saida.mp4 -vf "fps=1/3,scale=480:-1,tile=4x4" -frames:v 1 quadros.jpg`.
+
+## Conferir antes de entregar
+
+- O topo aparece carregado, sem foto em branco.
+- O cursor e os cliques fazem sentido para quem nunca viu o site.
+- Todo pedido do cliente aparece.
+- Os dados digitados são fictícios. O roteiro nunca conclui compra real nem envia mensagem de verdade.
+- O fim para na ação principal do site.
+
+Entregue o mp4 solto, com a duração e o que ele mostra em uma linha. Se o site mudar depois, regrave com o mesmo roteiro.
