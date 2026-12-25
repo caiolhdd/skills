@@ -1,5 +1,5 @@
 ---
-name: contrato-de-servico
+name: criar-contrato
 description: "Prepara contrato de prestação de serviço, com perguntas e explicação jurídica antes do texto. Use em 'faça o contrato', 'crie um contrato pra esse cliente', 'preciso de um termo de entrega'."
 ---
 
@@ -7,7 +7,7 @@ description: "Prepara contrato de prestação de serviço, com perguntas e expli
 
 O contrato registra o que já foi combinado. O erro mais caro é inventar escopo, prazo ou cláusula para o texto parecer completo. Por isso a ordem é perguntas, explicação, texto.
 
-Para preço antes de fechar, use `proposta-comercial-pdf`.
+Para preço antes de fechar, use `criar-orcamento`.
 
 ## Perguntar antes de começar
 

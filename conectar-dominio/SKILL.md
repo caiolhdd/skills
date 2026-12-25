@@ -1,5 +1,5 @@
 ---
-name: dominio-na-vercel
+name: conectar-dominio
 description: "Liga um domínio (.com.br no Registro.br ou outro) a um projeto na Vercel e confere DNS e certificado. Use em 'conecte o domínio', 'projeto na Vercel', 'o site não abre', 'DNS'."
 ---
 

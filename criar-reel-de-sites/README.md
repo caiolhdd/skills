@@ -4,7 +4,7 @@ Mostra seus projetos digitais funcionando na tela, num vídeo vertical com títu
 
 ![Quadros de um reel com dois sites fictícios](exemplo/previa.gif)
 
-[Assista com som](exemplo/reel.mp4) (19 s, narração feita com a skill [narracao-elevenlabs](../narracao-elevenlabs/)).
+[Assista com som](exemplo/reel.mp4) (19 s, narração feita com a skill [criar-narracao](../criar-narracao/)).
 
 ## Peça assim
 

@@ -1,5 +1,5 @@
 ---
-name: video-letra-telao
+name: criar-letra-no-telao
 description: "Gera vídeo de letra para telão (fundo preto, letra grande) a partir de um áudio e da letra enviada. Use em 'letra no telão', 'vídeo com a letra da música', 'playback da igreja'."
 ---
 

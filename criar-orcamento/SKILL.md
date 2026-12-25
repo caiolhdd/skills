@@ -1,5 +1,5 @@
 ---
-name: proposta-comercial-pdf
+name: criar-orcamento
 description: "Cria orçamento ou proposta em PDF para um cliente. Use em 'crie um orçamento pra ela', 'monte a proposta', 'quanto fica em euro'."
 ---
 
@@ -11,7 +11,7 @@ Preço errado num PDF enviado custa mais que uma pergunta. Por isso os valores s
 
 - **Orçamento:** até 2 páginas, objetivo e formal, com uma ou mais opções de preço. É o padrão e tem modelo pronto.
 - **Proposta:** quando é preciso convencer. Usa o visual do cliente e imagens do trabalho.
-- **Contrato:** quando o cliente já fechou. Use a skill `contrato-de-servico`.
+- **Contrato:** quando o cliente já fechou. Use a skill `criar-contrato`.
 
 ## Perguntar antes de começar
 

@@ -2,17 +2,35 @@
 
 ## 1.4.0 (24/12/2026)
 
-- **proposta-comercial-pdf**: valor na moeda do cliente, com o campo `moeda`; cotação e validade nas condições.
-- **video-tour-do-site**: tamanho da tela no roteiro, `ocultar` para aviso de cookies e as ações `topo` e `escolher`.
-- **narracao-elevenlabs**: `narrar.py legenda` cria a legenda em SRT, sem gastar créditos.
-- **video-letra-telao**: `--folha` mostra todas as telas antes do vídeo, e tempo errado para com aviso.
-- **carrossel-instagram**: story com texto embaixo dos botões do Instagram é recusado; texto alternativo e um link por peça.
-- **video-animado-infantil**: retrospectiva com fotos da turma.
-- **reel-de-servico** e **video-animado-infantil**: o volume do áudio sai ajustado.
-- **reel-de-servico**: legenda na tela e cuidado com o que identifica o cliente.
-- **reel-de-portfolio**: a copy começa pela dor de quem compra.
-- **projeto-no-portfolio**: mensagem pronta para pedir autorização ao cliente.
-- **dominio-na-vercel**: protege o e-mail, guarda como desfazer e avisa o vencimento.
+Todas as skills mudaram de nome e agora começam pelo que fazem. Quem copiou uma pasta precisa apagar a antiga.
+
+| Antes | Agora |
+| --- | --- |
+| carrossel-instagram | **criar-carrossel** |
+| contrato-de-servico | **criar-contrato** |
+| proposta-comercial-pdf | **criar-orcamento** |
+| dominio-na-vercel | **conectar-dominio** |
+| narracao-elevenlabs | **criar-narracao** |
+| projeto-no-portfolio | **atualizar-portfolio** |
+| reel-de-portfolio | **criar-reel-de-sites** |
+| reel-de-servico | **criar-reel-de-servico** |
+| video-animado-infantil | **criar-video-infantil** |
+| video-letra-telao | **criar-letra-no-telao** |
+| video-tour-do-site | **gravar-site** |
+
+O que melhorou:
+
+- **criar-orcamento**: valor na moeda do cliente, com o campo `moeda`; cotação e validade nas condições.
+- **gravar-site**: tamanho da tela no roteiro, `ocultar` para aviso de cookies e as ações `topo` e `escolher`.
+- **criar-narracao**: `narrar.py legenda` cria a legenda em SRT, sem gastar créditos.
+- **criar-letra-no-telao**: `--folha` mostra todas as telas antes do vídeo, e tempo errado para com aviso.
+- **criar-carrossel**: story com texto embaixo dos botões do Instagram é recusado; texto alternativo e um link por peça.
+- **criar-video-infantil**: retrospectiva com fotos da turma.
+- **criar-reel-de-servico** e **criar-video-infantil**: o volume do áudio sai ajustado.
+- **criar-reel-de-servico**: legenda na tela e cuidado com o que identifica o cliente.
+- **criar-reel-de-sites**: a copy começa pela dor de quem compra.
+- **atualizar-portfolio**: mensagem pronta para pedir autorização ao cliente.
+- **conectar-dominio**: protege o e-mail, guarda como desfazer e avisa o vencimento.
 
 ## 1.3.0 (24/12/2026)
 

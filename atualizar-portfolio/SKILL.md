@@ -1,5 +1,5 @@
 ---
-name: projeto-no-portfolio
+name: atualizar-portfolio
 description: "Adiciona, tira ou atualiza um projeto no portfólio de um site e publica. Use em 'adicione no portfólio', 'tire esse cliente', 'atualize meus projetos'."
 ---
 

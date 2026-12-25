@@ -1,5 +1,5 @@
 ---
-name: reel-de-portfolio
+name: criar-reel-de-sites
 description: "Cria reel que mostra projetos digitais do portfólio funcionando na tela, com copy, narração, capa e legenda. Use em 'reel do portfólio', 'mostre meus projetos em vídeo'."
 ---
 
@@ -7,7 +7,7 @@ description: "Cria reel que mostra projetos digitais do portfólio funcionando n
 
 Mostra projetos reais funcionando, para quem assiste querer um também. A ordem que evita retrabalho é copy, prévia sem som, narração e vídeo final, com uma aprovação em cada parada.
 
-Para o vídeo de um serviço feito (limpeza, reforma), use `reel-de-servico`.
+Para o vídeo de um serviço feito (limpeza, reforma), use `criar-reel-de-servico`.
 
 ## Perguntar antes de começar
 

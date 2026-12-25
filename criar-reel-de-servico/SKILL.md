@@ -1,11 +1,11 @@
 ---
-name: reel-de-servico
+name: criar-reel-de-servico
 description: "Cria reel vertical com vídeos e fotos reais de um serviço feito, com roteiro, narração, capa e legenda. Use em 'faça um reel', 'vídeo pro Instagram', 'mídias do atendimento no Drive'."
 ---
 
 # Reel de serviço
 
-Para mostrar projetos digitais, use `reel-de-portfolio`.
+Para mostrar projetos digitais, use `criar-reel-de-sites`.
 
 Um bom reel de serviço abre com o trabalho acontecendo, vende uma ideia e termina num pedido. O retrabalho vem de gerar o vídeo antes de aprovar roteiro, quadros e voz.
 
@@ -47,13 +47,13 @@ O texto tem que vender. "A extratora lava o veludo" só descreve. "Pensando em t
 
 ## 3. Gerar
 
-- Para a voz, use a skill `narracao-elevenlabs`, se estiver instalada.
+- Para a voz, use a skill `criar-narracao`, se estiver instalada.
 - Gere a voz primeiro e monte as cenas pela duração real de cada frase, com uma pausa entre elas.
 - Voz natural, um pouco mais lenta, gravada numa tomada só. Evite voz de locutor de rede social.
 - Reel de fotos: parta de `exemplo/reel.html` e grave com `node scripts/gravar-cena.js reel.html reel.mp4 narracao.mp3` (o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Com `--quadros 0,5,12` antes do arquivo, sai uma folha para conferir. Vídeos: corte e junte com ffmpeg.
 - Corte seco ou movimento de câmera. Efeito que volta à cena anterior parece travamento.
 - Logo sem fundo. Sem caixa colorida atrás de texto, sem lupa, código de cor ou explicação técnica.
-- Legenda no vídeo, porque muita gente assiste sem som. Com a `narracao-elevenlabs`, ela sai de `narrar.py legenda`; uma ou duas linhas, dentro da área livre.
+- Legenda no vídeo, porque muita gente assiste sem som. Com a `criar-narracao`, ela sai de `narrar.py legenda`; uma ou duas linhas, dentro da área livre.
 - Esconda placa de carro, número de casa, documento e rosto de quem não autorizou.
 - Confira alguns quadros antes do render final e transcreva o áudio para ver se a fala saiu certa.
 

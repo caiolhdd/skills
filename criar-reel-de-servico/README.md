@@ -4,7 +4,7 @@ Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, 
 
 ![Quatro cenas do reel de uma padaria fictícia](exemplo/previa.jpg)
 
-[Assista com som](exemplo/video.mp4) (20 s, feito só com cinco fotos e narração da [ElevenLabs](../narracao-elevenlabs/)).
+[Assista com som](exemplo/video.mp4) (20 s, feito só com cinco fotos e narração da [ElevenLabs](../criar-narracao/)).
 
 ## Peça assim
 
@@ -20,7 +20,7 @@ Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, 
 
 ## O que precisa
 
-Node 18+, Playwright e ffmpeg. Combina com a skill [narracao-elevenlabs](../narracao-elevenlabs/).
+Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).
 
 Para instalar, veja o [guia na página inicial](../README.md#instalar).
 

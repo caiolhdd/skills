@@ -1,5 +1,5 @@
 ---
-name: video-tour-do-site
+name: gravar-site
 description: "Grava vídeo de tour de um site no computador, com cursor, rolagem e cliques, para mandar ao cliente. Use em 'faça o vídeo do site', 'mostre o site em vídeo', 'vídeo clicando nas coisas'."
 ---
 

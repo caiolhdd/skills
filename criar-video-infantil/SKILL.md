@@ -1,5 +1,5 @@
 ---
-name: video-animado-infantil
+name: criar-video-infantil
 description: "Cria vídeo com personagens animados ou retrospectiva com fotos da turma. Use em 'bonequinhos animados', 'minifilme das crianças', 'mensagem do Papai Noel', 'retrospectiva da creche'."
 ---
 
@@ -9,7 +9,7 @@ description: "Cria vídeo com personagens animados ou retrospectiva com fotos da
 
 Se a pessoa mandou fotos reais da turma e quer lembrar o ano, o pedido é outro: vá para [Retrospectiva com fotos](#retrospectiva-com-fotos).
 
-Para vídeo só com a letra da música, use `video-letra-telao`.
+Para vídeo só com a letra da música, use `criar-letra-no-telao`.
 
 ## Perguntar antes de começar
 
@@ -40,7 +40,7 @@ Quando ele pedir "um para eu ver", entregue um. Fazer todos gasta tempo e tokens
 - Confira com `node scripts/gravar-cena.js --quadros 1,4,8 cena.html quadros.jpg`. Depois grave com `node scripts/gravar-cena.js cena.html video.mp4 [audio]`. O caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`.
 - Mostre a ação em vez de escrevê-la. Texto na tela só quando a criança precisa ler.
 - No telão, letra grande o bastante para o fundo da sala.
-- Voz: use a skill `narracao-elevenlabs`, se estiver instalada. Mande amostras de duas opções com a mesma frase. Depois sincronize pelo tempo de cada palavra.
+- Voz: use a skill `criar-narracao`, se estiver instalada. Mande amostras de duas opções com a mesma frase. Depois sincronize pelo tempo de cada palavra.
 - Se a narração vem depois, deixe o tempo da fala livre e entregue uma lista com o segundo em que cada uma entra.
 - Música e letra: só com direito de uso, em domínio público ou compostas para o vídeo. A letra protegida vem de quem pede.
 - Gravação e foto de criança ficam na pasta do projeto, nunca em repositório.

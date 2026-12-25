@@ -20,7 +20,7 @@ Cria animação com personagens desenhados para festa, escola, igreja ou uma men
 
 ## O que precisa
 
-Node 18+, Playwright e ffmpeg. Combina com a skill [narracao-elevenlabs](../narracao-elevenlabs/).
+Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).
 
 Para instalar, veja o [guia na página inicial](../README.md#instalar).
 

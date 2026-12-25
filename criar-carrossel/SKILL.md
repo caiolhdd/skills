@@ -1,5 +1,5 @@
 ---
-name: carrossel-instagram
+name: criar-carrossel
 description: "Cria carrossel ou stories de Instagram com material real e copy que vende, com aprovação do texto e das imagens. Use em 'crie um carrossel', 'post nesse estilo', 'stories'."
 ---
 

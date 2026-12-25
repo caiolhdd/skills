@@ -15,7 +15,7 @@ Monta o documento com os valores confirmados antes e as contas feitas por códig
 - Orçamento em PDF de até 2 páginas, com a sua marca
 - Valor na moeda do cliente, quando ele é de outro país
 
-O cliente fechou? O contrato é com a skill [contrato-de-servico](../contrato-de-servico/).
+O cliente fechou? O contrato é com a skill [criar-contrato](../criar-contrato/).
 
 ## O que precisa
 

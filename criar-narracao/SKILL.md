@@ -1,5 +1,5 @@
 ---
-name: narracao-elevenlabs
+name: criar-narracao
 description: "Gera narração em português com a ElevenLabs: escolhe a voz, grava, divide por fala e confere os nomes. Use em 'narre esse texto', 'voz para o vídeo', 'gere o áudio', 'troque a voz'."
 ---
 
