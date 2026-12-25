@@ -41,6 +41,12 @@ Depois, veja em `clausulas.md` a linha do serviço e pergunte só o que ela pede
 
 **O que não for dito, assuma e avise:** nada vira cláusula. O que ninguém combinou vai para a lista de decisões.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** de orçamento, conversa ou áudio, monte `ponto | o que foi dito | de onde veio`. Duas fontes que se contradizem viram pergunta, com as duas versões lado a lado. Contrato antigo serve de estrutura; cláusula dele só entra se foi combinada agora.
+- **Ferramentas:** busca na web para ler a lei em vigor na fonte oficial; Drive ou Gmail para achar o combinado; o gerador do modelo para conferir documentos, somas e datas.
+- **Resposta na primeira parada:** só os três blocos da etapa 1, abaixo. As decisões vêm numeradas, para a pessoa responder "1a, 2b".
+
 ## 1. Explicar e decidir, e parar
 
 Mande três blocos curtos, em linguagem simples:

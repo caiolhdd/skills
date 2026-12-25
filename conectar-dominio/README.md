@@ -15,6 +15,10 @@ Liga um domínio a um projeto na Vercel e descobre por que o endereço não abre
 - Cópia dos registros antigos, para desfazer
 - Data de vencimento do domínio
 
+## Material pronto
+
+- [Problemas comuns e mensagens prontas para o cliente](problemas.md)
+
 ## O que precisa
 
 Conta na Vercel e acesso ao painel do domínio.

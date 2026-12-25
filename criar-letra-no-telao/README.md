@@ -15,6 +15,10 @@ Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por te
 - Vídeo MP4 em 1920×1080 com o áudio
 - Roteiro com o tempo de cada verso
 
+## Material pronto
+
+- [Guia para marcar os tempos e dividir a letra](marcar-tempos.md)
+
 ## O que precisa
 
 Node 18+, Playwright e ffmpeg.

@@ -17,6 +17,10 @@ Monta o documento com os valores confirmados antes e as contas feitas por códig
 
 O cliente fechou? O contrato é com a skill [criar-contrato](../criar-contrato/).
 
+## Material pronto
+
+- [Escopos por serviço, condições e mensagens de negociação](textos.md)
+
 ## O que precisa
 
 Node 18+, Playwright.

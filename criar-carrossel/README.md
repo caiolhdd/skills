@@ -30,6 +30,10 @@ Rodei uma vez cada, com o mesmo modelo e as mesmas fotos, sem retoque. O pedido 
 - Telas em JPG, 1080×1350 ou 1080×1920
 - Legenda com hashtags
 
+## Material pronto
+
+- [Ganchos, oito estruturas prontas, legendas e stories](ideias.md)
+
 ## O que precisa
 
 Node 18+, Playwright.

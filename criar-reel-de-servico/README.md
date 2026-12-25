@@ -18,6 +18,10 @@ Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, 
 - Vídeo vertical com legenda na tela e volume ajustado
 - Capa e texto do post
 
+## Material pronto
+
+- [Roteiros por tipo de serviço e a lista do que filmar](roteiros.md)
+
 ## O que precisa
 
 Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).

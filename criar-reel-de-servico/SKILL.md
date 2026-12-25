@@ -24,6 +24,12 @@ Se houver memória ou arquivos do projeto sobre o cliente, leia antes: voz, core
 
 Faltou o "antes"? Não simule: conte o processo e feche no resultado. Se o "depois" está molhado, peça uma foto seca.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** numa tabela, `arquivo | o que mostra | melhor trecho | uso`. Do reel que a pessoa gosta, anote o tempo até a primeira ação, quantos cortes há e como termina, e diga o que vai aproveitar.
+- **Ferramentas:** Drive para os originais; ffmpeg para tirar quadros e ver o vídeo inteiro antes de opinar; `criar-narracao` para voz e legenda.
+- **Resposta na primeira parada:** a tabela das mídias, os três ângulos, o roteiro do recomendado e uma pergunta só: "sigo com este?".
+
 ## 1. Analisar as mídias
 
 Olhe cada arquivo, inclusive quadros dos vídeos. Anote o que mostra, o melhor trecho em segundos e o que não serve. Diga o que a imagem prova de verdade: tecido molhado parece mais escuro e não é "a cor voltando".
@@ -37,6 +43,8 @@ Mande numa mensagem só e espere o ok:
 3. **Duas ou três amostras de voz** com a primeira frase.
 
 ### Roteiro
+Em `roteiros.md` há modelos por tipo de serviço, ganchos, capa e a lista do que pedir para filmar. Se o material ainda não existe, mande essa lista primeiro.
+
 - 0 a 2 s: gancho já com movimento e texto na tela. O trabalho aparece no primeiro quadro.
 - Meio: a imagem muda a cada frase e cada fala combina com o que se vê.
 - Virada: o resultado em tela cheia, com ANTES e DEPOIS quando houver.

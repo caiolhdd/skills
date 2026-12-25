@@ -23,7 +23,15 @@ Para o vídeo de um serviço feito (limpeza, reforma), use `criar-reel-de-servic
 | Pessoas | Nome e produto, sem foto. Foto só com autorização dela |
 | Voz | Natural, em português |
 
+## Referências, ferramentas e resposta
+
+- **Referências:** abra cada site e use antes de escrever. Anote numa tabela `projeto | ação que só ele tem | onde fica na página`. Se a pessoa mandar um reel de que gosta, diga se o que agrada é o ritmo, a abertura ou o visual.
+- **Ferramentas:** navegador para achar as ações e os seletores; mensagens ou depoimentos do cliente, se a pessoa liberar, para tirar a dor com as palavras de quem comprou.
+- **Resposta na primeira parada:** a dor, a promessa e a prova em uma linha cada, a tabela das cenas e as duas aberturas alternativas.
+
 ## 1. Copy, e parar
+
+Em `roteiros.md` estão os quatro formatos, a dor por tipo de cliente, aberturas, encerramentos e legenda.
 
 Antes de escrever, responda em uma linha cada: que dor tem quem vai comprar, por que resolveria com você e o que ganha. A abertura sai dessa dor.
 

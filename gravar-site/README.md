@@ -14,6 +14,10 @@ Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 - Vídeo MP4 em 1440×900 ou no tamanho que você escolher
 - Roteiro que regrava tudo quando o site muda
 
+## Material pronto
+
+- [Percursos por tipo de site e mensagens para mandar com o vídeo](roteiros.md)
+
 ## O que precisa
 
 Node 18+, Playwright e ffmpeg.

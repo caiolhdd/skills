@@ -38,6 +38,12 @@ Se o cliente mandou mensagem ou áudio, transforme em lista o que ele pediu. Cad
 | Revisões | Não aparecem. Só entram com confirmação |
 | Prazo | Não aparece. Prazo só entra com confirmação |
 
+## Referências, ferramentas e resposta
+
+- **Referências:** da conversa com o cliente, monte `pedido | onde ele disse | entra em qual opção`. Orçamento antigo serve para tom e condições, não para preço: confirme o valor de hoje.
+- **Ferramentas:** busca na web para câmbio e taxa do dia, com fonte e data; Gmail ou Drive para achar o que foi combinado; o gerador do modelo para as contas.
+- **Resposta antes do PDF:** uma tabela `opção | o que inclui | total | parcelas`, o que falta confirmar e o que você assumiu. Na entrega, junte a mensagem pronta para enviar.
+
 ## Orçamento pelo modelo
 
 O modelo fica em `modelo/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e precisa de Node e Playwright. Leia o `LEIA-ME.md` dele e guarde os dados da empresa num `orcamento.json` da própria pessoa, para reaproveitar. Não mude os arquivos da skill: uma atualização apaga.
@@ -54,6 +60,8 @@ O modelo fica em `modelo/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e prec
 - Antes de prometer um meio de pagamento, confira na página oficial em que moeda ele recebe e que conta exige.
 
 ## Texto
+
+Em `textos.md` há escopos por serviço, condições, estrutura de proposta e mensagens para enviar, retomar e responder "está caro".
 
 - Formal e direto.
 - Prometa só o que a empresa entrega, em linguagem que o cliente entende.
