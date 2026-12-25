@@ -18,6 +18,10 @@ Cria animação com personagens desenhados para festa, escola, igreja ou uma men
 - Estilo dos personagens para aprovar
 - Vídeo para telão ou celular
 
+## Material pronto
+
+- [Miniroteiros, movimento e pedido de autorização de imagem](roteiros.md)
+
 ## O que precisa
 
 Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).

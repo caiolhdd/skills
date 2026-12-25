@@ -17,6 +17,10 @@ Grava narração natural em português com a sua conta da ElevenLabs, divide o �
 - Legenda em SRT, no tempo da fala
 - Transcrição com o segundo de cada palavra
 
+## Material pronto
+
+- [Guia de texto para voz](escrever-para-voz.md): duração, números, pausas e modelos
+
 ## O que precisa
 
 Python 3.9+, ffmpeg e uma chave da ElevenLabs.

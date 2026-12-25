@@ -26,7 +26,7 @@ Para vídeo só com a letra da música, use `criar-letra-no-telao`.
 
 ## Etapas, com uma aprovação em cada
 
-1. **Lista de cenas.** Tire do roteiro o que acontece em cada uma: quem aparece, o que faz, o que se ouve. Siga o PDF à risca e pergunte antes de cortar ou inventar.
+1. **Lista de cenas.** Se não houver roteiro, ofereça um de `roteiros.md`, que também tem movimento, divisão do tempo e pedido de autorização. Se houver, tire do roteiro o que acontece em cada uma: quem aparece, o que faz, o que se ouve. Siga o PDF à risca e pergunte antes de cortar ou inventar.
 2. **Estilo.** De três a quatro imagens paradas, com os personagens e cenários definitivos.
 3. **Movimento.** Um teste de 10 s da cena mais importante.
 4. **Uma cena completa.** Só então as outras, uma por vez.

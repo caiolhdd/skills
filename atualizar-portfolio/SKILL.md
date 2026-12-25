@@ -31,7 +31,7 @@ A autorização vale só para o que está na lista. Pedido para tirar se atende 
 ## Fazer
 
 1. Leia as regras do repositório (`CLAUDE.md`, `README`) e descubra onde os projetos são registrados. Se cada página repete a lista, proponha uma fonte única.
-2. Anote só o que está visível no projeto. Nada de número, resultado ou depoimento sem confirmação.
+2. Em `textos.md` estão as perguntas para contar o projeto, a estrutura da página, exemplos de frase e os pedidos de depoimento e retirada. Anote só o que está visível no projeto. Nada de número, resultado ou depoimento sem confirmação.
 3. Capture as telas do projeto publicado, no computador e no celular, sem aviso de cookies nem dado pessoal.
 4. Escreva uma frase que só serve para aquele projeto. Se ela couber em outro, reescreva. O mérito do trabalho é do cliente: o livro é dela, o site é que foi feito por você.
 5. Confira as imagens em conexão lenta, a página no celular, os links e a imagem de compartilhamento.

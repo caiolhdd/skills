@@ -1,5 +1,20 @@
 # Novidades
 
+## 1.6.0 (24/12/2026)
+
+Todas as skills agora trazem material pronto para adaptar, além do passo a passo.
+
+- **criar-carrossel**: ganchos por família, oito estruturas tela por tela, legendas e stories.
+- **criar-reel-de-servico**: roteiros por tipo de serviço e a lista do que pedir para filmar.
+- **criar-reel-de-sites**: quatro formatos, a dor de cada cliente, aberturas e encerramentos.
+- **criar-orcamento**: escopos por serviço, condições e mensagens de negociação.
+- **atualizar-portfolio**: perguntas, estrutura da página e pedido de depoimento.
+- **criar-narracao**: duração por palavras, números e siglas, pausas e modelos de texto.
+- **gravar-site**: percursos por tipo de site, tempos de pausa e solução de erros.
+- **criar-video-infantil**: miniroteiros, movimento e pedido de autorização de imagem.
+- **criar-letra-no-telao**: tabela de tempos por andamento e cuidados do dia.
+- **conectar-dominio**: causa por sintoma e mensagens prontas para o cliente.
+
 ## 1.5.0 (24/12/2026)
 
 - **criar-contrato** ficou completa:

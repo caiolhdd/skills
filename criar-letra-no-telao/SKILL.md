@@ -36,7 +36,7 @@ Um verso por tela, em letra grande, no tempo da música.
    - O título fica na tela de 0 s até o primeiro trecho. `texto` vazio marca trecho instrumental e mostra o próximo verso em cinza.
    - `\n` separa os versos. Cada verso ocupa até duas linhas.
 
-2. Marque os tempos. Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. Em `inicio`, ponha o segundo do canto menos 0,35, para a tela entrar um pouco antes.
+2. Marque os tempos (`marcar-tempos.md` tem a tabela por andamento, como dividir a letra e o que conferir no dia). Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. Em `inicio`, ponha o segundo do canto menos 0,35, para a tela entrar um pouco antes.
 3. Rode `node scripts/gerar.js --folha roteiro.json telas.jpg` e mande a imagem: a pessoa confere a letra inteira antes do vídeo. Erro de letra no telão todo mundo vê.
 4. Com o ok, rode `node scripts/gerar.js roteiro.json saida.mp4` (Node, Playwright e ffmpeg; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Sai em 1920×1080. O script recusa verso fora de ordem ou depois do fim da música.
 

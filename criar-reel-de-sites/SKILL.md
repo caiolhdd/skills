@@ -25,6 +25,8 @@ Para o vídeo de um serviço feito (limpeza, reforma), use `criar-reel-de-servic
 
 ## 1. Copy, e parar
 
+Em `roteiros.md` estão os quatro formatos, a dor por tipo de cliente, aberturas, encerramentos e legenda.
+
 Antes de escrever, responda em uma linha cada: que dor tem quem vai comprar, por que resolveria com você e o que ganha. A abertura sai dessa dor.
 
 Abra cada projeto e escolha uma coisa que só ele faz. Mande numa tabela: projeto, o que aparece, texto na tela, fala. Junte a legenda e duas aberturas alternativas. **Não grave antes do ok.**

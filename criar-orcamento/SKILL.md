@@ -55,6 +55,8 @@ O modelo fica em `modelo/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e prec
 
 ## Texto
 
+Em `textos.md` há escopos por serviço, condições, estrutura de proposta e mensagens para enviar, retomar e responder "está caro".
+
 - Formal e direto.
 - Prometa só o que a empresa entrega, em linguagem que o cliente entende.
 - Valor à vista, número de parcelas e valor da parcela sempre juntos.

@@ -17,6 +17,10 @@ Mostra seus projetos digitais funcionando na tela, num vídeo vertical com títu
 - Prévia sem som para aprovar
 - Vídeo 1080×1920, capa e legenda
 
+## Material pronto
+
+- [Quatro formatos, a dor de cada cliente e falas prontas](roteiros.md)
+
 ## O que precisa
 
 Node 18+, Playwright, ffmpeg e, para a voz, Python 3.9+ e uma chave da ElevenLabs.

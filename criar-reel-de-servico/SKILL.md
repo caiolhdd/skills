@@ -37,6 +37,8 @@ Mande numa mensagem só e espere o ok:
 3. **Duas ou três amostras de voz** com a primeira frase.
 
 ### Roteiro
+Em `roteiros.md` há modelos por tipo de serviço, ganchos, capa e a lista do que pedir para filmar. Se o material ainda não existe, mande essa lista primeiro.
+
 - 0 a 2 s: gancho já com movimento e texto na tela. O trabalho aparece no primeiro quadro.
 - Meio: a imagem muda a cada frase e cada fala combina com o que se vê.
 - Virada: o resultado em tela cheia, com ANTES e DEPOIS quando houver.

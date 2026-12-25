@@ -35,6 +35,8 @@ Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em
 
 ## Conferir
 
+Se algo não abrir, vá para `problemas.md`: causa por sintoma, erros de preenchimento, prazos e mensagens prontas para o cliente.
+
 Quando ele disser "veja", confira e responda com o que encontrou, não com "aguarde":
 
 - `dig +short A dominio` e `dig +short CNAME www.dominio`, comparando com o que a Vercel pede.

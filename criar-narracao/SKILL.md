@@ -40,6 +40,8 @@ Mande duas ou três amostras, com uma recomendada, e espere a escolha. Voz clona
 
 ## 3. Escrever para o ouvido
 
+Em `escrever-para-voz.md` estão a duração por quantidade de palavras, como escrever números e siglas, pausas, modelos de texto e o que fazer quando a voz sai errada.
+
 - Um bloco por fala, com uma linha em branco entre eles.
 - Frases curtas. Número, sigla e endereço por extenso, como se fala.
 - Nome difícil: escreva como soa e guarde a grafia certa para a tela.

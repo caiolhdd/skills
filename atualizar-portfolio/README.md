@@ -14,6 +14,10 @@ Inclui, tira ou atualiza um projeto no seu site, só com o que dá para conferir
 - Texto que só serve para aquele projeto
 - Publicação depois do seu ok
 
+## Material pronto
+
+- [Perguntas, estrutura da página e pedido de depoimento](textos.md)
+
 ## O que precisa
 
 O código do seu site e um navegador para as telas.

@@ -22,6 +22,8 @@ Se a pessoa disser para fazer tudo de uma vez, siga com a opção recomendada se
 
 ## 1. Texto, e parar
 
+Parta de `ideias.md`: ganchos por família, estruturas tela por tela, legendas e sequências de stories.
+
 Mande três ganchos diferentes de verdade, com um recomendado, e o texto de todas as telas do recomendado.
 
 | Tipo | Caminho das telas |

@@ -25,7 +25,7 @@ Se o cliente fez pedidos em prints ou mensagens, liste-os: cada um precisa apare
 
 O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O caminho é a partir da pasta desta skill (`${CLAUDE_SKILL_DIR}`). Há um exemplo pronto em `exemplo/`.
 
-1. Escreva o `roteiro.json`:
+1. Escreva o `roteiro.json`. Em `roteiros.md` há percursos por tipo de site, tempos de pausa, dicas de seletor e solução de erros:
 
 ```json
 {
