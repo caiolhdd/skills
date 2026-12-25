@@ -1,0 +1,67 @@
+{
+  "exemplo": true,
+  "local": "Cidade Exemplo/UF",
+  "partes": [
+    {
+      "papel": "Contratante",
+      "nome": "Livraria Exemplo Ltda.",
+      "documento": "00.000.000/0000-00",
+      "endereco": "Rua Fictícia, 100, Cidade Exemplo/UF",
+      "contato": "e-mail contato@exemplo.com",
+      "representante": {
+        "nome": "Maria Exemplo",
+        "cpf": "000.000.000-00"
+      }
+    },
+    {
+      "papel": "Contratado",
+      "nome": "João Fictício",
+      "qualificacao": "brasileiro, desenvolvedor",
+      "documento": "000.000.000-00",
+      "endereco": "Avenida Imaginária, 200, Cidade Exemplo/UF",
+      "contato": "e-mail joao@exemplo.com"
+    }
+  ],
+  "titulo": "Primeiro termo aditivo",
+  "abertura": "As partes alteram o Contrato de criação de site assinado em {{data:2027-02-01}}, só no que está escrito abaixo.",
+  "pagamento": {
+    "total": 600,
+    "parcelas": [
+      {
+        "valor": 300,
+        "data": "2027-02-20"
+      },
+      {
+        "valor": 300,
+        "data": "2027-03-20"
+      }
+    ]
+  },
+  "clausulas": [
+    {
+      "titulo": "O que muda no serviço",
+      "itens": [
+        "Passa a fazer parte do objeto a criação de uma agenda de eventos, com inscrição pelo WhatsApp."
+      ]
+    },
+    {
+      "titulo": "Prazo",
+      "itens": [
+        "A entrega, antes prevista para {{data:2027-03-10}}, passa para {{data:2027-03-24}}."
+      ]
+    },
+    {
+      "titulo": "Valor adicional",
+      "itens": [
+        "O acréscimo é de {{total}}, pago por Pix, além das parcelas do contrato:",
+        "{{parcelas}}"
+      ]
+    },
+    {
+      "titulo": "O que não muda",
+      "itens": [
+        "Continuam valendo todas as outras cláusulas do contrato."
+      ]
+    }
+  ]
+}

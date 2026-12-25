@@ -1,0 +1,55 @@
+{
+  "exemplo": true,
+  "local": "Cidade Exemplo/UF",
+  "partes": [
+    {
+      "papel": "Contratante",
+      "nome": "Livraria Exemplo Ltda.",
+      "documento": "00.000.000/0000-00",
+      "endereco": "Rua Fictícia, 100, Cidade Exemplo/UF",
+      "contato": "e-mail contato@exemplo.com",
+      "representante": {
+        "nome": "Maria Exemplo",
+        "cpf": "000.000.000-00"
+      }
+    },
+    {
+      "papel": "Contratado",
+      "nome": "João Fictício",
+      "qualificacao": "brasileiro, desenvolvedor",
+      "documento": "000.000.000-00",
+      "endereco": "Avenida Imaginária, 200, Cidade Exemplo/UF",
+      "contato": "e-mail joao@exemplo.com"
+    }
+  ],
+  "titulo": "Termo de entrega",
+  "abertura": "Este termo registra a entrega do serviço do Contrato de criação de site assinado pelas partes em {{data:2027-02-01}}.",
+  "clausulas": [
+    {
+      "titulo": "O que foi entregue",
+      "itens": [
+        {
+          "texto": "Em {{data:2027-03-08}}, o Contratado entregou e o Contratante conferiu:",
+          "lista": [
+            "o site publicado em livraria-exemplo.com.br, com as páginas do Anexo 1 do contrato;",
+            "60 livros cadastrados;",
+            "os acessos de administração, enviados em separado."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Pendências",
+      "itens": [
+        "Não há pendência."
+      ]
+    },
+    {
+      "titulo": "Efeitos",
+      "itens": [
+        "O Contratante aceita a entrega. A partir desta data vence a última parcela e começa a garantia de 90 dias prevista no contrato.",
+        "O aceite não retira do Contratante os direitos que a lei dá em caso de defeito."
+      ]
+    }
+  ]
+}

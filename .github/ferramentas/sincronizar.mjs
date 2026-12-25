@@ -6,6 +6,7 @@ import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 const DESTINOS = {
   'navegador.js': [
     'criar-carrossel/scripts',
+    'criar-contrato/modelo',
     'criar-orcamento/modelo',
     'criar-reel-de-sites/scripts',
     'criar-reel-de-servico/scripts',

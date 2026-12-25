@@ -29,7 +29,7 @@ More samples, with sound: [service reel](criar-reel-de-servico/exemplo/video.mp4
 | [**gravar-site**](gravar-site/) | Desktop video tour of a website | Computer |
 | [**criar-video-infantil**](criar-video-infantil/) | Character animation for children, or a class photo retrospective | Computer |
 | [**criar-orcamento**](criar-orcamento/) | Quotes and proposals in PDF | Phone or computer |
-| [**criar-contrato**](criar-contrato/) | Service contract drafts, based on Brazilian law | Phone or computer |
+| [**criar-contrato**](criar-contrato/) | Service contracts, amendments, terminations and delivery terms in PDF, based on Brazilian law | Phone or computer |
 
 Extras: [**criar-letra-no-telao**](criar-letra-no-telao/) (song lyrics for a projector), [**atualizar-portfolio**](atualizar-portfolio/) (add a project to your portfolio site) and [**conectar-dominio**](conectar-dominio/) (connect a custom domain on Vercel).
 

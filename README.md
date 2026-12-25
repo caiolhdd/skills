@@ -42,7 +42,7 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 | [**gravar-site**](gravar-site/) | Vídeo de um site em uso no computador | Computador |
 | [**criar-video-infantil**](criar-video-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
 | [**criar-orcamento**](criar-orcamento/) | Orçamento e proposta em PDF | Celular ou computador |
-| [**criar-contrato**](criar-contrato/) | Contrato e termo de entrega, só com o que foi combinado | Celular ou computador |
+| [**criar-contrato**](criar-contrato/) | Contrato, aditivo, distrato e termo de entrega em PDF, só com o que foi combinado | Celular ou computador |
 
 ### Extras
 
