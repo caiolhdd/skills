@@ -18,6 +18,10 @@ Same model, same photos, one attempt each.
 
 More samples, with sound: [service reel](criar-reel-de-servico/exemplo/video.mp4), [children's animation](criar-video-infantil/exemplo/video.mp4) and [portfolio reel](criar-reel-de-sites/exemplo/reel.mp4).
 
+## Asking for better results
+
+[como-pedir.md](como-pedir.md) (in Portuguese) gathers advice from the creator of Claude Code, Anthropic and everyday users, with a ready-made request for each skill.
+
 ## Skills
 
 | Skill | What it does | Works best on |

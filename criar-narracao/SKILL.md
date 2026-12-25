@@ -19,6 +19,12 @@ O script é `scripts/narrar.py`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`). P
 
 **O que não for dito, assuma e avise:** português do Brasil, voz natural e um pouco mais lenta que a de locutor.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** se houver um áudio de que a pessoa goste, descreva o que ouviu ou transcreveu (velocidade, pausas, energia) e confirme antes de procurar voz parecida. Imitar a voz de alguém exige autorização dessa pessoa.
+- **Ferramentas:** `narrar.py` para vozes, amostras e conferência; site ou perfil de quem é citado para confirmar nome e pronúncia.
+- **Resposta antes de gerar:** o texto já escrito para a voz, a duração estimada, a lista `como se escreve | como se fala` e quantos caracteres vai gastar.
+
 ## 1. Conferir a chave
 
 Rode `python3 scripts/narrar.py conta`. Se faltar a chave, ofereça os dois caminhos na mesma mensagem: configurar, como abaixo, ou gerar no site da ElevenLabs (veja "Sem chave ou sem rede"). Já peça também o texto.

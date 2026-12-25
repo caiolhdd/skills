@@ -2,6 +2,8 @@
 
 Textos para adaptar ao que foi combinado. O que está entre colchetes precisa de resposta; sem ela, a linha sai.
 
+**Nesta página:** escopos por serviço · condições · opções que ajudam a escolher · estrutura da proposta · mensagens · antes de dar o preço.
+
 ## Escopos por serviço
 
 Escreva o que dá para contar. "Site completo" gera discussão; "até 6 páginas" não.

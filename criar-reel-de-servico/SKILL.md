@@ -24,6 +24,12 @@ Se houver memória ou arquivos do projeto sobre o cliente, leia antes: voz, core
 
 Faltou o "antes"? Não simule: conte o processo e feche no resultado. Se o "depois" está molhado, peça uma foto seca.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** numa tabela, `arquivo | o que mostra | melhor trecho | uso`. Do reel que a pessoa gosta, anote o tempo até a primeira ação, quantos cortes há e como termina, e diga o que vai aproveitar.
+- **Ferramentas:** Drive para os originais; ffmpeg para tirar quadros e ver o vídeo inteiro antes de opinar; `criar-narracao` para voz e legenda.
+- **Resposta na primeira parada:** a tabela das mídias, os três ângulos, o roteiro do recomendado e uma pergunta só: "sigo com este?".
+
 ## 1. Analisar as mídias
 
 Olhe cada arquivo, inclusive quadros dos vídeos. Anote o que mostra, o melhor trecho em segundos e o que não serve. Diga o que a imagem prova de verdade: tecido molhado parece mais escuro e não é "a cor voltando".

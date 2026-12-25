@@ -24,6 +24,12 @@ Para vídeo só com a letra da música, use `criar-letra-no-telao`.
 - Nome de quem recebe e como se pronuncia.
 - Vai ter QR code? Então, onde o vídeo fica hospedado? Decida antes, porque o código impresso não muda.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** de um desenho de que a pessoa goste, aproveite clima, cores e ritmo, e crie personagens próprios. Não copie personagem conhecido. De foto da criança, com autorização, use só os traços que a família quer ver, como óculos ou cachos.
+- **Ferramentas:** Drive para receber fotos em original; `criar-narracao` para as vozes; o gravador com `--quadros` para mostrar a cena parada.
+- **Resposta na primeira parada:** a lista de cenas em tabela, com a duração total, e as dúvidas numeradas com sugestão.
+
 ## Etapas, com uma aprovação em cada
 
 1. **Lista de cenas.** Se não houver roteiro, ofereça um de `roteiros.md`, que também tem movimento, divisão do tempo e pedido de autorização. Se houver, tire do roteiro o que acontece em cada uma: quem aparece, o que faz, o que se ouve. Siga o PDF à risca e pergunte antes de cortar ou inventar.

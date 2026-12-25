@@ -21,6 +21,12 @@ O vídeo mostra o site inteiro funcionando na **tela do computador**. Grave a ve
 
 Se o cliente fez pedidos em prints ou mensagens, liste-os: cada um precisa aparecer no vídeo.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** dos prints e mensagens do cliente, monte `pedido | em que passo aparece`. Pedido sem passo volta como pergunta. Se houver um vídeo anterior aprovado, siga o ritmo e a duração dele.
+- **Ferramentas:** navegador para percorrer o site antes e achar os seletores; ffmpeg para olhar os quadros.
+- **Resposta antes de gravar:** o percurso em até 8 linhas, a duração estimada e onde o vídeo para. Se a pessoa já pediu o vídeo direto, grave e mande o percurso junto.
+
 ## Gravar
 
 O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O caminho é a partir da pasta desta skill (`${CLAUDE_SKILL_DIR}`). Há um exemplo pronto em `exemplo/`.

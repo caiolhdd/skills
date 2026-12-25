@@ -15,6 +15,12 @@ Um verso por tela, em letra grande, no tempo da música.
 
 **Pergunte na mesma mensagem, sem travar o trabalho:** existe uma versão cantada? Playback sem voz obriga a estimar o tempo; com a voz ele fica certo.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** diga o papel de cada arquivo: playback é o som do vídeo, versão cantada serve para o tempo, letra enviada é a que vale na escrita. Se a gravação canta algo diferente da letra, mostre o verso e pergunte.
+- **Ferramentas:** `narrar.py conferir`, da `criar-narracao`, para achar o segundo de cada palavra; ffmpeg para ver onde a música muda de volume.
+- **Resposta antes do vídeo:** a folha com todas as telas, os trechos com tempo estimado e os versos em dúvida.
+
 ## Fazer
 
 1. Escreva o roteiro:

@@ -19,6 +19,12 @@ Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em
 
 **O que não for dito, assuma e avise:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** o print da zona DNS e a consulta são a verdade; compare os dois e aponte diferença. Tutorial e domínio de outro cliente não servem de fonte para valores.
+- **Ferramentas:** conector da Vercel para ler os registros e a situação; `dig` e `whois` para conferir de fora; documentação oficial do registrador quando o menu não for o descrito aqui.
+- **Resposta a cada passo:** uma ação por mensagem, com o valor pronto para copiar e o que a pessoa deve ver depois. Na conferência, use `registro | esperado | encontrado`.
+
 ## Fazer
 
 1. Procure o projeto na Vercel antes de criar outro. Crie no time certo e adicione o domínio e o `www`.

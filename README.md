@@ -29,6 +29,10 @@ Mesmo modelo, mesmas fotos, uma tentativa cada. Com a skill, a foto ocupa a tela
 
 O maior ganho não aparece na imagem: a skill pergunta o que falta antes de começar e mostra o texto e uma tela para você aprovar. É isso que evita refazer.
 
+## Como pedir melhor
+
+Diga o que quer, mostre exemplos e explique como saber que ficou certo. O guia [como-pedir.md](como-pedir.md) reúne o que o criador do Claude Code, a Anthropic e usuários recomendam, com **um pedido pronto para cada skill**.
+
 ## As skills
 
 Cada pasta é uma skill completa, com explicação e, quando há script, um exemplo que roda.

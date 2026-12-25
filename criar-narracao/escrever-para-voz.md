@@ -1,5 +1,7 @@
 # Escrever para a voz
 
+**Nesta página:** quanto texto cabe · do papel para o ouvido · pausa, ênfase e emoção · antes de gerar · modelos · escolher a voz · quando algo sai errado.
+
 ## Quanto texto cabe
 
 Voz natural em português fala perto de 2,3 palavras por segundo, contando as pausas. Serve para estimar; a duração certa só aparece no áudio.

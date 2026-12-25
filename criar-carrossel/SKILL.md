@@ -20,6 +20,12 @@ A ordem que evita retrabalho é texto, uma tela pronta e só depois o conjunto. 
 
 Se a pessoa disser para fazer tudo de uma vez, siga com a opção recomendada sem parar e conte no fim o que você escolheu por ela.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** diga o que pegou de cada arquivo antes de criar: foto (o que mostra e em que tela entra), print de estilo (tipo de corte, tamanho do texto, tom) e posts antigos (jeito de falar). De um post de outra pessoa, aproveite a estrutura, nunca a frase ou a imagem.
+- **Ferramentas:** Drive para as fotos originais; site ou loja da pessoa para nome certo e link; métricas do Instagram, se houver conector, para ver que assunto já funcionou. Sem conector, peça prints dos três melhores posts.
+- **Resposta na primeira parada:** os três ganchos numerados, o recomendado com o motivo em uma linha, uma tabela `tela | foto | texto` e o que você assumiu. Nada além disso.
+
 ## 1. Texto, e parar
 
 Parta de `ideias.md`: ganchos por família, estruturas tela por tela, legendas e sequências de stories.

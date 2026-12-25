@@ -4,6 +4,8 @@
 
 Todas as skills agora trazem material pronto para adaptar, além do passo a passo.
 
+- **Como pedir melhor**: guia novo com dicas do criador do Claude Code, da Anthropic e de usuários, e um pedido pronto para cada skill.
+- **Todas as skills**: o que aproveitar de cada referência, que ferramentas ligar e o formato da resposta em cada parada.
 - **criar-carrossel**: ganchos por família, oito estruturas tela por tela, legendas e stories.
 - **criar-reel-de-servico**: roteiros por tipo de serviço e a lista do que pedir para filmar.
 - **criar-reel-de-sites**: quatro formatos, a dor de cada cliente, aberturas e encerramentos.

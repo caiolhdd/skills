@@ -4,6 +4,8 @@ Um cardápio, não um contrato: entram só as que correspondem a algo que as par
 
 Base legal conferida em dezembro de 2026. Antes de citar um artigo ao cliente, abra a lei em vigor no site do Planalto.
 
+**Nesta página:** quais usar em cada serviço · essenciais · conforme o caso · o que não escrever.
+
 ## Quais usar em cada serviço
 
 | Serviço | Além das sete essenciais (1 a 7) |

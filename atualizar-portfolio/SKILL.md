@@ -20,6 +20,12 @@ O portfólio é prova de venda: só entra projeto entregue e autorizado, descrit
 
 **O que não for dito, assuma e avise:** sem autorização da foto, a capa usa a marca ou a tela do projeto. A mudança fica pronta, e a publicação espera o ok.
 
+## Referências, ferramentas e resposta
+
+- **Referências:** leia dois projetos que já estão no portfólio e siga o tamanho, o tom e a ordem deles. Do cliente, use as palavras exatas em depoimento e a lista do que ele autorizou.
+- **Ferramentas:** navegador para abrir o projeto e capturar as telas; GitHub para ver o que foi feito e quando; Drive ou Gmail para achar a autorização.
+- **Resposta antes de mudar:** três opções de frase, a capa escolhida e uma tabela `informação | de onde veio`. O que não tem origem sai.
+
 ## Autorização por escrito
 
 Se ainda não houver, entregue esta mensagem para a pessoa mandar ao cliente e guarde a resposta com a data, fora do repositório:
