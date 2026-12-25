@@ -1,18 +1,28 @@
 // Uso: node gerar.js roteiro.json saida.mp4
+//      node gerar.js --folha roteiro.json telas.jpg   (todas as telas numa imagem, para conferir a letra; não usa o áudio)
 // roteiro: {numero, titulo, audio, trechos:[{inicio, texto}]}; texto "" = instrumental (mostra o próximo verso em cinza).
 // A letra é quebrada em linhas automaticamente para ocupar a tela no maior tamanho possível.
 // Troca entre telas: esmaecido cruzado (FADE s) centrado no instante de cada troca.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { pathToFileURL } = require('url');
 const { abrirNavegador } = require('./navegador.js');
-const [roteiroPath, saida] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const folha = args[0] === '--folha' && Boolean(args.shift());
+const [roteiroPath, saida] = args;
+if (!roteiroPath || !saida) { console.error('Uso: node gerar.js [--folha] roteiro.json saida'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync(roteiroPath, 'utf8'));
 const audio = path.resolve(path.dirname(roteiroPath), r.audio);
 const FADE = 0.4, LARGURA = 1800, ALTURA = 980, MAX_FONTE = 300, ALTURA_LINHA = 1.08;
-const dir = path.join(path.dirname(saida), 'quadros-' + path.basename(saida, '.mp4'));
-fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const dir = path.join(path.dirname(saida), 'quadros-' + path.parse(saida).name);
 const fonte = (nome) => pathToFileURL(path.join(__dirname, 'fontes', nome)).href;
-const duracao = parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio]).toString());
+const duracao = folha ? Infinity : parseFloat(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio]).toString());
+// Tempo fora de ordem ou depois do fim da música estraga o vídeo inteiro sem dar erro.
+r.trechos.forEach(({ inicio, texto }, i) => {
+  const anterior = i ? r.trechos[i - 1].inicio : 0;
+  const erro = !(inicio >= anterior + FADE) ? `começa em ${inicio} s, cedo demais depois de ${anterior} s` : inicio >= duracao ? `começa em ${inicio} s, mas a música tem ${duracao.toFixed(1)} s` : null;
+  if (erro) { console.error(`Trecho ${i + 1} ("${texto.split('\n')[0]}") ${erro}`); process.exit(1); }
+});
+fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 
 const pagina = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:M;src:url(${fonte('montserrat-latin.woff2')}) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2018-201D}
@@ -94,14 +104,20 @@ trechos.forEach((t, i) => {
     await p.screenshot({ path: f }); arquivos.push(f);
   }
   await b.close();
+  if (folha) {
+    const colunas = Math.min(3, telas.length);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, '%03d.png'), '-vf', `scale=640:-1,tile=${colunas}x${Math.ceil(telas.length / colunas)}:padding=8:color=gray`, '-frames:v', '1', saida], { stdio: 'inherit' });
+    fs.rmSync(dir, { recursive: true });
+    return console.log(`${saida}: ${telas.length} telas`);
+  }
   // durações com folga para o esmaecido; cada troca fica centrada no instante do roteiro
   const fim = i => (i + 1 < telas.length ? telas[i + 1].ini : duracao);
-  const args = ['-y', '-loglevel', 'error'];
+  const comando = ['-y', '-loglevel', 'error'];
   telas.forEach((t, i) => {
     const d = fim(i) - t.ini + (i > 0 ? FADE / 2 : 0) + (i + 1 < telas.length ? FADE / 2 : 0);
-    args.push('-loop', '1', '-framerate', '30', '-t', d.toFixed(3), '-i', arquivos[i]);
+    comando.push('-loop', '1', '-framerate', '30', '-t', d.toFixed(3), '-i', arquivos[i]);
   });
-  args.push('-i', audio);
+  comando.push('-i', audio);
   let filtro = '', ant = '[0:v]';
   for (let i = 1; i < telas.length; i++) {
     const saidaRotulo = `[v${i}]`;
@@ -109,10 +125,10 @@ trechos.forEach((t, i) => {
     ant = saidaRotulo;
   }
   filtro += `${ant}format=yuv420p[v]`;
-  args.push('-filter_complex', filtro, '-map', '[v]', '-map', `${telas.length}:a`,
+  comando.push('-filter_complex', filtro, '-map', '[v]', '-map', `${telas.length}:a`,
     '-c:v', 'libx264', '-preset', 'medium', '-tune', 'stillimage', '-crf', '18', '-r', '30',
     '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', saida);
-  execFileSync('ffmpeg', args, { stdio: 'inherit' });
+  execFileSync('ffmpeg', comando, { stdio: 'inherit' });
   fs.rmSync(dir, { recursive: true });
   console.log('ok', saida, telas.length, 'telas');
 })();

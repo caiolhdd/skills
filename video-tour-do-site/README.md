@@ -11,7 +11,7 @@ Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 
 ## O que você recebe
 
-- Vídeo MP4 em 1440×900
+- Vídeo MP4 em 1440×900 ou no tamanho que você escolher
 - Roteiro que regrava tudo quando o site muda
 
 ## O que precisa

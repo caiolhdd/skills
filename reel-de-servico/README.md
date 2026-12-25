@@ -15,7 +15,8 @@ Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, 
 
 - Análise do que cada mídia mostra
 - Três ângulos e um roteiro
-- Vídeo vertical, capa e legenda
+- Vídeo vertical com legenda na tela e volume ajustado
+- Capa e texto do post
 
 ## O que precisa
 

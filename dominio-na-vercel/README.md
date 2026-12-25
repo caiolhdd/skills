@@ -12,6 +12,8 @@ Liga um domínio a um projeto na Vercel e descobre por que o endereço não abre
 - Registros prontos para copiar no celular
 - Diagnóstico: não salvou, propagando ou falta publicar
 - Endereço no ar, com HTTPS
+- Cópia dos registros antigos, para desfazer
+- Data de vencimento do domínio
 
 ## O que precisa
 

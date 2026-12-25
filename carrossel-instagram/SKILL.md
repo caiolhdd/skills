@@ -51,10 +51,12 @@ Parta de `exemplo/carrossel.html`, que já tem foto em tela cheia e texto legív
 
 Olhe todas em tamanho de celular. O texto tem que ser lido sem ampliar, e nada importante fica nas bordas, porque a miniatura do perfil corta.
 
-**Stories:** 1080×1920. Deixe livre o espaço da figurinha e diga qual pôr e com que texto.
+**Stories:** 1080×1920, com 250 px livres em cima e 340 embaixo, onde ficam os botões do Instagram. O script recusa texto ali. Deixe livre o espaço da figurinha e diga qual pôr e com que texto.
 
 ## Entregar
 
 - Imagens soltas, na ordem, e a legenda num bloco só, pronta para copiar.
+- Um texto alternativo por tela, com o que a foto mostra e o texto dela. Ajuda quem usa leitor de tela.
+- Se o pedido leva a um link, use um por peça (`?utm_source=instagram&utm_content=nome-da-peca`), para saber de qual post veio a conversa.
 - Pessoa em foto só com autorização dela.
 - Publique só com o ok para aquele post. Mudou algo depois do ok, peça de novo.

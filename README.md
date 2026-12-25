@@ -40,7 +40,7 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 | [**reel-de-portfolio**](reel-de-portfolio/) | Reel com projetos digitais funcionando na tela | Computador |
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
 | [**video-tour-do-site**](video-tour-do-site/) | Vídeo de um site em uso no computador | Computador |
-| [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens para crianças | Computador |
+| [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
 | [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Orçamento e proposta em PDF | Celular ou computador |
 | [**contrato-de-servico**](contrato-de-servico/) | Contrato e termo de entrega, só com o que foi combinado | Celular ou computador |
 

@@ -16,7 +16,7 @@ Um bom reel de serviço abre com o trabalho acontecendo, vende uma ideia e termi
 2. Os vídeos e as fotos do atendimento, em original. Print e vídeo reenviado perdem qualidade.
 3. O pedido do fim: orçamento por foto, link, visita.
 
-**Pergunte na mesma mensagem, sem travar o trabalho:** logo em PNG sem fundo, se alguém pode aparecer e um reel de que a pessoa goste.
+**Pergunte na mesma mensagem, sem travar o trabalho:** logo em PNG sem fundo, se alguém pode aparecer, se o cliente deixou mostrar a casa ou o objeto dele e um reel de que a pessoa goste.
 
 **O que não for dito, assuma e avise:** 1080×1920, de 20 a 23 s, narração em português, sem rosto, WhatsApp no fim.
 
@@ -53,6 +53,8 @@ O texto tem que vender. "A extratora lava o veludo" só descreve. "Pensando em t
 - Reel de fotos: parta de `exemplo/reel.html` e grave com `node scripts/gravar-cena.js reel.html reel.mp4 narracao.mp3` (o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Com `--quadros 0,5,12` antes do arquivo, sai uma folha para conferir. Vídeos: corte e junte com ffmpeg.
 - Corte seco ou movimento de câmera. Efeito que volta à cena anterior parece travamento.
 - Logo sem fundo. Sem caixa colorida atrás de texto, sem lupa, código de cor ou explicação técnica.
+- Legenda no vídeo, porque muita gente assiste sem som. Com a `narracao-elevenlabs`, ela sai de `narrar.py legenda`; uma ou duas linhas, dentro da área livre.
+- Esconda placa de carro, número de casa, documento e rosto de quem não autorizou.
 - Confira alguns quadros antes do render final e transcreva o áudio para ver se a fala saiu certa.
 
 ## 4. Entregar

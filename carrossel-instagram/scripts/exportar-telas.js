@@ -17,8 +17,11 @@ async function exportar(html, pasta) {
       const { width, height } = await tela.boundingBox();
       if (width !== 1080 || ![1350, 1920].includes(height)) throw new Error(`Tela ${i + 1} tem ${width}×${height}; use 1080×1350 ou 1080×1920`);
       // Só o texto é conferido: foto e enfeite podem passar da borda, que corta de propósito.
-      const cortado = await tela.evaluate((t) => {
-        const borda = t.getBoundingClientRect();
+      // No story, o Instagram cobre o topo com o perfil e a base com a resposta.
+      const story = height === 1920;
+      const cortado = await tela.evaluate((t, story) => {
+        const { left, right, top, bottom } = t.getBoundingClientRect();
+        const borda = { left, right, top: top + (story ? 250 : 0), bottom: bottom - (story ? 340 : 0) };
         const nos = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
         const trecho = document.createRange();
         while (nos.nextNode()) {
@@ -28,8 +31,8 @@ async function exportar(html, pasta) {
           if (r.width && (r.left < borda.left || r.right > borda.right || r.top < borda.top || r.bottom > borda.bottom)) return nos.currentNode.data.trim();
         }
         return null;
-      });
-      if (cortado) throw new Error(`Tela ${i + 1}: o texto "${cortado}" passa da borda`);
+      }, story);
+      if (cortado) throw new Error(`Tela ${i + 1}: o texto "${cortado}" ${story ? 'fica embaixo dos botões do story (deixe 250 px livres em cima e 340 embaixo)' : 'passa da borda'}`);
       await tela.screenshot({ path: join(pasta, `${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 93 });
     }
     console.log(`${telas.length} telas em ${pasta}`);

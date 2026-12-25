@@ -11,6 +11,7 @@ Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por te
 
 ## O que você recebe
 
+- Folha com todas as telas, para conferir a letra antes
 - Vídeo MP4 em 1920×1080 com o áudio
 - Roteiro com o tempo de cada verso
 

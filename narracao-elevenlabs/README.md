@@ -14,6 +14,7 @@ Grava narração natural em português com a sua conta da ElevenLabs, divide o �
 
 - Amostras para escolher a voz
 - Áudio inteiro em MP3 e um arquivo por fala
+- Legenda em SRT, no tempo da fala
 - Transcrição com o segundo de cada palavra
 
 ## O que precisa

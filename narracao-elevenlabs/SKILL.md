@@ -50,6 +50,13 @@ Mande duas ou três amostras, com uma recomendada, e espere a escolha. Voz clona
 
 Sai `tomada.mp3` (inteira), `f0.wav`, `f1.wav`… (uma por fala), `duracoes.json` e `tempos.json` (o tempo de cada letra, para legenda). Monte o vídeo pela duração real das falas.
 
+### Legenda
+
+`python3 scripts/narrar.py legenda voz/ legenda.srt` cria a legenda sincronizada com a `tomada.mp3`, sem gastar créditos. Em vídeo vertical, use `--letras 28`. Muita gente assiste sem som: ofereça sempre que a narração for para vídeo.
+
+- A legenda segue o texto falado. Se você escreveu um nome "como soa", troque pela grafia certa no `.srt`.
+- Se as falas foram afastadas na montagem do vídeo, os tempos mudam: acerte pelos inícios de cada cena.
+
 ## Sem chave ou sem rede
 
 Funciona também no celular: entregue o texto pronto para colar no site da ElevenLabs, com as falas separadas por linha em branco, e peça o mp3 de volta. Depois:

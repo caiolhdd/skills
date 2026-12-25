@@ -13,7 +13,9 @@ Quem tem o domínio costuma mudar o DNS pelo celular. O que mais atrasa é copia
 1. O domínio exato, já registrado, e quem tem o login do Registro.br.
 2. O que vai ser publicado: repositório, site pronto ou nada ainda.
 
-**Pergunte na mesma mensagem, sem travar o trabalho:** já existe site ou e-mail nesse domínio? Trocar o DNS pode derrubar os dois. Guarde os registros atuais (`dig A`, `dig MX`, `dig TXT`, `dig NS`) antes de mudar qualquer coisa.
+**Pergunte na mesma mensagem, sem travar o trabalho:** já existe site ou e-mail nesse domínio? Trocar o DNS pode derrubar os dois. Guarde os registros atuais (`dig A`, `dig MX`, `dig TXT`, `dig NS`) antes de mudar qualquer coisa: é por eles que se desfaz.
+
+Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em MX nem TXT e não troque os servidores DNS sem recriar todos os registros no novo.
 
 **O que não for dito, assuma e avise:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
 
@@ -46,5 +48,11 @@ Quando ele disser "veja", confira e responda com o que encontrou, não com "agua
 | O servidor tem, outros não | Propagando |
 | DNS certo e página de erro da Vercel | Falta publicar o projeto |
 | DNS certo e aviso de segurança | Certificado ainda sendo emitido |
+
+**E-mail:** se havia, compare `dig MX` e `dig TXT` com os guardados e peça à pessoa que envie e receba uma mensagem.
+
+**Se algo caiu:** volte os registros guardados, confirme que voltou e só então investigue.
+
+**Vencimento:** veja em `whois dominio` até quando o domínio está pago e diga a data. Domínio vencido tira o site e o e-mail do ar.
 
 Entregue o link no ar, com print do computador e do celular, e diga o que ainda falta. Não publique senha, token ou dado do titular do domínio em lugar nenhum.

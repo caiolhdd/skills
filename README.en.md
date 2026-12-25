@@ -27,7 +27,7 @@ More samples, with sound: [service reel](reel-de-servico/exemplo/video.mp4), [ch
 | [**reel-de-portfolio**](reel-de-portfolio/) | Reel of digital projects running on screen | Computer |
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narration with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
 | [**video-tour-do-site**](video-tour-do-site/) | Desktop video tour of a website | Computer |
-| [**video-animado-infantil**](video-animado-infantil/) | Character animation for children | Computer |
+| [**video-animado-infantil**](video-animado-infantil/) | Character animation for children, or a class photo retrospective | Computer |
 | [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Quotes and proposals in PDF | Phone or computer |
 | [**contrato-de-servico**](contrato-de-servico/) | Service contract drafts, based on Brazilian law | Phone or computer |
 

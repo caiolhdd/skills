@@ -1,5 +1,19 @@
 # Novidades
 
+## 1.4.0 (24/12/2026)
+
+- **proposta-comercial-pdf**: valor na moeda do cliente, com o campo `moeda`; cotação e validade nas condições.
+- **video-tour-do-site**: tamanho da tela no roteiro, `ocultar` para aviso de cookies e as ações `topo` e `escolher`.
+- **narracao-elevenlabs**: `narrar.py legenda` cria a legenda em SRT, sem gastar créditos.
+- **video-letra-telao**: `--folha` mostra todas as telas antes do vídeo, e tempo errado para com aviso.
+- **carrossel-instagram**: story com texto embaixo dos botões do Instagram é recusado; texto alternativo e um link por peça.
+- **video-animado-infantil**: retrospectiva com fotos da turma.
+- **reel-de-servico** e **video-animado-infantil**: o volume do áudio sai ajustado.
+- **reel-de-servico**: legenda na tela e cuidado com o que identifica o cliente.
+- **reel-de-portfolio**: a copy começa pela dor de quem compra.
+- **projeto-no-portfolio**: mensagem pronta para pedir autorização ao cliente.
+- **dominio-na-vercel**: protege o e-mail, guarda como desfazer e avisa o vencimento.
+
 ## 1.3.0 (24/12/2026)
 
 - **contrato-de-servico** (nova): saiu da skill de proposta. Pergunta e explica a parte jurídica antes de escrever, sem inventar cláusula.
