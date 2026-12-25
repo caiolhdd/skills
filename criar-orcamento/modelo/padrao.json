@@ -1,0 +1,28 @@
+{
+  "tema": {
+    "fundo": "#ffffff",
+    "escuro": "#1d2433",
+    "titulo": "#1d2433",
+    "texto": "#22293b",
+    "suave": "#525b70",
+    "noEscuro": "#ffffff",
+    "destaque": "#dfe6f3",
+    "destaqueEstilo": "normal",
+    "linha": "#d3d9e5",
+    "fonteTitulo": "Montserrat",
+    "fonteTexto": "Montserrat"
+  },
+  "titulo": "Orçamento",
+  "moeda": "BRL",
+  "condicoes": [
+    {
+      "titulo": "Forma de pagamento",
+      "texto": "Pix ou cartão de crédito, no parcelamento indicado na tabela."
+    },
+    {
+      "titulo": "Início",
+      "texto": "O trabalho começa após a aprovação deste orçamento."
+    }
+  ],
+  "aprovacao": "Para aprovar este orçamento, confirme a opção e a forma de pagamento escolhidas pelo WhatsApp"
+}

@@ -5,6 +5,7 @@
   python3 narrar.py amostras <pasta> --vozes A,B --texto "…"  a mesma frase em cada voz
   python3 narrar.py gerar <fala.txt|roteiro.json> <pasta> [--voz A]
   python3 narrar.py cortar <audio> <fala.txt|roteiro.json> <pasta>   sem chave: divide um áudio pronto pelas pausas
+  python3 narrar.py legenda <pasta> <saida.srt> [--letras 42] legenda sincronizada com a tomada.mp3 (não usa créditos)
   python3 narrar.py conferir <audio>                          transcreve, para comparar com o texto
 
 fala.txt: uma fala por bloco, com uma linha em branco entre elas.
@@ -21,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import urllib.error
 import urllib.request
 import uuid
@@ -185,6 +187,55 @@ def cortar(args):
     dividir(args.audio, cortes_pelas_pausas(args.audio, len(falas)), pasta)
 
 
+def palavras_com_tempo(alinhamento):
+    """Junta as letras em palavras: (texto, começo, fim, termina a fala)."""
+    letras = zip(alinhamento["characters"], alinhamento["character_start_times_seconds"], alinhamento["character_end_times_seconds"])
+    palavras, atual, marcacao = [], None, False
+    for letra, ini, fim in letras:
+        # O que vem entre colchetes, como [pausa], orienta a voz e não é falado.
+        if letra in "[]":
+            marcacao = letra == "["
+        elif letra.isspace():
+            if atual:
+                palavras.append(atual)
+            atual = None
+            if letra == "\n" and palavras:
+                palavras[-1][3] = True
+        elif not marcacao:
+            atual = [atual[0] + letra, atual[1], fim, False] if atual else [letra, ini, fim, False]
+    return palavras + ([atual] if atual else [])
+
+
+def blocos_de_legenda(palavras, letras):
+    """Até duas linhas por bloco; troca no fim da frase, da fala ou quando enche."""
+    blocos, atual = [], []
+    for n, palavra in enumerate(palavras):
+        atual.append(palavra)
+        texto = " ".join(p[0] for p in atual)
+        proxima = palavras[n + 1][0] if n + 1 < len(palavras) else ""
+        cheio = len(textwrap.wrap(f"{texto} {proxima}", letras)) > 2
+        if palavra[3] or cheio or not proxima or re.search(r"[.!?…]$", palavra[0]):
+            blocos.append((atual[0][1], atual[-1][2], textwrap.wrap(texto, letras)))
+            atual = []
+    return blocos
+
+
+def relogio(segundos):
+    ms = round(segundos * 1000)
+    return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+def legenda(args):
+    tempos = Path(args.pasta) / "tempos.json"
+    if not tempos.exists():
+        sys.exit(f"Falta {tempos}, que sai de `narrar.py gerar`. Áudio cortado pelas pausas não tem o tempo das palavras.")
+    blocos = blocos_de_legenda(palavras_com_tempo(json.loads(tempos.read_text(encoding="utf-8"))), args.letras)
+    Path(args.saida).write_text("\n".join(
+        f"{n}\n{relogio(ini)} --> {relogio(fim)}\n" + "\n".join(linhas) + "\n" for n, (ini, fim, linhas) in enumerate(blocos, 1)
+    ), encoding="utf-8")
+    print(f"{len(blocos)} legendas em {args.saida}")
+
+
 def conferir(args):
     audio, limite = Path(args.audio), uuid.uuid4().hex
     campos = {"model_id": MODELO_TRANSCRICAO, "language_code": args.idioma}
@@ -209,6 +260,7 @@ def main():
     c.add_argument("--texto", required=True); c.set_defaults(fazer=amostras)
     c = s.add_parser("gerar", parents=[comum]); c.add_argument("arquivo"); c.add_argument("pasta"); c.add_argument("--voz"); c.set_defaults(fazer=gerar)
     c = s.add_parser("cortar"); c.add_argument("audio"); c.add_argument("arquivo"); c.add_argument("pasta"); c.set_defaults(fazer=cortar)
+    c = s.add_parser("legenda"); c.add_argument("pasta"); c.add_argument("saida"); c.add_argument("--letras", type=int, default=42); c.set_defaults(fazer=legenda)
     c = s.add_parser("conferir", parents=[comum]); c.add_argument("audio"); c.set_defaults(fazer=conferir)
     args = p.parse_args()
     args.fazer(args)

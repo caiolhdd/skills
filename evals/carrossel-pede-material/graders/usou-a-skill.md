@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?carrossel-instagram"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?criar-carrossel"'
 ---

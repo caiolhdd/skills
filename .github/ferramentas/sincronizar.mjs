@@ -5,16 +5,16 @@ import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 
 const DESTINOS = {
   'navegador.js': [
-    'carrossel-instagram/scripts',
-    'proposta-comercial-pdf/modelo',
-    'reel-de-portfolio/scripts',
-    'reel-de-servico/scripts',
-    'video-animado-infantil/scripts',
-    'video-letra-telao/scripts',
-    'video-tour-do-site/scripts',
+    'criar-carrossel/scripts',
+    'criar-orcamento/modelo',
+    'criar-reel-de-sites/scripts',
+    'criar-reel-de-servico/scripts',
+    'criar-video-infantil/scripts',
+    'criar-letra-no-telao/scripts',
+    'gravar-site/scripts',
   ],
-  'gravar-cena.js': ['reel-de-servico/scripts', 'video-animado-infantil/scripts'],
-  'narrar.py': ['narracao-elevenlabs/scripts', 'reel-de-portfolio/scripts'],
+  'gravar-cena.js': ['criar-reel-de-servico/scripts', 'criar-video-infantil/scripts'],
+  'narrar.py': ['criar-narracao/scripts', 'criar-reel-de-sites/scripts'],
 };
 
 const conferir = process.argv.includes('--conferir');

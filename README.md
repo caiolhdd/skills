@@ -4,7 +4,7 @@ Português · [English](README.en.md)
 
 Onze skills em português para o Claude criar carrossel, reels, narração, vídeos, orçamento e contrato com o material que você já tem. Feitas pelo [Caio](https://github.com/caiolhdd), a partir do que ele usa no dia a dia.
 
-[![Carrossel de uma padaria feito com a skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
+[![Carrossel de uma padaria feito com a skill](criar-carrossel/exemplo/previa.jpg)](criar-carrossel/)
 
 *Cinco fotos e um pedido viraram estas seis telas. A padaria é fictícia.*
 
@@ -23,9 +23,9 @@ As skills ficam na sua conta: você adiciona no navegador e elas aparecem també
 
 ## O mesmo pedido, sem e com a skill
 
-[![Carrossel sem a skill em cima e com a skill embaixo](carrossel-instagram/exemplo/antes-depois.jpg)](carrossel-instagram/#o-mesmo-pedido-sem-e-com-a-skill)
+[![Carrossel sem a skill em cima e com a skill embaixo](criar-carrossel/exemplo/antes-depois.jpg)](criar-carrossel/#o-mesmo-pedido-sem-e-com-a-skill)
 
-Mesmo modelo, mesmas fotos, uma tentativa cada. Com a skill, a foto ocupa a tela, a capa diz o que está à venda e o fim tem um pedido só. [Veja o pedido e a comparação](carrossel-instagram/#o-mesmo-pedido-sem-e-com-a-skill).
+Mesmo modelo, mesmas fotos, uma tentativa cada. Com a skill, a foto ocupa a tela, a capa diz o que está à venda e o fim tem um pedido só. [Veja o pedido e a comparação](criar-carrossel/#o-mesmo-pedido-sem-e-com-a-skill).
 
 O maior ganho não aparece na imagem: a skill pergunta o que falta antes de começar e mostra o texto e uma tela para você aprovar. É isso que evita refazer.
 
@@ -35,14 +35,14 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 
 | Skill | Para que serve | Onde funciona melhor |
 | --- | --- | --- |
-| [**carrossel-instagram**](carrossel-instagram/) | Carrossel e stories com material real | Celular ou computador |
-| [**reel-de-servico**](reel-de-servico/) | Reel com vídeos e fotos de um trabalho feito | Celular, com vídeos curtos, ou computador |
-| [**reel-de-portfolio**](reel-de-portfolio/) | Reel com projetos digitais funcionando na tela | Computador |
-| [**narracao-elevenlabs**](narracao-elevenlabs/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
-| [**video-tour-do-site**](video-tour-do-site/) | Vídeo de um site em uso no computador | Computador |
-| [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens para crianças | Computador |
-| [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Orçamento e proposta em PDF | Celular ou computador |
-| [**contrato-de-servico**](contrato-de-servico/) | Contrato e termo de entrega, só com o que foi combinado | Celular ou computador |
+| [**criar-carrossel**](criar-carrossel/) | Carrossel e stories com material real | Celular ou computador |
+| [**criar-reel-de-servico**](criar-reel-de-servico/) | Reel com vídeos e fotos de um trabalho feito | Celular, com vídeos curtos, ou computador |
+| [**criar-reel-de-sites**](criar-reel-de-sites/) | Reel com projetos digitais funcionando na tela | Computador |
+| [**criar-narracao**](criar-narracao/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
+| [**gravar-site**](gravar-site/) | Vídeo de um site em uso no computador | Computador |
+| [**criar-video-infantil**](criar-video-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
+| [**criar-orcamento**](criar-orcamento/) | Orçamento e proposta em PDF | Celular ou computador |
+| [**criar-contrato**](criar-contrato/) | Contrato e termo de entrega, só com o que foi combinado | Celular ou computador |
 
 ### Extras
 
@@ -50,16 +50,16 @@ Saíram de trabalhos meus e podem servir para você.
 
 | Skill | Para que serve | Onde funciona melhor |
 | --- | --- | --- |
-| [**video-letra-telao**](video-letra-telao/) | Letra de música para projetar no telão | Celular ou computador |
-| [**projeto-no-portfolio**](projeto-no-portfolio/) | Projeto novo no portfólio do seu site | Claude Code |
-| [**dominio-na-vercel**](dominio-na-vercel/) | Domínio próprio ligado a um projeto | Celular ou computador |
+| [**criar-letra-no-telao**](criar-letra-no-telao/) | Letra de música para projetar no telão | Celular ou computador |
+| [**atualizar-portfolio**](atualizar-portfolio/) | Projeto novo no portfólio do seu site | Claude Code |
+| [**conectar-dominio**](conectar-dominio/) | Domínio próprio ligado a um projeto | Celular ou computador |
 
 ## Mais exemplos
 
 | Reel de serviço | Animação | Reel de portfólio, carrossel e tour |
 | --- | --- | --- |
-| [![Reel de uma padaria](reel-de-servico/exemplo/previa.jpg)](reel-de-servico/exemplo/video.mp4) | [![Nina e o girassol](video-animado-infantil/exemplo/previa.gif)](video-animado-infantil/exemplo/video.mp4) | [![Reel, carrossel e tour](.github/midia/capa.gif)](reel-de-portfolio/exemplo/reel.mp4) |
-| [Assista com som](reel-de-servico/exemplo/video.mp4) | [Assista com som](video-animado-infantil/exemplo/video.mp4) | [Assista com som](reel-de-portfolio/exemplo/reel.mp4) |
+| [![Reel de uma padaria](criar-reel-de-servico/exemplo/previa.jpg)](criar-reel-de-servico/exemplo/video.mp4) | [![Nina e o girassol](criar-video-infantil/exemplo/previa.gif)](criar-video-infantil/exemplo/video.mp4) | [![Reel, carrossel e tour](.github/midia/capa.gif)](criar-reel-de-sites/exemplo/reel.mp4) |
+| [Assista com som](criar-reel-de-servico/exemplo/video.mp4) | [Assista com som](criar-video-infantil/exemplo/video.mp4) | [Assista com som](criar-reel-de-sites/exemplo/reel.mp4) |
 
 *Todas as empresas são fictícias.*
 
@@ -89,7 +89,7 @@ Copie a pasta dela para `~/.claude/skills/`:
 ```bash
 git clone https://github.com/caiolhdd/skills
 mkdir -p ~/.claude/skills
-cp -r skills/carrossel-instagram ~/.claude/skills/
+cp -r skills/criar-carrossel ~/.claude/skills/
 ```
 
 ## Preparar o computador
@@ -151,6 +151,6 @@ Achou um erro ou tem uma ideia? [Abra uma issue](https://github.com/caiolhdd/ski
 
 ## Licença
 
-[MIT](LICENSE): use, mude e compartilhe. As fontes incluídas (Archivo, Baloo 2, Cinzel, EB Garamond, Montserrat, Playfair Display e Poppins) seguem a [SIL Open Font License](https://openfontlicense.org). As fotos dos exemplos são [CC0](carrossel-instagram/exemplo/fotos/CREDITOS.md).
+[MIT](LICENSE): use, mude e compartilhe. As fontes incluídas (Archivo, Baloo 2, Cinzel, EB Garamond, Montserrat, Playfair Display e Poppins) seguem a [SIL Open Font License](https://openfontlicense.org). As fotos dos exemplos são [CC0](criar-carrossel/exemplo/fotos/CREDITOS.md).
 
 Feito por [Caio](https://github.com/caiolhdd).

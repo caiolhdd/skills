@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?reel-de-servico"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?criar-reel-de-servico"'
 ---

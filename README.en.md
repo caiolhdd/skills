@@ -4,7 +4,7 @@
 
 Claude skills for creating content and selling your services: Instagram carousels, reels, narration, videos and quotes. **The instructions and default output are in Brazilian Portuguese**; you can ask for another language in your request.
 
-[![Carousel for a bakery, made with the skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
+[![Carousel for a bakery, made with the skill](criar-carrossel/exemplo/previa.jpg)](criar-carrossel/)
 
 *Five photos and one request became these six slides. The bakery is fictional.*
 
@@ -12,26 +12,26 @@ A skill is a playbook Claude reads before working. These tell it what to ask fir
 
 ## Same request, without and with the skill
 
-![Without the skill on top, with the skill below](carrossel-instagram/exemplo/antes-depois.jpg)
+![Without the skill on top, with the skill below](criar-carrossel/exemplo/antes-depois.jpg)
 
 Same model, same photos, one attempt each.
 
-More samples, with sound: [service reel](reel-de-servico/exemplo/video.mp4), [children's animation](video-animado-infantil/exemplo/video.mp4) and [portfolio reel](reel-de-portfolio/exemplo/reel.mp4).
+More samples, with sound: [service reel](criar-reel-de-servico/exemplo/video.mp4), [children's animation](criar-video-infantil/exemplo/video.mp4) and [portfolio reel](criar-reel-de-sites/exemplo/reel.mp4).
 
 ## Skills
 
 | Skill | What it does | Works best on |
 | --- | --- | --- |
-| [**carrossel-instagram**](carrossel-instagram/) | Instagram carousels and stories from real material | Phone or computer |
-| [**reel-de-servico**](reel-de-servico/) | Reel from clips and photos of a finished job | Phone with short clips, or computer |
-| [**reel-de-portfolio**](reel-de-portfolio/) | Reel of digital projects running on screen | Computer |
-| [**narracao-elevenlabs**](narracao-elevenlabs/) | Narration with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
-| [**video-tour-do-site**](video-tour-do-site/) | Desktop video tour of a website | Computer |
-| [**video-animado-infantil**](video-animado-infantil/) | Character animation for children | Computer |
-| [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Quotes and proposals in PDF | Phone or computer |
-| [**contrato-de-servico**](contrato-de-servico/) | Service contract drafts, based on Brazilian law | Phone or computer |
+| [**criar-carrossel**](criar-carrossel/) | Instagram carousels and stories from real material | Phone or computer |
+| [**criar-reel-de-servico**](criar-reel-de-servico/) | Reel from clips and photos of a finished job | Phone with short clips, or computer |
+| [**criar-reel-de-sites**](criar-reel-de-sites/) | Reel of digital projects running on screen | Computer |
+| [**criar-narracao**](criar-narracao/) | Narration with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
+| [**gravar-site**](gravar-site/) | Desktop video tour of a website | Computer |
+| [**criar-video-infantil**](criar-video-infantil/) | Character animation for children, or a class photo retrospective | Computer |
+| [**criar-orcamento**](criar-orcamento/) | Quotes and proposals in PDF | Phone or computer |
+| [**criar-contrato**](criar-contrato/) | Service contract drafts, based on Brazilian law | Phone or computer |
 
-Extras: [**video-letra-telao**](video-letra-telao/) (song lyrics for a projector), [**projeto-no-portfolio**](projeto-no-portfolio/) (add a project to your portfolio site) and [**dominio-na-vercel**](dominio-na-vercel/) (connect a custom domain on Vercel).
+Extras: [**criar-letra-no-telao**](criar-letra-no-telao/) (song lyrics for a projector), [**atualizar-portfolio**](atualizar-portfolio/) (add a project to your portfolio site) and [**conectar-dominio**](conectar-dominio/) (connect a custom domain on Vercel).
 
 ## Install
 

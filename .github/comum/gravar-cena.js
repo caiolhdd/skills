@@ -61,7 +61,7 @@ async function video(navegador, html, saida, audio, pasta) {
   await Promise.all(partes.map((arquivo, k) => gravarParte(navegador, html, arquivo, corte(k), corte(k + 1))));
   const lista = join(pasta, 'lista.txt');
   writeFileSync(lista, partes.map((_, k) => `file '${k}.mp4'`).join('\n'));
-  const som = audio ? ['-i', audio, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-b:a', '160k', '-shortest'] : [];
+  const som = audio ? ['-i', audio, '-map', '0:v', '-map', '1:a', '-af', 'loudnorm=I=-15:TP=-1.5,apad', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest'] : [];
   ffmpeg('-f', 'concat', '-i', lista, ...som, '-c:v', 'copy', '-t', String(cena.duracao), '-movflags', '+faststart', saida);
   console.log(`${saida}: ${cena.duracao} s, ${cena.largura}×${cena.altura}`);
 }

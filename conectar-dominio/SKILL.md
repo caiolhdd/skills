@@ -1,0 +1,58 @@
+---
+name: conectar-dominio
+description: "Liga um domínio (.com.br no Registro.br ou outro) a um projeto na Vercel e confere DNS e certificado. Use em 'conecte o domínio', 'projeto na Vercel', 'o site não abre', 'DNS'."
+---
+
+# Domínio na Vercel
+
+Quem tem o domínio costuma mudar o DNS pelo celular. O que mais atrasa é copiar valor de tabela e achar que o DNS foi salvo quando não foi.
+
+## Perguntar antes de começar
+
+**Só comece com:**
+1. O domínio exato, já registrado, e quem tem o login do Registro.br.
+2. O que vai ser publicado: repositório, site pronto ou nada ainda.
+
+**Pergunte na mesma mensagem, sem travar o trabalho:** já existe site ou e-mail nesse domínio? Trocar o DNS pode derrubar os dois. Guarde os registros atuais (`dig A`, `dig MX`, `dig TXT`, `dig NS`) antes de mudar qualquer coisa: é por eles que se desfaz.
+
+Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em MX nem TXT e não troque os servidores DNS sem recriar todos os registros no novo.
+
+**O que não for dito, assuma e avise:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
+
+## Fazer
+
+1. Procure o projeto na Vercel antes de criar outro. Crie no time certo e adicione o domínio e o `www`.
+2. **Leia na Vercel os registros DNS daquele domínio.** Eles variam por projeto: não reutilize os de outro cliente nem os da memória.
+3. Mande os registros em blocos separados, um valor por bloco, porque tabela não dá para copiar no celular:
+
+   Tipo A, nome vazio:
+   ```
+   <valor que a Vercel mostrou>
+   ```
+
+4. No Registro.br, o caminho é o domínio, **DNS**, **Editar zona**. Se a opção não aparecer, é preciso ativar o modo avançado, e o botão de salvar pode ficar travado por alguns minutos.
+5. Peça um print depois de **Salvar alterações**. Registro digitado e não salvo parece pronto na tela.
+
+## Conferir
+
+Quando ele disser "veja", confira e responda com o que encontrou, não com "aguarde":
+
+- `dig +short A dominio` e `dig +short CNAME www.dominio`, comparando com o que a Vercel pede.
+- Direto no servidor do domínio (`dig @<ns do domínio>`), para separar "não foi salvo" de "ainda está propagando".
+- Situação do domínio na Vercel e certificado HTTPS.
+- `curl -I` no endereço com e sem `www`, para ver o redirecionamento.
+
+| O que aparece | O que é |
+| --- | --- |
+| O servidor do domínio não tem o registro | Não foi salvo no Registro.br |
+| O servidor tem, outros não | Propagando |
+| DNS certo e página de erro da Vercel | Falta publicar o projeto |
+| DNS certo e aviso de segurança | Certificado ainda sendo emitido |
+
+**E-mail:** se havia, compare `dig MX` e `dig TXT` com os guardados e peça à pessoa que envie e receba uma mensagem.
+
+**Se algo caiu:** volte os registros guardados, confirme que voltou e só então investigue.
+
+**Vencimento:** veja em `whois dominio` até quando o domínio está pago e diga a data. Domínio vencido tira o site e o e-mail do ar.
+
+Entregue o link no ar, com print do computador e do celular, e diga o que ainda falta. Não publique senha, token ou dado do titular do domínio em lugar nenhum.

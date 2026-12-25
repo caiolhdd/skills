@@ -21,16 +21,16 @@
     ]
   },
   "skills": [
-    "./carrossel-instagram",
-    "./contrato-de-servico",
-    "./dominio-na-vercel",
-    "./narracao-elevenlabs",
-    "./projeto-no-portfolio",
-    "./proposta-comercial-pdf",
-    "./reel-de-portfolio",
-    "./reel-de-servico",
-    "./video-animado-infantil",
-    "./video-letra-telao",
-    "./video-tour-do-site"
+    "./atualizar-portfolio",
+    "./conectar-dominio",
+    "./criar-carrossel",
+    "./criar-contrato",
+    "./criar-letra-no-telao",
+    "./criar-narracao",
+    "./criar-orcamento",
+    "./criar-reel-de-servico",
+    "./criar-reel-de-sites",
+    "./criar-video-infantil",
+    "./gravar-site"
   ]
 }
