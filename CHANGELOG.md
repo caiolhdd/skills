@@ -1,5 +1,13 @@
 # Novidades
 
+## 1.5.0 (24/12/2026)
+
+- **criar-contrato** ficou completa:
+  - 26 cláusulas prontas, com a pergunta a fazer, as opções e o limite da lei, e quais usar em cada serviço;
+  - gerador de PDF que confere CPF, CNPJ, soma das parcelas, datas e espaço em branco, e escreve os valores por extenso;
+  - termo de entrega, aditivo e distrato, além do contrato, com um exemplo fictício de cada;
+  - revisão de contrato recebido e passo a passo da assinatura pelo gov.br.
+
 ## 1.4.0 (24/12/2026)
 
 Todas as skills mudaram de nome e agora começam pelo que fazem. Quem copiou uma pasta precisa apagar a antiga.

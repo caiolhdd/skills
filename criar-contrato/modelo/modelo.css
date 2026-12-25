@@ -1,0 +1,23 @@
+/* Documento jurídico: preto no branco, sem cor nem enfeite. Só cores sólidas, por causa do leitor de PDF do iPhone. */
+*{box-sizing:border-box}
+body{margin:0 1px;color:#111;font:400 12pt/1.45 Garamond,Georgia,serif;font-variant-numeric:lining-nums}
+h1,h2,p,ul{margin:0}
+h1{font-size:19pt;line-height:1.2;font-weight:700;text-align:center;margin-bottom:9mm;text-wrap:balance}
+h2{font-size:12.5pt;font-weight:700;margin:7mm 0 2mm}
+.aviso{text-align:center;font-size:10pt;border:1px solid #111;padding:1.5mm;margin-bottom:7mm}
+.partes p+p,.abertura{margin-top:3mm}
+.item{display:grid;grid-template-columns:11mm 1fr;margin-top:1.8mm}
+.item p,.partes p{orphans:3;widows:3}
+ul{padding-left:5mm;margin-top:1mm}
+.junto,.fecho,tr,.assina{break-inside:avoid}
+table{width:calc(100% - 11mm);margin:3mm 0 3mm 11mm;border-collapse:collapse;break-inside:avoid}
+th,td{border:1px solid #777;padding:1.6mm 3mm;text-align:left}
+th{font-weight:700;background:#eee}
+mark{background:#ffe58a;color:inherit}
+.fecho{margin-top:9mm}
+.fecho p+p{margin-top:3mm}
+.assinaturas{display:grid;grid-template-columns:1fr 1fr;gap:17mm 12mm;margin-top:20mm}
+.assina{border-top:1px solid #111;padding-top:1.5mm;font-size:10.5pt;line-height:1.35}
+.assina b,.assina span{display:block}
+.anexo{break-before:page}
+.anexo h2{margin-top:0;font-size:14pt}

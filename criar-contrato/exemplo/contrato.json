@@ -1,0 +1,165 @@
+{
+  "exemplo": true,
+  "local": "Cidade Exemplo/UF",
+  "partes": [
+    {
+      "papel": "Contratante",
+      "nome": "Livraria Exemplo Ltda.",
+      "documento": "00.000.000/0000-00",
+      "endereco": "Rua Fictícia, 100, Cidade Exemplo/UF",
+      "contato": "e-mail contato@exemplo.com",
+      "representante": {
+        "nome": "Maria Exemplo",
+        "cpf": "000.000.000-00"
+      }
+    },
+    {
+      "papel": "Contratado",
+      "nome": "João Fictício",
+      "qualificacao": "brasileiro, desenvolvedor",
+      "documento": "000.000.000-00",
+      "endereco": "Avenida Imaginária, 200, Cidade Exemplo/UF",
+      "contato": "e-mail joao@exemplo.com"
+    }
+  ],
+  "titulo": "Contrato de criação de site",
+  "abertura": "As partes acima combinam a prestação do serviço descrito a seguir, nas condições deste contrato.",
+  "pagamento": {
+    "total": 3000,
+    "parcelas": [
+      {
+        "valor": 1200,
+        "data": "2027-02-01",
+        "quando": "na assinatura"
+      },
+      {
+        "valor": 900,
+        "data": "2027-03-01"
+      },
+      {
+        "valor": 900,
+        "quando": "na assinatura do Termo de Entrega"
+      }
+    ]
+  },
+  "clausulas": [
+    {
+      "titulo": "Objeto",
+      "itens": [
+        {
+          "texto": "O Contratado criará o site da livraria, que compreende:",
+          "lista": [
+            "página inicial, catálogo com até 60 livros, página de cada livro e contato;",
+            "pedido pelo WhatsApp com o livro já escrito na mensagem;",
+            "versão para celular e para computador;",
+            "publicação no endereço livraria-exemplo.com.br."
+          ]
+        },
+        "O detalhamento das páginas está no Anexo 1. O que não está nesta cláusula nem no anexo não faz parte do valor contratado."
+      ]
+    },
+    {
+      "titulo": "Prazo",
+      "itens": [
+        "O site será entregue até {{data:2027-03-10}}.",
+        "Se o Contratante demorar a enviar material ou resposta, o prazo é prorrogado pelo mesmo número de dias."
+      ]
+    },
+    {
+      "titulo": "Pagamento",
+      "itens": [
+        "O valor total é de {{total}}, pago por Pix, nas seguintes parcelas:",
+        "{{parcelas}}",
+        "A parcela em atraso terá multa de 2%, juros de 1% ao mês, proporcionais aos dias, e correção pelo IPCA.",
+        "Depois de 10 dias de atraso, o Contratado pode suspender o serviço, com aviso por escrito, até o pagamento."
+      ]
+    },
+    {
+      "titulo": "Obrigações das partes",
+      "itens": [
+        {
+          "texto": "O Contratado se obriga a:",
+          "lista": [
+            "executar o serviço com cuidado técnico e informar o andamento quando pedido;",
+            "corrigir o que estiver em desacordo com o combinado."
+          ]
+        },
+        {
+          "texto": "O Contratante se obriga a:",
+          "lista": [
+            "enviar textos, capas e preços até {{data:2027-02-15}};",
+            "responder às dúvidas e aprovações em até 3 dias úteis;",
+            "ter direito de uso sobre o material que enviar."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Alterações",
+      "itens": [
+        "Estão incluídas 2 rodadas de ajustes sobre o que consta no objeto.",
+        "Pedido novo, ou mudança do que já foi aprovado, só começa depois de o Contratante aprovar por escrito o valor e o prazo adicionais."
+      ]
+    },
+    {
+      "titulo": "Entrega e aceite",
+      "itens": [
+        "Feita a entrega, o Contratante tem 7 dias para apontar, por escrito e de uma vez, o que está em desacordo com o contrato. Corrigidos os pontos, as partes assinam o Termo de Entrega.",
+        "Sem resposta nesse prazo, o Contratado envia um lembrete. Passados mais 5 dias, a entrega é considerada aceita."
+      ]
+    },
+    {
+      "titulo": "Hospedagem e domínio",
+      "itens": [
+        "O valor inclui a hospedagem e o domínio até {{data:2028-03-10}}. Depois dessa data, a renovação é paga pelo Contratante, que será avisado com 30 dias de antecedência.",
+        "O domínio é registrado em nome do Contratante."
+      ]
+    },
+    {
+      "titulo": "Propriedade",
+      "itens": [
+        "Com o pagamento integral, passam ao Contratante os direitos patrimoniais sobre o site feito especialmente para ele, para uso em qualquer meio, no Brasil e no exterior, por prazo indeterminado.",
+        "Continuam do Contratado as ferramentas e os modelos que ele usa em outros trabalhos. O Contratante recebe licença, sem prazo e sem custo adicional, para usá-los dentro do site.",
+        "Fontes, fotos e serviços de terceiros seguem as licenças deles."
+      ]
+    },
+    {
+      "titulo": "Garantia",
+      "itens": [
+        "O Contratado corrige sem custo, por 90 dias a partir da entrega, o defeito do que foi entregue. Não são defeito: pedido novo, mudança feita por terceiros e falha de serviço externo."
+      ]
+    },
+    {
+      "titulo": "Portfólio",
+      "itens": [
+        "O Contratante autoriza o Contratado a mostrar o nome da livraria e as telas do site em seu portfólio e redes sociais, depois do lançamento. A autorização pode ser retirada por escrito, e o material sai em até 10 dias."
+      ]
+    },
+    {
+      "titulo": "Encerramento",
+      "itens": [
+        "Qualquer das partes pode encerrar este contrato com aviso por escrito de 15 dias.",
+        "No encerramento, o Contratante paga o que já foi executado, e o Contratado entrega o que já foi pago. Valor pago por etapa não executada é devolvido em até 10 dias."
+      ]
+    },
+    {
+      "titulo": "Disposições finais",
+      "itens": [
+        "Avisos e aprovações valem por escrito, nos contatos informados no início deste contrato. Mudança no contrato é feita por escrito e assinada pelas partes.",
+        "As partes aceitam a assinatura eletrônica deste documento como válida.",
+        "As partes tentarão resolver qualquer desacordo por conversa direta, em até 15 dias. Depois disso, fica eleito o foro de Cidade Exemplo/UF, domicílio das duas partes."
+      ]
+    }
+  ],
+  "anexos": [
+    {
+      "titulo": "Páginas do site",
+      "itens": [
+        "Página inicial: apresentação da livraria, livros em destaque e próximos eventos.",
+        "Catálogo: busca por título e autor, filtro por assunto e até 60 livros cadastrados pelo Contratado.",
+        "Página do livro: capa, sinopse, preço e botão de pedido pelo WhatsApp.",
+        "Contato: endereço com mapa, horário e redes sociais."
+      ]
+    }
+  ]
+}

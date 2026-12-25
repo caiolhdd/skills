@@ -1,0 +1,54 @@
+{
+  "exemplo": true,
+  "local": "Cidade Exemplo/UF",
+  "partes": [
+    {
+      "papel": "Contratante",
+      "nome": "Livraria Exemplo Ltda.",
+      "documento": "00.000.000/0000-00",
+      "endereco": "Rua Fictícia, 100, Cidade Exemplo/UF",
+      "contato": "e-mail contato@exemplo.com",
+      "representante": {
+        "nome": "Maria Exemplo",
+        "cpf": "000.000.000-00"
+      }
+    },
+    {
+      "papel": "Contratado",
+      "nome": "João Fictício",
+      "qualificacao": "brasileiro, desenvolvedor",
+      "documento": "000.000.000-00",
+      "endereco": "Avenida Imaginária, 200, Cidade Exemplo/UF",
+      "contato": "e-mail joao@exemplo.com"
+    }
+  ],
+  "titulo": "Distrato",
+  "abertura": "As partes encerram, de comum acordo, o Contrato de criação de site assinado em {{data:2027-02-01}}.",
+  "clausulas": [
+    {
+      "titulo": "Encerramento",
+      "itens": [
+        "O contrato termina em {{data:2027-02-25}}, sem multa para nenhuma das partes."
+      ]
+    },
+    {
+      "titulo": "Acerto",
+      "itens": [
+        "O Contratante pagou {{valor:1200}}. As partes concordam que o serviço executado corresponde a {{valor:900}}.",
+        "O Contratado devolve {{valor:300}} por Pix até {{data:2027-03-05}}."
+      ]
+    },
+    {
+      "titulo": "Material e acessos",
+      "itens": [
+        "O Contratado entrega até {{data:2027-03-05}} o que foi feito até aqui e apaga os acessos que recebeu. O domínio continua em nome do Contratante."
+      ]
+    },
+    {
+      "titulo": "Quitação",
+      "itens": [
+        "Cumpridas a {{clausula:Acerto}} e a {{clausula:Material e acessos}}, as partes não têm mais nada a cobrar uma da outra por este contrato."
+      ]
+    }
+  ]
+}
