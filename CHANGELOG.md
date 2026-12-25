@@ -2,17 +2,8 @@
 
 ## 1.3.0 (24/12/2026)
 
-Três skills novas e ajustes que saíram de trabalhos repetidos.
-
-- **prospeccao-instagram** (nova): escolhe o público, monta a lista e escreve cada mensagem para você enviar.
-- **pagina-prototipo** (nova): pesquisa o perfil, monta a página, espera o seu ok e só então vira vídeo.
-- **contrato-de-servico** (nova): saiu da skill de proposta. Pergunta e explica a parte jurídica antes de escrever.
-- **proposta-comercial-pdf**: valor na moeda do cliente, com o campo `moeda`; cotação e validade nas condições.
-- **video-tour-do-site**: tamanho da tela no roteiro e as ações `topo` e `escolher`.
-- **video-animado-infantil**: retrospectiva com fotos da turma.
-- **projeto-no-portfolio**: mensagem pronta para pedir autorização ao cliente.
-- **reel-de-portfolio**: a copy começa pela dor de quem compra.
-- **carrossel-instagram**: um link por peça, para saber de qual post veio a conversa.
+- **contrato-de-servico** (nova): saiu da skill de proposta. Pergunta e explica a parte jurídica antes de escrever, sem inventar cláusula.
+- **proposta-comercial-pdf**: fica só com orçamento e proposta.
 
 ## 1.2.0 (24/12/2026)
 

@@ -1,13 +1,11 @@
 ---
 name: video-animado-infantil
-description: "Cria vídeo com personagens animados ou retrospectiva com fotos da turma. Use em 'bonequinhos animados', 'minifilme das crianças', 'mensagem do Papai Noel', 'retrospectiva da creche'."
+description: "Cria vídeo de animação com personagens desenhados (Natal, igreja, mensagem para criança). Use em 'vídeo motion', 'bonequinhos animados', 'minifilme das crianças', 'mensagem do Papai Noel'."
 ---
 
 # Vídeo animado infantil
 
 "Animado" aqui é personagem desenhado que se mexe e encena a história. Imagem pronta com texto por cima não é animação.
-
-Se a pessoa mandou fotos reais da turma e quer lembrar o ano, o pedido é outro: vá para [Retrospectiva com fotos](#retrospectiva-com-fotos).
 
 Para vídeo só com a letra da música, use `video-letra-telao`.
 
@@ -44,22 +42,6 @@ Quando ele pedir "um para eu ver", entregue um. Fazer todos gasta tempo e tokens
 - Se a narração vem depois, deixe o tempo da fala livre e entregue uma lista com o segundo em que cada uma entra.
 - Música e letra: só com direito de uso, em domínio público ou compostas para o vídeo. A letra protegida vem de quem pede.
 - Gravação e foto de criança ficam na pasta do projeto, nunca em repositório.
-
-## Retrospectiva com fotos
-
-**Só comece com:** as fotos de cada tema, o título de cada tema e onde vai passar. Os temas podem chegar em partes; monte por tema e junte no fim.
-
-- **Texto:** só o que a pessoa mandou. Legenda, ano, "tema 1" e agradecimento inventados são o que mais volta.
-- **Uma foto por vez,** grande, inteira e sem cortar rosto. Nada de colagem.
-- **Sem repetir:** compare as fotos antes de montar. A mesma cena costuma vir em dois arquivos.
-- **Telão:** 1920×1080, letra grossa sobre fundo sólido, legível do fundo da sala. Letra cursiva fina some.
-- **Visual:** moldura e transições variadas, com uma cor por tema. A foto é a protagonista.
-- **Música:** instrumental, em domínio público ou composta para o vídeo.
-- **Fim:** a mensagem que a pessoa escolheu.
-
-Mostre quadros parados de cada tema e **espere o ok antes de gravar**. O mesmo `gravar-cena.js` grava: a cena desenha a foto de cada instante.
-
-Antes de entregar, conte as fotos recebidas e as que aparecem. Foto de criança fica na pasta do projeto: nunca em repositório nem em link público, e só com autorização da família ou da escola.
 
 ## Conferir e entregar
 

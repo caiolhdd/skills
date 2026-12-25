@@ -13,7 +13,6 @@
     "fonteTexto": "Montserrat"
   },
   "titulo": "Orçamento",
-  "moeda": "BRL",
   "condicoes": [
     {
       "titulo": "Forma de pagamento",

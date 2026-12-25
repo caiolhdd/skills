@@ -1,6 +1,6 @@
 {
   "name": "skills-do-caio",
-  "description": "Skills em português para achar clientes, criar carrosséis, reels, vídeos e páginas, e fechar com orçamento e contrato.",
+  "description": "Skills em português para criar carrosséis, reels, narração, vídeos e propostas com o Claude.",
   "author": {
     "name": "Caio",
     "url": "https://github.com/caiolhdd"
@@ -13,8 +13,7 @@
     "video",
     "elevenlabs",
     "proposta",
-    "contrato",
-    "prospeccao"
+    "contrato"
   ],
   "network": {
     "hosts": [
@@ -26,10 +25,8 @@
     "./contrato-de-servico",
     "./dominio-na-vercel",
     "./narracao-elevenlabs",
-    "./pagina-prototipo",
     "./projeto-no-portfolio",
     "./proposta-comercial-pdf",
-    "./prospeccao-instagram",
     "./reel-de-portfolio",
     "./reel-de-servico",
     "./video-animado-infantil",

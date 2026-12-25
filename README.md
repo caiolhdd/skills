@@ -2,7 +2,7 @@
 
 Português · [English](README.en.md)
 
-Treze skills em português para o Claude achar clientes, criar carrossel, reels, vídeos e páginas, e fechar com orçamento e contrato. Feitas pelo [Caio](https://github.com/caiolhdd), a partir do que ele usa no dia a dia.
+Onze skills em português para o Claude criar carrossel, reels, narração, vídeos, orçamento e contrato com o material que você já tem. Feitas pelo [Caio](https://github.com/caiolhdd), a partir do que ele usa no dia a dia.
 
 [![Carrossel de uma padaria feito com a skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
 
@@ -40,9 +40,7 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 | [**reel-de-portfolio**](reel-de-portfolio/) | Reel com projetos digitais funcionando na tela | Computador |
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
 | [**video-tour-do-site**](video-tour-do-site/) | Vídeo de um site em uso no computador | Computador |
-| [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
-| [**prospeccao-instagram**](prospeccao-instagram/) | Lista de possíveis clientes e mensagens prontas para enviar | Celular ou computador |
-| [**pagina-prototipo**](pagina-prototipo/) | Página de alguém feita a partir do perfil, para apresentar | Computador |
+| [**video-animado-infantil**](video-animado-infantil/) | Animação com personagens para crianças | Computador |
 | [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Orçamento e proposta em PDF | Celular ou computador |
 | [**contrato-de-servico**](contrato-de-servico/) | Contrato e termo de entrega, só com o que foi combinado | Celular ou computador |
 

@@ -9,7 +9,6 @@ Cria animação com personagens desenhados para festa, escola, igreja ou uma men
 ## Peça assim
 
 - “Faça um minifilme com este roteiro.”
-- “Monte a retrospectiva da turma com estas fotos.”
 - “Crie uma mensagem animada para o aniversário da minha sobrinha.”
 
 ## O que você recebe

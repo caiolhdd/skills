@@ -2,7 +2,7 @@
 
 [Português](README.md) · English
 
-Claude skills for creating content and selling your services: prospecting, Instagram carousels, reels, videos, prototype pages, quotes and contracts. **The instructions and default output are in Brazilian Portuguese**; you can ask for another language in your request.
+Claude skills for creating content and selling your services: Instagram carousels, reels, narration, videos and quotes. **The instructions and default output are in Brazilian Portuguese**; you can ask for another language in your request.
 
 [![Carousel for a bakery, made with the skill](carrossel-instagram/exemplo/previa.jpg)](carrossel-instagram/)
 
@@ -27,9 +27,7 @@ More samples, with sound: [service reel](reel-de-servico/exemplo/video.mp4), [ch
 | [**reel-de-portfolio**](reel-de-portfolio/) | Reel of digital projects running on screen | Computer |
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narration with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
 | [**video-tour-do-site**](video-tour-do-site/) | Desktop video tour of a website | Computer |
-| [**video-animado-infantil**](video-animado-infantil/) | Character animation for children, or a class photo retrospective | Computer |
-| [**prospeccao-instagram**](prospeccao-instagram/) | List of potential clients and messages ready to send | Phone or computer |
-| [**pagina-prototipo**](pagina-prototipo/) | Prototype page built from someone's public profile | Computer |
+| [**video-animado-infantil**](video-animado-infantil/) | Character animation for children | Computer |
 | [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Quotes and proposals in PDF | Phone or computer |
 | [**contrato-de-servico**](contrato-de-servico/) | Service contract drafts, based on Brazilian law | Phone or computer |
 

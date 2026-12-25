@@ -20,20 +20,12 @@ O portfólio é prova de venda: só entra projeto entregue e autorizado, descrit
 
 **O que não for dito, assuma e avise:** sem autorização da foto, a capa usa a marca ou a tela do projeto. A mudança fica pronta, e a publicação espera o ok.
 
-## Autorização por escrito
-
-Se ainda não houver, entregue esta mensagem para a pessoa mandar ao cliente e guarde a resposta com a data, fora do repositório:
-
-> Oi, [nome]! Posso mostrar o [projeto] no meu portfólio e nas minhas redes? Usaria [nome, marca, telas do site, foto]. Se um dia quiser que eu tire, é só me avisar.
-
-A autorização vale só para o que está na lista. Pedido para tirar se atende em todos os lugares: site, posts e imagem de compartilhamento.
-
 ## Fazer
 
 1. Leia as regras do repositório (`CLAUDE.md`, `README`) e descubra onde os projetos são registrados. Se cada página repete a lista, proponha uma fonte única.
 2. Anote só o que está visível no projeto. Nada de número, resultado ou depoimento sem confirmação.
 3. Capture as telas do projeto publicado, no computador e no celular, sem aviso de cookies nem dado pessoal.
-4. Escreva uma frase que só serve para aquele projeto. Se ela couber em outro, reescreva. O mérito do trabalho é do cliente: o livro é dela, o site é que foi feito por você.
+4. Escreva uma frase que só serve para aquele projeto. Se ela couber em outro, reescreva.
 5. Confira as imagens em conexão lenta, a página no celular, os links e a imagem de compartilhamento.
 
 ## Validar e publicar

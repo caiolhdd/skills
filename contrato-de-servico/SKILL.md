@@ -21,6 +21,7 @@ Para preço antes de fechar, use `proposta-comercial-pdf`.
 - No nome de quem fica o domínio, e quando passa para o cliente?
 - De quem é o código ou o material no fim, e a partir de qual pagamento?
 - Manutenção e mudança depois da entrega entram ou são à parte?
+- Há comissão? Percentual, sobre qual valor e quando é paga.
 - O trabalho pode aparecer no portfólio?
 - Cidade do foro e como vão assinar.
 

@@ -26,29 +26,26 @@ const escapar = (texto) =>
 const rico = (texto) => escapar(texto).replace(/\*(.+?)\*/g, "<mark>$1</mark>");
 
 /** Contas em centavos, para a parcela nunca sair arredondada errada. */
-const dinheiro = (centavos, moeda) =>
+const reais = (centavos) =>
+  "R$ " +
   (centavos / 100).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: moeda,
-    currencyDisplay: "narrowSymbol",
     minimumFractionDigits: centavos % 100 ? 2 : 0,
     maximumFractionDigits: 2,
   });
 const centavos = (valor) => Math.round(valor * 100);
 
-function parcelamento(total, parcelas, valor) {
-  if (total % parcelas) throw new Error(`${valor(total)} não divide certo em ${parcelas}x`);
-  return parcelas > 1 ? `${parcelas}x de ${valor(total / parcelas)}` : "à vista";
+function parcelamento(total, parcelas = 1) {
+  if (total % parcelas) throw new Error(`${reais(total)} não divide certo em ${parcelas}x`);
+  return parcelas > 1 ? `${parcelas}x de ${reais(total / parcelas)}` : "à vista";
 }
 
 /** Uma linha por serviço e, se houver domínio, por prazo. O domínio incluso já está no valor
  *  do serviço; os outros prazos somam só a diferença. */
-function linhasDePreco({ servicos, dominio, moeda }) {
-  const valor = (total) => dinheiro(total, moeda);
+function linhasDePreco({ servicos, dominio }) {
   if (!dominio)
     return servicos.map((s) => {
       const total = centavos(s.valor);
-      return { nome: s.nome, total: valor(total), parcelas: parcelamento(total, s.parcelas ?? 1, valor) };
+      return { nome: s.nome, total: reais(total), parcelas: parcelamento(total, s.parcelas) };
     });
   const incluso = dominio.opcoes.find((d) => d.incluso);
   return servicos.flatMap((s) =>
@@ -58,9 +55,9 @@ function linhasDePreco({ servicos, dominio, moeda }) {
       const prazo = `${d.anos} ${d.anos > 1 ? "anos" : "ano"}`;
       return {
         nome: s.nome,
-        dominio: adicional ? `${prazo}, acréscimo de ${valor(adicional)}` : `${prazo}, incluso`,
-        total: valor(total),
-        parcelas: parcelamento(total, s.parcelas ?? 1, valor),
+        dominio: adicional ? `${prazo}, acréscimo de ${reais(adicional)}` : `${prazo}, incluso`,
+        total: reais(total),
+        parcelas: parcelamento(total, s.parcelas),
       };
     }),
   );
@@ -74,7 +71,6 @@ function validar(o, pasta) {
   exigir(o.empresa?.nome, "empresa.nome");
   exigir(o.whatsapp?.numero && o.whatsapp.exibicao, "whatsapp (numero e exibicao)");
   if (o.empresa.logo) exigir(fs.existsSync(path.join(pasta, o.empresa.logo)), `o logo ${o.empresa.logo}`);
-  exigir(/^[A-Z]{3}$/.test(o.moeda), "moeda com o código de três letras, como BRL ou EUR");
   exigir(o.titulo && o.objeto, "titulo ou objeto");
   if (o.tela) {
     exigir(o.tela.imagem && o.tela.legenda, "imagem ou legenda em tela");

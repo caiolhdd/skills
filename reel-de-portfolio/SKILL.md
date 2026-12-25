@@ -25,13 +25,10 @@ Para o vídeo de um serviço feito (limpeza, reforma), use `reel-de-servico`.
 
 ## 1. Copy, e parar
 
-Antes de escrever, responda em uma linha cada: que dor tem quem vai comprar, por que resolveria com você e o que ganha. A abertura sai dessa dor.
-
 Abra cada projeto e escolha uma coisa que só ele faz. Mande numa tabela: projeto, o que aparece, texto na tela, fala. Junte a legenda e duas aberturas alternativas. **Não grave antes do ok.**
 
 - Evite contar clientes. Um número pequeno diminui; mostre que existe um portfólio.
 - Uma fala curta por projeto, com a ação que se vê: "Esse deixa ler um capítulo antes de comprar."
-- Mostre a coisa funcionando em vez de dizer que funciona. O mérito da obra é do cliente; o seu é o site.
 - O fim faz um pedido só e retoma o vídeo.
 
 ## 2. Prévia sem som, e parar
