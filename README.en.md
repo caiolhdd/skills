@@ -28,7 +28,8 @@ More samples, with sound: [service reel](reel-de-servico/exemplo/video.mp4), [ch
 | [**narracao-elevenlabs**](narracao-elevenlabs/) | Narration with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
 | [**video-tour-do-site**](video-tour-do-site/) | Desktop video tour of a website | Computer |
 | [**video-animado-infantil**](video-animado-infantil/) | Character animation for children | Computer |
-| [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Quotes, proposals and contract drafts in PDF | Phone or computer |
+| [**proposta-comercial-pdf**](proposta-comercial-pdf/) | Quotes and proposals in PDF | Phone or computer |
+| [**contrato-de-servico**](contrato-de-servico/) | Service contract drafts, based on Brazilian law | Phone or computer |
 
 Extras: [**video-letra-telao**](video-letra-telao/) (song lyrics for a projector), [**projeto-no-portfolio**](projeto-no-portfolio/) (add a project to your portfolio site) and [**dominio-na-vercel**](dominio-na-vercel/) (connect a custom domain on Vercel).
 

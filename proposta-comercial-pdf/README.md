@@ -1,4 +1,4 @@
-# Orçamento, proposta e contrato em PDF
+# Orçamento e proposta em PDF
 
 Monta o documento com os valores confirmados antes e as contas feitas por código.
 
@@ -13,7 +13,8 @@ Monta o documento com os valores confirmados antes e as contas feitas por códig
 
 - Tabela para confirmar valores
 - Orçamento em PDF de até 2 páginas, com a sua marca
-- Rascunho de contrato para um advogado revisar
+
+O cliente fechou? O contrato é com a skill [contrato-de-servico](../contrato-de-servico/).
 
 ## O que precisa
 

@@ -12,7 +12,8 @@
     "instagram",
     "video",
     "elevenlabs",
-    "proposta"
+    "proposta",
+    "contrato"
   ],
   "network": {
     "hosts": [
@@ -21,6 +22,7 @@
   },
   "skills": [
     "./carrossel-instagram",
+    "./contrato-de-servico",
     "./dominio-na-vercel",
     "./narracao-elevenlabs",
     "./projeto-no-portfolio",

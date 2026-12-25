@@ -1,5 +1,10 @@
 # Novidades
 
+## 1.3.0 (24/12/2026)
+
+- **contrato-de-servico** (nova): saiu da skill de proposta. Pergunta e explica a parte jurídica antes de escrever, sem inventar cláusula.
+- **proposta-comercial-pdf**: fica só com orçamento e proposta.
+
 ## 1.2.0 (24/12/2026)
 
 - A página abre com o carrossel, um começo em 1 minuto e o mesmo pedido feito sem e com a skill.

@@ -1,9 +1,9 @@
 ---
 name: proposta-comercial-pdf
-description: "Cria orçamento, proposta ou contrato em PDF para um cliente. Use em 'crie um orçamento pra ela', 'monte a proposta', 'faça o contrato'."
+description: "Cria orçamento ou proposta em PDF para um cliente. Use em 'crie um orçamento pra ela', 'monte a proposta'."
 ---
 
-# Orçamento, proposta e contrato em PDF
+# Orçamento e proposta em PDF
 
 Preço errado num PDF enviado custa mais que uma pergunta. Por isso os valores se confirmam antes, e o visual vem de um modelo.
 
@@ -11,7 +11,7 @@ Preço errado num PDF enviado custa mais que uma pergunta. Por isso os valores s
 
 - **Orçamento:** até 2 páginas, objetivo e formal, com uma ou mais opções de preço. É o padrão e tem modelo pronto.
 - **Proposta:** quando é preciso convencer. Usa o visual do cliente e imagens do trabalho.
-- **Contrato:** quando o cliente já fechou. Tem partes, obrigações, prazos e saída.
+- **Contrato:** quando o cliente já fechou. Use a skill `contrato-de-servico`.
 
 ## Perguntar antes de começar
 
@@ -21,17 +21,13 @@ Preço errado num PDF enviado custa mais que uma pergunta. Por isso os valores s
 3. Parcelas e forma de pagamento. Diga se o parcelamento vale para todas as opções.
 4. Nome da empresa, WhatsApp e o que entra no serviço.
 
-**Para contrato, também:**
-5. Nome completo e CPF ou CNPJ de cada parte. Quem assina pela empresa?
-6. Entrada, prazo de entrega e o que acontece se o cliente sair.
-7. O que muda entre os planos. Dois planos com a mesma lista confundem o cliente.
-8. Comissão: percentual, sobre qual valor e quando é paga.
+**Pergunte na mesma mensagem, sem travar o trabalho:** o que muda entre as opções? Duas opções com a mesma lista confundem o cliente.
 
 **O que não for dito, assuma e avise:**
 | O quê | Padrão |
 | --- | --- |
 | Pagamento | Pix ou cartão |
-| Extras | Documento à parte, fora do contrato |
+| Extras | Documento à parte |
 | Imagem do trabalho | Opcional. Sem ela, o orçamento sai em 1 página |
 | Revisões | Não aparecem. Só entram com confirmação |
 | Prazo | Não aparece. Prazo só entra com confirmação |
@@ -61,4 +57,4 @@ O leitor do iPhone já mostrou um brilho translúcido como bloco preto na capa. 
 3. Confira nome, moeda e WhatsApp.
 4. Entregue o PDF e diga em uma linha o que você assumiu, para a pessoa confirmar **antes de enviar** ao cliente.
 
-Contrato é rascunho comercial: recomende a revisão de um advogado antes da assinatura. CPF, endereço e valores de cliente nunca vão para repositório.
+CPF, endereço e valores de cliente nunca vão para repositório.
