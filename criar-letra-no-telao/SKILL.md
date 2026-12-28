@@ -44,11 +44,16 @@ Um verso por tela, em letra grande, no tempo da música.
 
 2. Marque os tempos (`marcar-tempos.md` tem a tabela por andamento, como dividir a letra e o que conferir no dia). Estrofes iguais costumam cair em seções iguais, e cada verso dura 2 ou 4 compassos. Em `inicio`, ponha o segundo do canto menos 0,35, para a tela entrar um pouco antes.
 3. Rode `node scripts/gerar.js --folha roteiro.json telas.jpg` e mande a imagem: a pessoa confere a letra inteira antes do vídeo. Erro de letra no telão todo mundo vê.
+   O script avisa quando um verso passa depressa demais para ler. Confira o tempo; se a música for mesmo rápida, divida o trecho.
 4. Com o ok, rode `node scripts/gerar.js roteiro.json saida.mp4` (Node, Playwright e ffmpeg; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`). Sai em 1920×1080. O script recusa verso fora de ordem ou depois do fim da música.
 
 Com várias músicas, entregue uma e espere o ok antes das outras.
 
 ## Conferir e entregar
+
+Confira o tempo em três versos, no começo, no meio e no fim: `ffmpeg -ss 23.6 -i saida.mp4 -frames:v 1 q.jpg` com o segundo em que o canto entra. O verso já tem que estar inteiro na tela.
+
+Entregue também a letra com os tempos, em `.srt`: `node scripts/gerar.js --legenda roteiro.json letra.srt`. Serve para YouTube, editor de vídeo ou programa de projeção, e é a cópia de segurança se o vídeo não abrir no dia.
 
 Peça para testar no projetor do lugar antes do dia, com o som.
 

@@ -20,11 +20,13 @@ O portfólio é prova de venda: só entra projeto entregue e autorizado, descrit
 
 **O que não for dito, assuma e avise:** sem autorização da foto, a capa usa a marca ou a tela do projeto. A mudança fica pronta, e a publicação espera o ok.
 
+**Antes de criar:** faça as cinco checagens de `antes-de-criar.md` (norte, ramo, dor, público inteiro e tom) e abra a primeira resposta com a frase do norte. Aqui, a frase do projeto diz o problema que ele resolveu para o cliente. Olhe a página inteira: se o projeto novo deixa só um tipo de cliente à vista, sugira outra ordem.
+
 ## Referências, ferramentas e resposta
 
 - **Referências:** leia dois projetos que já estão no portfólio e siga o tamanho, o tom e a ordem deles. Do cliente, use as palavras exatas em depoimento e a lista do que ele autorizou.
 - **Ferramentas:** navegador para abrir o projeto e capturar as telas; GitHub para ver o que foi feito e quando; Drive ou Gmail para achar a autorização.
-- **Resposta antes de mudar:** três opções de frase, a capa escolhida e uma tabela `informação | de onde veio`. O que não tem origem sai.
+- **Resposta antes de mudar:** três opções de frase, a capa escolhida e uma tabela `informação | tipo | de onde veio`, em que o tipo é **medido**, **visto no projeto**, **contado pelo cliente** ou **ainda é plano**. Plano não entra como resultado, e o que não tem origem sai.
 
 ## Autorização por escrito
 
@@ -40,7 +42,9 @@ A autorização vale só para o que está na lista. Pedido para tirar se atende 
 2. Em `textos.md` estão as perguntas para contar o projeto, a estrutura da página, exemplos de frase e os pedidos de depoimento e retirada. Anote só o que está visível no projeto. Nada de número, resultado ou depoimento sem confirmação.
 3. Capture as telas do projeto publicado, no computador e no celular, sem aviso de cookies nem dado pessoal.
 4. Escreva uma frase que só serve para aquele projeto. Se ela couber em outro, reescreva. O mérito do trabalho é do cliente: o livro é dela, o site é que foi feito por você.
-5. Confira as imagens em conexão lenta, a página no celular, os links e a imagem de compartilhamento.
+5. Quem lê passa os olhos primeiro. Título, frase, capa e legenda das imagens têm que contar o projeto sozinhos; o resto é para quem quis saber mais.
+6. Passe o texto por `revisar-texto.md` e pelas perguntas de quem desconfia, em `textos.md`.
+7. Confira as imagens em conexão lenta, a página no celular, os links e a imagem de compartilhamento.
 
 ## Validar e publicar
 

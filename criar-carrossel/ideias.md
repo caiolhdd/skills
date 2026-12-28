@@ -38,6 +38,26 @@ Escolha três de famílias diferentes. Leia em voz alta: se servir para qualquer
 
 **Lançamento (6):** o que chegou · por que você fez · detalhe 1 · detalhe 2 · data, preço e quantidade confirmados · como garantir.
 
+**Passo a passo (7):** o resultado pronto · o que separar antes · passo 1 · passo 2 · passo 3 · o erro que estraga · salve para fazer no sábado.
+
+**Opinião de quem trabalha nisso (6):** a opinião, sem rodeio · o que você vê todo dia que levou a ela · um caso real · quando você está errado · o que faria no lugar do cliente · me conte se com você foi diferente.
+
+**Demonstração (6):** a pergunta "aguenta?", "cabe?", "sai?" · o teste preparado · durante · o resultado sem corte · para que isso serve no dia a dia · pedido.
+
+## A emenda entre as telas
+
+| Fim de uma tela | Começo da próxima |
+| --- | --- |
+| "E o problema nem era o fermento." | O que era |
+| "Só que a porta não abria até o fim." | A solução |
+| "Três coisas mudaram." | A primeira |
+
+Se dá para trocar duas telas de lugar sem ninguém notar, falta emenda.
+
+## Um material, várias peças
+
+Um áudio longo, uma aula ou um vídeo rende mais que um post. Tire dele, numa tabela, `trecho | ideia em uma frase | formato`: dúvida respondida vira carrossel, frase forte vira story, história com começo e fim vira reel. Só vale ideia que se entende sem o resto. Mostre a tabela e deixe a pessoa escolher por onde começar.
+
 ## Última tela
 
 Um pedido só, com o caminho mais curto:
@@ -73,3 +93,5 @@ A primeira linha aparece cortada no feed: ponha nela o que faz abrir.
 ## Um mês sem repetir
 
 Alterne o papel do post: **atrair** (dúvida, erro, lista), **provar** (caso, bastidor) e **vender** (produto, lançamento). Duas vezes por semana, uma ordem que funciona é atrair, provar, atrair, vender. Do mesmo trabalho saem três posts: o caso, o bastidor e a dúvida que o cliente tinha.
+
+Depois de um mês, olhe salvamentos, envios e mensagens recebidas, não só curtidas. Repita o assunto do melhor com outra foto e outro gancho.

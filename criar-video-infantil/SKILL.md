@@ -32,10 +32,11 @@ Para vídeo só com a letra da música, use `criar-letra-no-telao`.
 
 ## Etapas, com uma aprovação em cada
 
-1. **Lista de cenas.** Se não houver roteiro, ofereça um de `roteiros.md`, que também tem movimento, divisão do tempo e pedido de autorização. Se houver, tire do roteiro o que acontece em cada uma: quem aparece, o que faz, o que se ouve. Siga o PDF à risca e pergunte antes de cortar ou inventar.
-2. **Estilo.** De três a quatro imagens paradas, com os personagens e cenários definitivos.
-3. **Movimento.** Um teste de 10 s da cena mais importante.
-4. **Uma cena completa.** Só então as outras, uma por vez.
+1. **A história em três frases.** Como começa, o que muda, como termina. Escolha um objeto que aparece no começo e volta no fim com outro sentido: é ele que emociona. Se as três frases não prendem, a animação não salva.
+2. **Lista de cenas.** Se não houver roteiro, ofereça um de `roteiros.md`, que também tem movimento, divisão do tempo e pedido de autorização. Se houver, tire do roteiro o que acontece em cada uma: quem aparece, o que faz, o que se ouve. Siga o PDF à risca e pergunte antes de cortar ou inventar.
+3. **Estilo.** De três a quatro imagens paradas, com os personagens e cenários definitivos. Uma delas é a do **momento mais difícil** de desenhar: abraço, multidão, chuva. Se ela funcionar, o resto funciona.
+4. **Movimento.** Um teste de 10 s da cena mais importante.
+5. **Uma cena completa.** Só então as outras, uma por vez.
 
 Quando ele pedir "um para eu ver", entregue um. Fazer todos gasta tempo e tokens num estilo que pode mudar.
 
@@ -44,6 +45,11 @@ Quando ele pedir "um para eu ver", entregue um. Fazer todos gasta tempo e tokens
 - Personagens e cenários próprios, em vetor, numa biblioteca reaproveitada em todas as cenas. Nada de foto ou pintura da internet sem pedido.
 - Parta de `exemplo/cena.html` e `exemplo/personagens.js`. A cena define `window.cena` (tamanho e duração) e `window.quadro(t)`, que desenha qualquer instante.
 - Confira com `node scripts/gravar-cena.js --quadros 1,4,8 cena.html quadros.jpg`. Depois grave com `node scripts/gravar-cena.js cena.html video.mp4 [audio]`. O caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`.
+- **A voz manda e a imagem segue.** Com narração, gere a voz primeiro e encaixe as ações no segundo em que cada palavra é dita.
+- Nenhum segundo fica congelado: alguém respira, pisca ou o vento mexe em algo.
+- Cenário em camadas (fundo, meio, frente), que andam em velocidades diferentes. Dá profundidade sem desenhar mais.
+- Em `quadro(t)`, nada de sorteio: use só o tempo. Com `Math.random`, cada gravação sai diferente e o desenho treme.
+- Música e efeito ficam de 12 a 18 dB abaixo da voz.
 - Mostre a ação em vez de escrevê-la. Texto na tela só quando a criança precisa ler.
 - No telão, letra grande o bastante para o fundo da sala.
 - Voz: use a skill `criar-narracao`, se estiver instalada. Mande amostras de duas opções com a mesma frase. Depois sincronize pelo tempo de cada palavra.
@@ -69,4 +75,6 @@ Antes de entregar, conte as fotos recebidas e as que aparecem. Foto de criança 
 
 ## Conferir e entregar
 
-Olhe quadros de todas as cenas e compare com a lista do passo 1. Diga com franqueza onde o tempo é estimado. Entregue o mp4 solto, com a duração e a próxima cena que espera aprovação.
+Tire uma folha com 8 quadros de cada cena e veja: o movimento aparece de um para o outro? O rosto está visível? O corte entre cenas faz sentido?
+
+Olhe quadros de todas as cenas e compare com a lista de cenas do passo 2. Diga com franqueza onde o tempo é estimado. Entregue o mp4 solto, com a duração e a próxima cena que espera aprovação.

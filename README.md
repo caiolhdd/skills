@@ -46,7 +46,7 @@ Cada pasta é uma skill completa, com explicação e, quando há script, um exem
 | [**gravar-site**](gravar-site/) | Vídeo de um site em uso no computador | Computador |
 | [**criar-video-infantil**](criar-video-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
 | [**criar-orcamento**](criar-orcamento/) | Orçamento e proposta em PDF | Celular ou computador |
-| [**criar-contrato**](criar-contrato/) | Contrato, aditivo, distrato e termo de entrega em PDF, só com o que foi combinado | Celular ou computador |
+| [**criar-contrato**](criar-contrato/) | Contrato, aditivo, distrato e termo de entrega em PDF, e revisão do contrato que você recebeu | Celular ou computador |
 
 ### Extras
 
@@ -141,13 +141,29 @@ O retrabalho quase sempre começa antes da peça. Por isso, toda skill daqui seg
 
 ## Testes
 
-A pasta [evals](evals/) tem pedidos reais e o comportamento esperado de cada skill: pedir o material antes de criar, confirmar valores antes do PDF, recusar uma chave colada na conversa. Para rodar no Claude Code, na pasta do repositório:
+A pasta [evals](evals/) tem pedidos reais e o comportamento esperado de cada skill: pedir o material antes de criar, confirmar valores antes do PDF, não inventar preço, recusar uma chave colada na conversa. Para rodar no Claude Code, na pasta do repositório:
 
 ```bash
 claude plugin eval .
 ```
 
 A cada envio, o GitHub também confere os links, a estrutura das skills e se não entrou nenhuma chave.
+
+## Skills que estudei
+
+Li estas para achar o que faltava nas minhas. As ideias foram reescritas para o Brasil e para quem vende o próprio serviço; nenhum texto foi copiado.
+
+| Assunto | Skills |
+| --- | --- |
+| Carrossel e legenda | [marcolang/instagram-carousel](https://www.skills.sh/marcolang/marketing-skills/instagram-carousel), [coreyhaines31/social](https://www.skills.sh/coreyhaines31/marketingskills/social), [coreyhaines31/copywriting](https://www.skills.sh/coreyhaines31/marketingskills/copywriting) |
+| Reels | [social-media-skills/reels-script](https://www.skills.sh/social-media-skills/skills/reels-script), [charlie947/reels-scripting](https://www.skills.sh/charlie947/social-media-skills/reels-scripting), [coreyhaines31/video](https://www.skills.sh/coreyhaines31/marketingskills/video), [iart-ai/caption-animation](https://www.skills.sh/iart-ai/tiktok-video-skills/caption-animation) |
+| Orçamento | [anthropics/proposal-builder](https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder), [jezweb/proposal-writer](https://www.skills.sh/jezweb/claude-skills/proposal-writer), [iart-ai/client-revisions](https://www.skills.sh/iart-ai/freelance-motion-skills/client-revisions) |
+| Contrato | [anthropics/contract-review](https://www.skills.sh/anthropics/knowledge-work-plugins/contract-review), [mohitagw15856/contract-red-flags](https://www.skills.sh/mohitagw15856/pm-claude-skills/contract-red-flags), [alirezarezvani/contract-and-proposal-writer](https://www.skills.sh/alirezarezvani/claude-skills/contract-and-proposal-writer) |
+| Narração | [elevenlabs/text-to-speech](https://www.skills.sh/elevenlabs/skills/text-to-speech), [digitalsamba/elevenlabs](https://www.skills.sh/digitalsamba/agent-video-toolkit/elevenlabs) |
+| Vídeo de site | [affaan-m/ui-demo](https://www.skills.sh/affaan-m/ecc/ui-demo), [vercel-labs/webreel](https://www.skills.sh/vercel-labs/webreel/webreel) |
+| Portfólio | [paramchoudhary/portfolio-case-study-writer](https://www.skills.sh/paramchoudhary/resumeskills/portfolio-case-study-writer), [owl-listener/case-study](https://www.skills.sh/owl-listener/designer-skills/case-study), [jpoindexter/case-study](https://www.skills.sh/jpoindexter/design-case-study-skills/case-study) |
+| Domínio | [vercel/domains](https://www.skills.sh/vercel/vercel-plugin/domains), [guia-matthieu/dns-zonefile-config](https://www.skills.sh/guia-matthieu/clawfu-skills/dns-zonefile-config), [sickn33/dns-management](https://www.skills.sh/sickn33/agentic-awesome-skills/dns-management) |
+| Telão e animação | [iart-ai/kinetic-typography](https://www.skills.sh/iart-ai/kinetic-typography-skills/kinetic-typography), [deenukhan/story-animator](https://www.skills.sh/deenukhan/story-animator/story-animator), [edenfunf/crayon-storybook](https://www.skills.sh/edenfunf/reelmimic/crayon-storybook), [buildwithhanif/claude-animation](https://www.skills.sh/buildwithhanif/claude-animation-skill/claude-animation) |
 
 ## Contribuir
 

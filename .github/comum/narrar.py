@@ -3,13 +3,14 @@
   python3 narrar.py conta                                     confere a chave e mostra o saldo
   python3 narrar.py vozes [--busca "feminina brasileira"]     lista as vozes da conta
   python3 narrar.py amostras <pasta> --vozes A,B --texto "…"  a mesma frase em cada voz
-  python3 narrar.py gerar <fala.txt|roteiro.json> <pasta> [--voz A]
+  python3 narrar.py gerar <fala.txt|roteiro.json> <pasta> [--voz A] [--tomadas 2]
   python3 narrar.py cortar <audio> <fala.txt|roteiro.json> <pasta>   sem chave: divide um áudio pronto pelas pausas
   python3 narrar.py legenda <pasta> <saida.srt> [--letras 42] legenda sincronizada com a tomada.mp3 (não usa créditos)
   python3 narrar.py conferir <audio>                          transcreve, para comparar com o texto
 
 fala.txt: uma fala por bloco, com uma linha em branco entre elas.
 Saída de gerar: tomada.mp3, tempos.json, f0.wav, f1.wav… e duracoes.json. Dividir em falas precisa do ffmpeg.
+Com --tomadas 2, cada leitura sai numa subpasta (pasta/1, pasta/2), para escolher. Cada uma gasta créditos.
 A chave vem da variável de ambiente ELEVENLABS_API_KEY e nunca é impressa.
 
 Cópia de .github/comum/narrar.py: mude lá e rode `node .github/ferramentas/sincronizar.mjs`.
@@ -29,7 +30,7 @@ import uuid
 from pathlib import Path
 
 API = "https://api.elevenlabs.io"
-MODELO = "eleven_v3"
+MODELO = "eleven_v4"
 MODELO_TRANSCRICAO = "scribe_v2"
 APARA = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04,afade=t=in:d=0.01"
 SEM_CHAVE = """Falta a chave da ElevenLabs.
@@ -171,7 +172,13 @@ def gerar(args):
     args.idioma = do_roteiro.get("idioma", args.idioma)
     args.estabilidade = do_roteiro.get("estabilidade", args.estabilidade)
     exigir_ffmpeg()
-    pasta = Path(args.pasta)
+    if args.tomadas < 1:
+        sys.exit("--tomadas precisa ser 1 ou mais.")
+    for n in range(1, args.tomadas + 1):
+        gravar_tomada(falas, voz, args, Path(args.pasta) / str(n) if args.tomadas > 1 else Path(args.pasta))
+
+
+def gravar_tomada(falas, voz, args, pasta):
     pasta.mkdir(parents=True, exist_ok=True)
     r = gerar_audio("\n\n".join(falas), voz, args)
     (pasta / "tomada.mp3").write_bytes(base64.b64decode(r["audio_base64"]))
@@ -258,7 +265,8 @@ def main():
     c = s.add_parser("vozes"); c.add_argument("--busca"); c.set_defaults(fazer=vozes)
     c = s.add_parser("amostras", parents=[comum]); c.add_argument("pasta"); c.add_argument("--vozes", required=True)
     c.add_argument("--texto", required=True); c.set_defaults(fazer=amostras)
-    c = s.add_parser("gerar", parents=[comum]); c.add_argument("arquivo"); c.add_argument("pasta"); c.add_argument("--voz"); c.set_defaults(fazer=gerar)
+    c = s.add_parser("gerar", parents=[comum]); c.add_argument("arquivo"); c.add_argument("pasta"); c.add_argument("--voz")
+    c.add_argument("--tomadas", type=int, default=1); c.set_defaults(fazer=gerar)
     c = s.add_parser("cortar"); c.add_argument("audio"); c.add_argument("arquivo"); c.add_argument("pasta"); c.set_defaults(fazer=cortar)
     c = s.add_parser("legenda"); c.add_argument("pasta"); c.add_argument("saida"); c.add_argument("--letras", type=int, default=42); c.set_defaults(fazer=legenda)
     c = s.add_parser("conferir", parents=[comum]); c.add_argument("audio"); c.set_defaults(fazer=conferir)

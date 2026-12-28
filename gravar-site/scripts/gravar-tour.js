@@ -1,4 +1,5 @@
 // Grava um tour de um site no computador, com cursor visível. Uso: node gravar-tour.js roteiro.json saida.mp4
+//   node gravar-tour.js --ensaio roteiro.json passos.jpg   passa por tudo sem gravar: lista todos os passos com erro e mostra uma foto de cada um
 // roteiro.json: { "url": "https://...", "tela": { "largura": 1920, "altura": 1080 }, "ocultar": ["#cookies"], "passos": [{ "acao": "...", ... }] }
 const { abrirNavegador } = require('./navegador.js');
 const { execFileSync } = require('node:child_process');
@@ -8,8 +9,10 @@ const { join, resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 
 const QUADROS_POR_SEGUNDO = 30;
-const [arquivoDoRoteiro, saida] = process.argv.slice(2);
-if (!arquivoDoRoteiro || !saida) throw new Error('Uso: node gravar-tour.js roteiro.json saida.mp4');
+const argumentos = process.argv.slice(2);
+const ensaio = argumentos[0] === '--ensaio' && Boolean(argumentos.shift());
+const [arquivoDoRoteiro, saida] = argumentos;
+if (!arquivoDoRoteiro || !saida) throw new Error('Uso: node gravar-tour.js [--ensaio] roteiro.json saida');
 const roteiro = JSON.parse(readFileSync(arquivoDoRoteiro, 'utf8'));
 const { largura = 1440, altura = 900 } = roteiro.tela ?? {};
 // O H.264 só aceita medidas pares.
@@ -31,19 +34,48 @@ function cursorNaPagina(centro) {
   else addEventListener('DOMContentLoaded', criar);
 }
 
+// Fica na página até o próximo passo com `legenda`; vazia, some.
+function mostrarLegenda(texto) {
+  let faixa = document.getElementById('legenda-do-tour');
+  if (!faixa) {
+    faixa = document.createElement('div');
+    faixa.id = 'legenda-do-tour';
+    faixa.style.cssText = 'position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:2147483646;pointer-events:none;box-sizing:border-box;width:max-content;max-width:80vw;padding:.5em .9em;border-radius:10px;background:#111;color:#fff;font:600 max(20px,1.7vw)/1.35 system-ui,sans-serif;text-align:center';
+    document.documentElement.append(faixa);
+  }
+  faixa.textContent = texto;
+  faixa.style.display = texto ? 'block' : 'none';
+}
+
+// O que dá para usar num seletor, entre o que está visível na tela agora.
+function alvosVisiveis() {
+  const alvos = [...document.querySelectorAll('a,button,input:not([type=hidden]),select,textarea,[role=button],summary')].filter((e) => {
+    const { width, height, top, bottom } = e.getBoundingClientRect();
+    return width && height && bottom > 0 && top < innerHeight && getComputedStyle(e).visibility !== 'hidden';
+  });
+  return [...new Set(alvos.map((e) => {
+    if (e.id) return `#${CSS.escape(e.id)}`;
+    if (e.name) return `[name='${e.name}']`;
+    const texto = e.innerText?.trim().replace(/\s+/g, ' ').slice(0, 40);
+    return texto ? `text=${texto}` : e.getAttribute('aria-label') && `[aria-label='${e.getAttribute('aria-label')}']`;
+  }).filter(Boolean))].slice(0, 25);
+}
+
 (async () => {
   const pasta = mkdtempSync(join(tmpdir(), 'tour-'));
   const navegador = await abrirNavegador();
   const contexto = await navegador.newContext({ viewport: TELA, locale: 'pt-BR' });
   await contexto.addInitScript(cursorNaPagina, CENTRO);
   const pagina = await contexto.newPage();
-  pagina.setDefaultTimeout(10_000);
+  pagina.setDefaultTimeout(ensaio ? 4_000 : 10_000);
   // Endereço sem https:// é um arquivo ao lado do roteiro.
   await pagina.goto(new URL(roteiro.url, pathToFileURL(resolve(arquivoDoRoteiro))).href, { waitUntil: 'load' });
   // Na página toda e depois de cada navegação: aviso de cookies e balão de conversa costumam chegar atrasados.
   const ocultar = async () => { if (roteiro.ocultar?.length) await pagina.addStyleTag({ content: `${roteiro.ocultar.join(',')}{display:none!important}` }); };
   await ocultar();
-  pagina.on('domcontentloaded', () => ocultar().catch(() => {}));
+  let legenda = '';
+  const legendar = () => pagina.evaluate(mostrarLegenda, legenda);
+  pagina.on('domcontentloaded', () => { ocultar().catch(() => {}); if (legenda) legendar().catch(() => {}); });
   await pagina.waitForTimeout(1500); // fontes e fotos antes do primeiro quadro
 
   const quadros = [];
@@ -57,17 +89,20 @@ function cursorNaPagina(centro) {
   // O cursor já começa no lugar: o primeiro quadro vira a miniatura do vídeo.
   await pagina.mouse.move(CENTRO.x, CENTRO.y);
   await pagina.waitForTimeout(200);
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: TELA.width, maxHeight: TELA.height });
+  if (!ensaio) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: TELA.width, maxHeight: TELA.height });
 
-  const rolar = async (distancia, ms) => {
+  const rolar = async (distancia, msDoRoteiro) => {
+    const ms = ensaio ? 160 : msDoRoteiro;
     const partes = Math.max(1, Math.round(ms / 16));
     const suave = (x) => x * x * (3 - 2 * x);
     for (let i = 1; i <= partes; i++) {
       await pagina.mouse.wheel(0, distancia * (suave(i / partes) - suave((i - 1) / partes)));
       await pagina.waitForTimeout(16);
     }
+    if (ensaio) await pagina.waitForTimeout(250); // a página termina de rolar depois do último toque
   };
   const irAte = async (alvo) => {
+    await alvo.waitFor({ state: 'visible' });
     const caixa = await alvo.boundingBox();
     if (!caixa) throw new Error('Elemento do passo não está visível');
     const fora = caixa.y < 90 || caixa.y + caixa.height > TELA.height - 40;
@@ -77,7 +112,7 @@ function cursorNaPagina(centro) {
     await pagina.mouse.move(agora.x + agora.width / 2, agora.y + Math.min(agora.height / 2, 300), { steps: 30 });
   };
   const ACOES = {
-    esperar: (p) => pagina.waitForTimeout(p.ms),
+    esperar: (p) => pagina.waitForTimeout(ensaio ? Math.min(p.ms, 800) : p.ms),
     rolar: (p) => rolar(p.px, p.ms ?? 1500),
     topo: async (p) => rolar(-(await pagina.evaluate(() => scrollY)), p.ms ?? 1500),
     mostrar: (p) => irAte(pagina.locator(p.seletor).first()),
@@ -85,10 +120,30 @@ function cursorNaPagina(centro) {
     digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
     escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.selectOption(p.opcao); },
   };
+  const falhas = [];
   for (const [i, passo] of roteiro.passos.entries()) {
     if (!Object.hasOwn(ACOES, passo.acao)) throw new Error(`Passo ${i + 1}: ação desconhecida "${passo.acao}"`);
-    try { await ACOES[passo.acao](passo); } catch (erro) { throw new Error(`Passo ${i + 1} (${passo.acao} ${passo.seletor ?? ''}): ${erro.message}`); }
-    await pagina.waitForTimeout(passo.pausa ?? 900);
+    try {
+      if (passo.legenda !== undefined) { legenda = passo.legenda; await legendar(); }
+      await ACOES[passo.acao](passo);
+    } catch (erro) {
+      const motivo = `Passo ${i + 1} (${passo.acao} ${passo.seletor ?? ''}): ${erro.message.split('\n')[0]}`;
+      if (!ensaio) throw new Error(`${motivo}\nRode com --ensaio para ver todos os passos com erro de uma vez.`);
+      const visiveis = await pagina.evaluate(alvosVisiveis).catch(() => []);
+      falhas.push(`${motivo}\n  Visível nessa hora: ${visiveis.join(' | ') || 'nada clicável'}`);
+    }
+    await pagina.waitForTimeout(ensaio ? 300 : passo.pausa ?? 900);
+    if (ensaio) await pagina.screenshot({ path: join(pasta, `p${String(i).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 85 });
+  }
+  if (ensaio) {
+    await navegador.close();
+    const total = roteiro.passos.length;
+    const colunas = Math.min(4, total);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(pasta, 'p%03d.jpg'),
+      '-vf', `scale=640:-2,tile=${colunas}x${Math.ceil(total / colunas)}:padding=8:color=gray`, '-frames:v', '1', '-update', '1', saida]);
+    rmSync(pasta, { recursive: true });
+    if (falhas.length) throw new Error(`${falhas.length} de ${total} passos com erro:\n${falhas.join('\n')}`);
+    return console.log(`${saida}: ${total} passos, todos certos. Pode gravar.`);
   }
   const fim = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');

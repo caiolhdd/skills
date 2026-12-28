@@ -20,7 +20,7 @@ Para preço antes de fechar, use `criar-orcamento`.
 
 Um lado quer parar e o outro não? Não é distrato. Leia a cláusula de encerramento, explique as opções e recomende um advogado antes de enviar qualquer coisa.
 
-Pediram para **revisar** um contrato recebido? Não reescreva: aponte cláusula por cláusula o que ela faz na prática, o risco e o que pedir para mudar, começando pelo mais grave.
+Pediram para **revisar** um contrato recebido? Siga `revisar-contrato.md` em vez das etapas abaixo. Não reescreva o contrato: diga o que cada ponto faz na prática, o que falta e o que pedir para mudar, começando pelo mais grave.
 
 ## Perguntar antes de começar
 
@@ -33,7 +33,7 @@ Pediram para **revisar** um contrato recebido? Não reescreva: aponte cláusula 
 - O cliente é empresa ou consumidor final? Muda multa, garantia e desistência.
 - O que está incluído no valor (hospedagem, material, viagem) e **até que data**?
 - De quem é o resultado no fim, e a partir de qual pagamento?
-- Quantas mudanças entram? Como se cobra pedido novo?
+- Quantas rodadas de ajuste entram? Uma rodada é uma lista só, mandada de uma vez. Como se cobra pedido novo?
 - Se alguém desistir no meio, o que acontece com o que foi pago?
 - Cidade de cada parte e como vão assinar.
 
@@ -89,8 +89,9 @@ Sem Node, como no celular, entregue o texto completo num documento e faça as me
 1. Releia cada item e aponte de que resposta ele veio. Sem origem, tire.
 2. Leia como o cliente: ele aceitaria? Alguma obrigação ou multa vale só para um lado?
 3. Leia como quem vai cobrar: dá para provar que foi ou não foi cumprido?
-4. Compare nomes, documentos, valores e datas com o que a pessoa mandou. Dígito errado volta para ela, não se adivinha.
-5. Converta em imagem (`pdftoppm -r 70 -png`) e olhe cada página: tabela partida, título sozinho, assinatura isolada.
+4. Procure o que falta: o que acontece se o cliente sumir, atrasar material ou pedir para parar na metade?
+5. Compare nomes, documentos, valores e datas com o que a pessoa mandou. Dígito errado volta para ela, não se adivinha.
+6. Converta em imagem (`pdftoppm -r 70 -png`) e olhe cada página: tabela partida, título sozinho, assinatura isolada.
 
 ## 4. Entregar e assinar
 

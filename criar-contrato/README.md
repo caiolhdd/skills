@@ -9,7 +9,7 @@ Pergunta o que foi combinado, explica a parte jurídica em linguagem simples e s
 - “O cliente fechou. Faça o contrato.”
 - “Ele pediu uma função nova. Preciso de um aditivo.”
 - “Entreguei o site. Faça o termo de entrega.”
-- “Me mandaram este contrato. O que é perigoso nele?”
+- “Me mandaram este contrato. O que é perigoso nele e o que falta?”
 
 ## O que você recebe
 
@@ -22,7 +22,8 @@ O gerador para se um CPF ou CNPJ tiver dígito errado, se as parcelas não somar
 
 ## O que tem dentro
 
-- [26 cláusulas prontas](clausulas.md), com a pergunta a fazer, o texto, as opções e o limite da lei
+- [Roteiro para revisar um contrato que você recebeu](revisar-contrato.md): dez categorias, o que falta, gravidade e o texto para pedir a mudança
+- [28 cláusulas prontas](clausulas.md), com a pergunta a fazer, o texto, as opções e o limite da lei
 - Quais usar em cada serviço: site, sistema, serviço mensal, foto, evento, aula, obra
 - Quatro documentos de exemplo: [contrato](exemplo/contrato.json), [termo de entrega](exemplo/termo-de-entrega.json), [aditivo](exemplo/aditivo.json) e [distrato](exemplo/distrato.json)
 

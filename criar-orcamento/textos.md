@@ -2,7 +2,7 @@
 
 Textos para adaptar ao que foi combinado. O que está entre colchetes precisa de resposta; sem ela, a linha sai.
 
-**Nesta página:** escopos por serviço · condições · opções que ajudam a escolher · estrutura da proposta · mensagens · antes de dar o preço.
+**Nesta página:** escopos por serviço · condições · opções que ajudam a escolher · estrutura da proposta · mensagens · depois do aceite · orçamento perdido · antes de dar o preço.
 
 ## Escopos por serviço
 
@@ -56,6 +56,16 @@ Escreva o que dá para contar. "Site completo" gera discussão; "até 6 páginas
 - **Material do cliente:** textos, fotos e acessos enviados antes do início.
 - **Fora do valor:** [o que o cliente pode achar que está incluso]. É a linha que mais evita problema.
 
+## Como mostrar o preço
+
+| Formato | Quando usar | Cuidado |
+| --- | --- | --- |
+| Valor único | Escopo fechado e cliente decidido | Sem a lista do que está fora, tudo vira "achei que estava incluso" |
+| Duas ou três opções | O cliente ainda não sabe até onde quer ir | A diferença tem que aparecer em uma linha |
+| Por item | Material, peça ou quantidade que varia | Dá margem para cortar item essencial: marque os obrigatórios |
+| Por mês | Trabalho que se repete | Diga o que entra por mês e o que acontece com o que não foi usado |
+| Por etapa | Projeto grande ou ainda indefinido | A primeira etapa precisa ter valor sozinha |
+
 ## Opções que ajudam a escolher
 
 Duas ou três, com diferença que se vê. Dê nome pelo que entregam, não "básico, plus e premium":
@@ -103,6 +113,21 @@ Quando é preciso convencer, até 5 páginas:
 > Que bom, [nome]! Confirmando: [opção], [valor], [parcelas]. Vou preparar o contrato. Me manda nome completo, CPF ou CNPJ e e-mail?
 
 Baixar preço sem tirar nada ensina o cliente a desconfiar do primeiro valor. Tire um item ou mude o prazo.
+
+## Depois do aceite
+
+1. Confirme por escrito: opção, valor, parcelas e data de início.
+2. Peça o que falta para começar, numa lista só, com data.
+3. Passe para o contrato (skill `criar-contrato`).
+4. Pedido novo no meio do caminho ganha orçamento próprio, mesmo pequeno:
+
+> Oi, [nome]! Dá para fazer, sim. Isso não estava no que a gente fechou, então fica [valor] e soma [n] dias. Posso incluir?
+
+## Orçamento perdido
+
+Anote `data | serviço | valor | por que não fechou`. Com cinco linhas já dá para ver se o problema é preço, demora em responder ou tipo de cliente. Para saber o motivo:
+
+> Tudo bem, [nome], obrigado por avisar! Posso perguntar o que pesou mais: valor, prazo ou outra coisa? Me ajuda a melhorar.
 
 ## Antes de dar o preço
 

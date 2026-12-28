@@ -18,6 +18,8 @@ Base legal conferida em dezembro de 2026. Antes de citar um artigo ao cliente, a
 | Aula, consultoria, mentoria | 12, 19 |
 | Obra, reforma, conserto | 8, 11, 20 |
 
+Acrescente a 27 em serviço longo ou que depende de data, e a 28 no que se renova.
+
 ## Essenciais
 
 ### 1. Objeto
@@ -103,9 +105,15 @@ O aceite não tira do consumidor o direito de reclamar de defeito.
 
 > Estão incluídas [2] rodadas de ajustes sobre o que consta no objeto.
 >
+> Uma rodada é uma lista de ajustes enviada de uma vez, por escrito. Ajuste muda o que já está no objeto; pedido novo acrescenta algo que não está.
+>
 > Pedido novo, ou mudança do que já foi aprovado, só começa depois de o Contratante aprovar por escrito o valor e o prazo adicionais.
 
-**Sem limite combinado:** não escreva número de rodadas; mantenha só o segundo parágrafo.
+**Sem limite combinado:** não escreva número de rodadas; mantenha só o último parágrafo.
+
+**Na hora do pedido**, a pessoa manda:
+
+> Oi, [nome]! Dá para fazer. Como isso não estava no combinado, fica [valor] e a entrega passa para [data]. Posso seguir?
 
 ### 10. Propriedade e uso do resultado
 **Pergunte:** no fim, de quem é? A partir de qual pagamento? O que o prestador reaproveita em outros trabalhos?
@@ -228,6 +236,20 @@ A cláusula sozinha não afasta o vínculo: se na prática há horário, chefe e
 
 ### 26. Alteração do contrato
 > Qualquer mudança neste contrato é feita por escrito e assinada pelas partes.
+
+### 27. Imprevisto fora do controle
+**Quando:** o serviço dura mais de três meses ou depende de data, viagem, clima ou fornecedor.
+
+> Nenhuma das partes responde por atraso causado por fato que não podia evitar, como enchente, falta prolongada de energia ou doença grave comprovada. Quem for atingido avisa a outra em até [3] dias, e o prazo é prorrogado pelo tempo do impedimento.
+>
+> Se durar mais de [30] dias, qualquer das partes pode encerrar o contrato, pagando o que já foi entregue.
+
+É o caso fortuito ou força maior (Código Civil, art. 393). Atraso comum de fornecedor não entra.
+
+### 28. Renovação
+**Quando:** o serviço continua depois do prazo, como manutenção ou mensalidade.
+
+> No fim do prazo, este contrato se renova por igual período se nenhuma das partes avisar o contrário. O Contratado lembra o Contratante [30] dias antes. Depois de renovado, qualquer das partes pode sair com aviso de [30] dias, sem multa.
 
 ## O que não escrever
 

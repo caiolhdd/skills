@@ -15,6 +15,8 @@ const DESTINOS = {
     'gravar-site/scripts',
   ],
   'gravar-cena.js': ['criar-reel-de-servico/scripts', 'criar-video-infantil/scripts'],
+  'antes-de-criar.md': ['atualizar-portfolio', 'criar-carrossel', 'criar-orcamento', 'criar-reel-de-servico', 'criar-reel-de-sites'],
+  'revisar-texto.md': ['atualizar-portfolio', 'criar-carrossel', 'criar-narracao', 'criar-orcamento', 'criar-reel-de-servico', 'criar-reel-de-sites'],
   'narrar.py': ['criar-narracao/scripts', 'criar-reel-de-sites/scripts'],
 };
 

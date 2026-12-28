@@ -13,6 +13,8 @@ Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por te
 
 - Folha com todas as telas, para conferir a letra antes
 - Vídeo MP4 em 1920×1080 com o áudio
+- Letra com os tempos em SRT, para YouTube ou programa de projeção
+- Aviso quando um verso passa depressa demais para ler
 - Roteiro com o tempo de cada verso
 
 ## Material pronto

@@ -4,6 +4,8 @@
 
 Transcreva com o segundo de cada palavra (skill `criar-narracao`, `narrar.py conferir musica.mp3`) e ache a **primeira palavra** de cada verso. O `inicio` é esse segundo menos 0,35. A transcrição erra em música: use só o tempo dela e mantenha a letra enviada.
 
+Marque **cada** verso pelo canto. Dividir a estrofe em partes iguais parece certo na folha e desencontra na segunda linha, porque ninguém canta em partes iguais.
+
 Se a versão cantada e o playback têm durações diferentes, compare o começo de duas seções distantes. Diferença constante se soma em todos os versos; diferença que cresce indica outro andamento, e aí os tempos precisam ser refeitos no playback.
 
 ## Só com playback

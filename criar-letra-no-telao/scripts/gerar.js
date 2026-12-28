@@ -1,5 +1,6 @@
 // Uso: node gerar.js roteiro.json saida.mp4
 //      node gerar.js --folha roteiro.json telas.jpg   (todas as telas numa imagem, para conferir a letra; não usa o áudio)
+//      node gerar.js --legenda roteiro.json letra.srt   (a letra com os tempos, para player, YouTube ou editor)
 // roteiro: {numero, titulo, audio, trechos:[{inicio, texto}]}; texto "" = instrumental (mostra o próximo verso em cinza).
 // A letra é quebrada em linhas automaticamente para ocupar a tela no maior tamanho possível.
 // Troca entre telas: esmaecido cruzado (FADE s) centrado no instante de cada troca.
@@ -7,9 +8,11 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const { pathToFileURL } = require('url');
 const { abrirNavegador } = require('./navegador.js');
 const args = process.argv.slice(2);
-const folha = args[0] === '--folha' && Boolean(args.shift());
+const modo = args[0]?.startsWith('--') ? args.shift().slice(2) : 'video';
+if (!['video', 'folha', 'legenda'].includes(modo)) { console.error(`Opção desconhecida: --${modo}`); process.exit(1); }
+const folha = modo === 'folha';
 const [roteiroPath, saida] = args;
-if (!roteiroPath || !saida) { console.error('Uso: node gerar.js [--folha] roteiro.json saida'); process.exit(1); }
+if (!roteiroPath || !saida) { console.error('Uso: node gerar.js [--folha | --legenda] roteiro.json saida'); process.exit(1); }
 const r = JSON.parse(fs.readFileSync(roteiroPath, 'utf8'));
 const audio = path.resolve(path.dirname(roteiroPath), r.audio);
 const FADE = 0.4, LARGURA = 1800, ALTURA = 980, MAX_FONTE = 300, ALTURA_LINHA = 1.08;
@@ -22,6 +25,20 @@ r.trechos.forEach(({ inicio, texto }, i) => {
   const erro = !(inicio >= anterior + FADE) ? `começa em ${inicio} s, cedo demais depois de ${anterior} s` : inicio >= duracao ? `começa em ${inicio} s, mas a música tem ${duracao.toFixed(1)} s` : null;
   if (erro) { console.error(`Trecho ${i + 1} ("${texto.split('\n')[0]}") ${erro}`); process.exit(1); }
 });
+// Verso que passa depressa demais ninguém acompanha: avisa, porque às vezes a música é rápida mesmo.
+const PALAVRAS_POR_SEGUNDO = 3.5;
+r.trechos.forEach(({ inicio, texto }, i) => {
+  const naTela = (r.trechos[i + 1]?.inicio ?? duracao) - inicio;
+  const palavras = texto.split(/\s+/).filter(Boolean).length;
+  if (palavras / naTela > PALAVRAS_POR_SEGUNDO) console.warn(`Aviso: o trecho ${i + 1} ("${texto.split('\n')[0]}") fica ${naTela.toFixed(1)} s na tela para ${palavras} palavras. Confira o tempo ou divida.`);
+});
+if (modo === 'legenda') {
+  const relogio = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace('.', ',');
+  const versos = r.trechos.map((t, i) => ({ ...t, fim: r.trechos[i + 1]?.inicio ?? duracao })).filter((t) => t.texto);
+  fs.writeFileSync(saida, versos.map((t, i) => `${i + 1}\n${relogio(t.inicio)} --> ${relogio(t.fim)}\n${t.texto}\n`).join('\n'));
+  console.log(`${saida}: ${versos.length} versos`);
+  process.exit(0);
+}
 fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 
 const pagina = `<!doctype html><html><head><meta charset="utf-8"><style>

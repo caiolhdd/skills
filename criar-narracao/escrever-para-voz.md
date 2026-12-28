@@ -37,17 +37,21 @@ Endereço longo não se narra: ponha na tela e diga "o endereço está aqui".
 
 **Nome próprio e palavra estrangeira:** escreva como soa, só no texto da voz. "Thayná" pode virar "Tainá"; "Wi-Fi", "uai fai". Acento ajuda a marcar a sílaba forte. Guarde uma lista com a grafia certa ao lado, para a legenda.
 
+Se nem assim sair certo, o v4 aceita o alfabeto fonético entre barras, no lugar da palavra: `/tajˈna/`. Gere uma amostra só dela antes, porque o resultado varia conforme a voz.
+
 ## Pausa, ênfase e emoção
 
-O script usa o modelo Eleven v3. Nele:
+O script usa o modelo Eleven v4. As regras abaixo seguem o guia oficial dele, conferido em dezembro de 2026:
 
 - **Vírgula e ponto** dão o ritmo. Frase curta sozinha num parágrafo ganha peso.
-- **Reticências** seguram um instante. Uma ou duas no texto inteiro.
+- **Reticências** seguram um instante e dão peso. Uma ou duas no texto inteiro: em excesso, a voz pode hesitar ou soltar um som. Pausa que precisa de tempo exato se faz na montagem, com silêncio entre as falas.
 - **MAIÚSCULA** numa palavra dá ênfase. Na frase toda, soa como grito.
 - **Marcação entre colchetes** orienta a voz e não é falada: `[whispers]`, `[laughs]`, `[sighs]`, `[excited]`, `[curious]`. Ponha antes do trecho. Uma por fala basta; o resultado muda conforme a voz, então teste numa amostra.
+- **Descreva a voz, não um som.** O modelo também faz efeito sonoro: `[calm, warm voice]` é claro; `[storm]` pode virar um trovão.
+- **Sotaque:** se escapar em alguma palavra, comece a fala com a direção, como `[Brazilian Portuguese accent, unhurried]`.
 - **`<break>` não funciona** neste modelo.
 
-Se a marcação for lida em voz alta, tire e resolva com a pontuação. `--estabilidade` mais baixa deixa a voz mais expressiva e menos previsível; mais alta, mais uniforme.
+Se a marcação for lida em voz alta, tire e resolva com a pontuação. No v4 só existem estabilidade e semelhança: velocidade se resolve no texto e na direção. `--estabilidade` mais baixa deixa a voz mais expressiva e menos previsível; mais alta, mais uniforme.
 
 ## Antes de gerar
 
@@ -133,5 +137,6 @@ Compare na **mesma frase**, de preferência a mais difícil do texto. Ouça no c
 | Voz mudou no meio | Gerar tudo numa tomada só, com estabilidade maior |
 | Correu no final | Pôr a última frase num parágrafo próprio |
 | Sotaque estranho | Trocar a voz por uma marcada como brasileira |
+| Leitura sem vida | Estabilidade menor (0,35 a 0,45) e duas tomadas para escolher |
 | Número lido em outro idioma | Escrever por extenso |
 | Chiado ou respiro forte | Gerar de novo antes de tentar limpar |

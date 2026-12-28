@@ -86,6 +86,33 @@ Uma foto por frase, com movimento lento em uma direção. Comece pela mais forte
 - **Tempo:** "Ela precisava para sábado."
 - **Bastidor:** "Ninguém vê essa parte."
 
+## Desmontar um reel de referência
+
+Quando a pessoa mandar um reel de que gosta, preencha e mostre antes do roteiro:
+
+| O que olhar | Anote |
+| --- | --- |
+| Gancho | Quantas palavras, o que se vê no primeiro quadro, o que ele promete |
+| Ritmo | Quantos cortes e de quantos em quantos segundos |
+| Virada | Em que segundo o resultado aparece |
+| Texto | Quantas palavras por vez e em que altura da tela |
+| Som | Voz, som real ou só música |
+| Pedido | O que pede e como volta ao começo |
+
+Aproveite essa forma com as imagens e as palavras da pessoa. Frase, piada e cena do outro ficam com o outro.
+
+## Legenda na tela
+
+- **Frase inteira:** uma ou duas linhas. Boa para explicação e público mais velho.
+- **Poucas palavras:** de 2 a 4 por vez, trocando no tempo em que cada uma é falada (`tempos.json`, da `criar-narracao`). Dividir a frase em partes iguais desencontra da voz.
+- Letra grossa, de 56 a 80 px num vídeo de 1080 de largura, com contorno escuro. Uma cor de destaque só.
+- Longe da base e da lateral direita, onde ficam a descrição e os botões.
+- Legenda e texto da cena não dizem a mesma coisa ao mesmo tempo. Se o gancho já está escrito, a legenda começa depois.
+
+## Testar o gancho
+
+Está em dúvida entre dois? Faça o mesmo vídeo com dois começos e troque só os 2 primeiros segundos. Se a conta tiver **Reels de teste**, o Instagram mostra primeiro para quem não segue; senão, publique com semanas de distância. Compare quanto tempo assistiram e quantas mensagens chegaram.
+
 ## Capa e legenda
 
 **Capa:** o quadro mais forte e até 5 palavras, legível em miniatura. "Este é o mesmo sofá" funciona; "Higienização profissional" não.

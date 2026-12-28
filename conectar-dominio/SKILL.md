@@ -17,6 +17,8 @@ Quem tem o domínio costuma mudar o DNS pelo celular. O que mais atrasa é copia
 
 Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em MX nem TXT e não troque os servidores DNS sem recriar todos os registros no novo.
 
+**Ainda não tem domínio?** Em `problemas.md`, "Escolher e registrar" ajuda a decidir. Compra é com a pessoa, no nome e no login dela.
+
 **O que não for dito, assuma e avise:** endereço sem `www` como principal, `www` redirecionando, repositório privado e publicação a cada push na `main`.
 
 ## Referências, ferramentas e resposta
@@ -37,7 +39,8 @@ Se há e-mail no domínio, mude só os registros A e CNAME do site. Não mexa em
    ```
 
 4. No Registro.br, o caminho é o domínio, **DNS**, **Editar zona**. Se a opção não aparecer, é preciso ativar o modo avançado, e o botão de salvar pode ficar travado por alguns minutos.
-5. Peça um print depois de **Salvar alterações**. Registro digitado e não salvo parece pronto na tela.
+5. Se a Vercel disser que o domínio está em outro projeto, descubra qual antes de mover: forçar tira o outro site do ar.
+6. Peça um print depois de **Salvar alterações**. Registro digitado e não salvo parece pronto na tela.
 
 ## Conferir
 
@@ -46,6 +49,7 @@ Se algo não abrir, vá para `problemas.md`: causa por sintoma, erros de preench
 Quando ele disser "veja", confira e responda com o que encontrou, não com "aguarde":
 
 - `dig +short A dominio` e `dig +short CNAME www.dominio`, comparando com o que a Vercel pede.
+- Em mais de uma rede, para saber se já espalhou: `for ns in 8.8.8.8 1.1.1.1 9.9.9.9; do dig +short A dominio @$ns; done`.
 - Direto no servidor do domínio (`dig @<ns do domínio>`), para separar "não foi salvo" de "ainda está propagando".
 - Situação do domínio na Vercel e certificado HTTPS.
 - `curl -I` no endereço com e sem `www`, para ver o redirecionamento.
@@ -57,7 +61,7 @@ Quando ele disser "veja", confira e responda com o que encontrou, não com "agua
 | DNS certo e página de erro da Vercel | Falta publicar o projeto |
 | DNS certo e aviso de segurança | Certificado ainda sendo emitido |
 
-**E-mail:** se havia, compare `dig MX` e `dig TXT` com os guardados e peça à pessoa que envie e receba uma mensagem.
+**E-mail:** se havia, compare `dig MX` e `dig TXT` com os guardados e peça à pessoa que envie e receba uma mensagem. Se ela vai criar e-mail com o domínio, ou se as mensagens caem no spam, veja "E-mail no domínio" em `problemas.md`.
 
 **Se algo caiu:** volte os registros guardados, confirme que voltou e só então investigue.
 

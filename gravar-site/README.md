@@ -11,7 +11,8 @@ Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 
 ## O que você recebe
 
-- Vídeo MP4 em 1440×900 ou no tamanho que você escolher
+- Ensaio antes de gravar: uma foto de cada passo e a lista do que não funcionou
+- Vídeo MP4 em 1440×900 ou no tamanho que você escolher, com legenda na tela se quiser
 - Roteiro que regrava tudo quando o site muda
 
 ## Material pronto
@@ -29,6 +30,7 @@ Para instalar, veja o [guia na página inicial](../README.md#instalar).
 Nesta pasta:
 
 ```bash
+node scripts/gravar-tour.js --ensaio exemplo/roteiro.json passos.jpg
 node scripts/gravar-tour.js exemplo/roteiro.json tour.mp4
 ```
 

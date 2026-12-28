@@ -23,7 +23,7 @@ O script é `scripts/narrar.py`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`). P
 
 - **Referências:** se houver um áudio de que a pessoa goste, descreva o que ouviu ou transcreveu (velocidade, pausas, energia) e confirme antes de procurar voz parecida. Imitar a voz de alguém exige autorização dessa pessoa.
 - **Ferramentas:** `narrar.py` para vozes, amostras e conferência; site ou perfil de quem é citado para confirmar nome e pronúncia.
-- **Resposta antes de gerar:** o texto já escrito para a voz, a duração estimada, a lista `como se escreve | como se fala` e quantos caracteres vai gastar.
+- **Resposta antes de gerar:** o texto já escrito para a voz, a duração estimada, a lista `como se escreve | como se fala` e quantos caracteres vai gastar, contando as amostras e cada tomada. O texto passa antes por `revisar-texto.md`.
 
 ## 1. Conferir a chave
 
@@ -42,7 +42,7 @@ Quem guarda a chave é a pessoa: nunca peça a chave na conversa, não a escreva
 1. `python3 scripts/narrar.py vozes --busca "feminina brasileira"` lista as vozes da conta.
 2. `python3 scripts/narrar.py amostras amostras/ --vozes ID1,ID2 --texto "Primeira frase do texto"` grava a mesma frase em cada uma.
 
-Mande duas ou três amostras, com uma recomendada, e espere a escolha. Voz clonada só com autorização de quem é o dono dela.
+Mande duas ou três amostras, com uma recomendada, e espere a escolha. Erro 402 quer dizer que aquela voz da biblioteca pede plano pago: ofereça outra. Voz clonada só com autorização de quem é o dono dela.
 
 ## 3. Escrever para o ouvido
 
@@ -56,6 +56,10 @@ Em `escrever-para-voz.md` estão a duração por quantidade de palavras, como es
 
 `python3 scripts/narrar.py gerar fala.txt voz/ --voz ID`
 
+O modelo padrão é o Eleven v4, o mais novo da ElevenLabs. Se uma voz antiga ficar pior nele, compare com `--modelo eleven_v3`.
+
+**Texto que abre o vídeo ou tem emoção:** grave duas leituras com `--tomadas 2`. Elas saem em `voz/1` e `voz/2`, cada uma gasta créditos, e a mesma frase nunca sai igual. Mande as duas e diga qual recomenda. Vídeo comprido de explicação não precisa.
+
 Sai `tomada.mp3` (inteira), `f0.wav`, `f1.wav`… (uma por fala), `duracoes.json` e `tempos.json` (o tempo de cada letra, para legenda). Monte o vídeo pela duração real das falas.
 
 ### Legenda
@@ -64,6 +68,14 @@ Sai `tomada.mp3` (inteira), `f0.wav`, `f1.wav`… (uma por fala), `duracoes.json
 
 - A legenda segue o texto falado. Se você escreveu um nome "como soa", troque pela grafia certa no `.srt`.
 - Se as falas foram afastadas na montagem do vídeo, os tempos mudam: acerte pelos inícios de cada cena.
+
+### Música
+
+A voz manda: deixe a trilha de 12 a 18 dB abaixo dela, e só use música com direito de uso.
+
+`ffmpeg -i voz/tomada.mp3 -stream_loop -1 -i musica.mp3 -filter_complex "[1:a]volume=-16dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0" final.mp3`
+
+Peça para ouvir no celular. Se uma palavra exigir esforço, baixe mais a música.
 
 ## Sem chave ou sem rede
 

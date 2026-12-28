@@ -20,6 +20,8 @@ A ordem que evita retrabalho é texto, uma tela pronta e só depois o conjunto. 
 
 Se a pessoa disser para fazer tudo de uma vez, siga com a opção recomendada sem parar e conte no fim o que você escolheu por ela.
 
+**Antes de criar:** faça as cinco checagens de `antes-de-criar.md` (norte, ramo, dor, público inteiro e tom) e abra a primeira resposta com a frase do norte. Aqui, a dor aparece na capa, e o tom sai das legendas antigas da pessoa.
+
 ## Referências, ferramentas e resposta
 
 - **Referências:** diga o que pegou de cada arquivo antes de criar: foto (o que mostra e em que tela entra), print de estilo (tipo de corte, tamanho do texto, tom) e posts antigos (jeito de falar). De um post de outra pessoa, aproveite a estrutura, nunca a frase ou a imagem.
@@ -44,6 +46,9 @@ Mande três ganchos diferentes de verdade, com um recomendado, e o texto de toda
 - Número, resultado e depoimento só com fonte. Dado técnico solto não vende.
 - Não invente preço, prazo nem garantia. Sem esses dados, a tela de como pedir diz que eles saem na conversa.
 - Só descreva o que a foto mostra ou a pessoa contou. Nome de arquivo não confirma sabor nem material.
+- **Cada tela puxa a próxima:** termine com algo que só a seguinte responde. A segunda tela é uma segunda capa, porque o Instagram pode mostrar o post de novo a partir dela para quem não deslizou.
+- Leia só os títulos, em sequência. Se eles não contam a história sozinhos, refaça a ordem.
+- Passe o texto por `revisar-texto.md` antes de mostrar.
 - Olhe os detalhes da foto antes de escolher: marca, medida ou objeto estranho vira assunto. Mude o corte ou use a favor.
 
 ## 2. Uma tela pronta, e parar
@@ -55,15 +60,19 @@ Monte a primeira tela no visual final e mostre. Só siga com o ok.
 
 ## 3. O conjunto
 
+Mostre que há mais telas com um sinal discreto, igual em todas: uma foto que continua na tela seguinte ou um contador "2/6". A última não leva seta, porque ali acabou.
+
 Parta de `exemplo/carrossel.html`, que já tem foto em tela cheia e texto legível por cima. Monte as telas como `<section class="tela">` de 1080×1350 num HTML e rode `node scripts/exportar-telas.js carrossel.html saida/` (Node e Playwright; o caminho é a partir da pasta desta skill, `${CLAUDE_SKILL_DIR}`).
 
 Olhe todas em tamanho de celular. O texto tem que ser lido sem ampliar, e nada importante fica nas bordas, porque a miniatura do perfil corta.
+
+**Pediram ajuste numa tela?** Mude só ela, exporte de novo e diga qual mudou. As aprovadas ficam como estão.
 
 **Stories:** 1080×1920, com 250 px livres em cima e 340 embaixo, onde ficam os botões do Instagram. O script recusa texto ali. Deixe livre o espaço da figurinha e diga qual pôr e com que texto.
 
 ## Entregar
 
-- Imagens soltas, na ordem, e a legenda num bloco só, pronta para copiar.
+- Imagens soltas, na ordem, com o HTML para refazer depois, e a legenda num bloco só, pronta para copiar.
 - Um texto alternativo por tela, com o que a foto mostra e o texto dela. Ajuda quem usa leitor de tela.
 - Se o pedido leva a um link, use um por peça (`?utm_source=instagram&utm_content=nome-da-peca`), para saber de qual post veio a conversa.
 - Pessoa em foto só com autorização dela.

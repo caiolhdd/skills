@@ -49,6 +49,29 @@ dig +short CNAME www.dominio.com.br
 
 Veja também os subdomínios em uso: `mail`, `loja`, `painel`, `_dmarc` e a chave DKIM do e-mail. O comando não lista os que você não perguntar, então peça um print da zona inteira.
 
+## Escolher e registrar
+
+- Curto, fácil de falar por telefone, sem hífen nem letra dobrada. Diga em voz alta: a pessoa acerta escrever de primeira?
+- Para negócio no Brasil, `.com.br` passa confiança e se registra no Registro.br com CPF ou CNPJ.
+- Compare o preço **da renovação**, não só o do primeiro ano: em muitas extensões o segundo custa bem mais. Veja os dois na página do registrador, no dia.
+- Registre no nome e no e-mail de quem é dono do negócio, nunca no de quem faz o site. Perder acesso a esse e-mail é perder o domínio.
+- Ligue a renovação automática e a verificação em duas etapas.
+- Domínio já ocupado: veja antes se o nome não é marca de outra empresa.
+
+## E-mail no domínio
+
+Os valores vêm do painel do serviço de e-mail. Estas três regras evitam a maior parte dos problemas:
+
+| Registro | Para que serve | Cuidado |
+| --- | --- | --- |
+| **SPF** (TXT no domínio) | Diz quem pode enviar em nome dele | Só pode existir **um**. Dois serviços entram na mesma linha: `v=spf1 include:A include:B ~all`. O limite é de 10 consultas |
+| **DKIM** (TXT ou CNAME em `chave._domainkey`) | Assina a mensagem | Cada serviço tem a sua. Uma não substitui a outra |
+| **DMARC** (TXT em `_dmarc`) | Diz o que fazer com a mensagem que falha | Comece com `v=DMARC1; p=none;`, veja por algumas semanas se tudo passa e só então endureça para `quarantine` |
+
+O Gmail exige SPF ou DKIM de quem envia para ele, e os três de quem passa de 5 mil mensagens por dia. Ter os três ajuda qualquer negócio a fugir do spam.
+
+Confira com `dig +short TXT dominio.com.br` e `dig +short TXT _dmarc.dominio.com.br`. Para testar, envie para um Gmail, abra "Mostrar original" e veja se os três dizem PASS.
+
 ## Mensagens para o cliente
 
 **Pedir acesso sem pedir senha**

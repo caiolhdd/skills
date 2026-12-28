@@ -40,6 +40,18 @@ A fala diz o que se vê, com verbo:
 
 Evite: "site moderno e responsivo", "design exclusivo", "solução completa". Ninguém vê isso na tela.
 
+## Cada segundo tem um trabalho
+
+| Tempo | O que precisa acontecer |
+| --- | --- |
+| 0 a 2 s | O site mais forte já se mexendo, com o texto da dor. Sem logo, sem vinheta |
+| 2 a 5 s | A primeira ação completa, para provar que é de verdade |
+| Meio | Um projeto a cada 4 a 6 s, alternando ação grande (página que muda) e pequena (filtro, botão) |
+| Penúltima cena | O projeto que mais surpreende, para segurar até o fim |
+| Fim | O pedido, sobre a mesma tela do começo |
+
+Dois projetos seguidos com a mesma ação? Troque um.
+
 ## Aberturas
 
 - "O que o seu cliente vê quando procura o seu nome?"
@@ -70,4 +82,4 @@ Retome a abertura e peça uma coisa só:
 
 ## Depois de publicar
 
-Marque o cliente só se ele autorizou. Fixe um comentário com o caminho para pedir. Do mesmo material saem três peças: o reel da coleção, um reel de cada função e um carrossel do caso.
+Marque o cliente só se ele autorizou. Fixe um comentário com o caminho para pedir. Para comparar aberturas, faça o mesmo vídeo com dois começos e veja qual segura mais gente nos 3 primeiros segundos. Do mesmo material saem três peças: o reel da coleção, um reel de cada função e um carrossel do caso.

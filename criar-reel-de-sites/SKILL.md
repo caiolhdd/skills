@@ -23,6 +23,8 @@ Para o vídeo de um serviço feito (limpeza, reforma), use `criar-reel-de-servic
 | Pessoas | Nome e produto, sem foto. Foto só com autorização dela |
 | Voz | Natural, em português |
 
+**Antes de criar:** faça as cinco checagens de `antes-de-criar.md` (norte, ramo, dor, público inteiro e tom) e abra a primeira resposta com a frase do norte. Aqui, os projetos escolhidos mostram ramos diferentes. Se todos forem do mesmo, avise e pergunte se é foco.
+
 ## Referências, ferramentas e resposta
 
 - **Referências:** abra cada site e use antes de escrever. Anote numa tabela `projeto | ação que só ele tem | onde fica na página`. Se a pessoa mandar um reel de que gosta, diga se o que agrada é o ritmo, a abertura ou o visual.
@@ -40,7 +42,10 @@ Abra cada projeto e escolha uma coisa que só ele faz. Mande numa tabela: projet
 - Evite contar clientes. Um número pequeno diminui; mostre que existe um portfólio.
 - Uma fala curta por projeto, com a ação que se vê: "Esse deixa ler um capítulo antes de comprar."
 - Mostre a coisa funcionando em vez de dizer que funciona. O mérito da obra é do cliente; o seu é o site.
-- O fim faz um pedido só e retoma o vídeo.
+- O fim faz um pedido só e retoma o vídeo. Quando der, a última imagem emenda na primeira.
+- **Leia a tabela sem a coluna da fala.** Só com imagem e texto, dá para entender o que cada site faz? Muita gente assiste sem som.
+- Diga em uma linha quem mandaria o vídeo para quem, e por quê. "Uma autora manda para outra autora" é bom; "todo mundo" não é resposta.
+- Passe tudo por `revisar-texto.md`.
 
 ## 2. Prévia sem som, e parar
 
@@ -50,6 +55,8 @@ Os scripts ficam em `scripts/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e 
 2. `node scripts/gravar-cenas.js roteiro.json cenas/` grava os sites. A gravação só navega: nunca envie formulário nem conclua compra.
 3. `node scripts/montar.js --quadros 1,5,10 roteiro.json cenas/ quadros.jpg` mostra alguns quadros. Olhe antes de seguir.
 4. `node scripts/montar.js roteiro.json cenas/ previa.mp4` monta a prévia.
+
+Antes de mostrar, confira nos quadros: a primeira imagem já tem site e texto, nenhum produto ou rosto cortado, nada importante na base nem na lateral direita, onde ficam os botões.
 
 Entregue dizendo que ainda está sem som e pergunte do visual.
 
@@ -68,7 +75,8 @@ Transcreva com `python3 scripts/narrar.py conferir falas/tomada.mp3` e compare o
 
 ## 4. Entregar e publicar
 
-- Entregue o mp4, a capa e a legenda pronta, com 5 hashtags.
+- Entregue o mp4, a capa e a legenda pronta, com 5 hashtags. Guarde o `roteiro.json` e a pasta `cenas/`: trocar um projeto depois é regravar uma cena, não o vídeo.
+- Áudio em alta se põe dentro do app, na hora de postar.
 - Se a copy mudou, diga qual arquivo antigo não deve ser postado.
 - Publique só com o ok **para aquele vídeo**. O ok de um não vale para o outro.
 - Avise que a voz é gerada por IA e pergunte se a pessoa quer o rótulo da rede.

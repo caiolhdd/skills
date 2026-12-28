@@ -76,11 +76,23 @@ Pare antes do botão que envia. Num site de teste, pode concluir.
 
 Rolagem de uma tela inteira: `"px": 900, "ms": 1800`. Mais rápido que isso, ninguém lê.
 
+## Legendas que ajudam
+
+| Descreve o clique | Diz o que a pessoa ganha |
+| --- | --- |
+| "Clicando em Filtros" | "Ache o livro pelo assunto" |
+| "Página de contato" | "O pedido já vai escrito no WhatsApp" |
+| "Painel administrativo" | "Você muda o preço em dois toques" |
+
+Uma legenda por ideia, de 4 a 6 no vídeo. Se o texto da página já diz, não repita.
+
 ## Quando dá errado
+
+O ensaio (`--ensaio`) mostra o que estava visível quando o passo falhou: quase sempre o seletor certo está naquela lista.
 
 | Sintoma | Causa comum | Solução |
 | --- | --- | --- |
-| "Elemento não está visível" | Está dentro de aba ou menu fechado | Clicar para abrir antes |
+| Passo com erro de tempo (`Timeout`) | Está dentro de aba ou menu fechado | Clicar para abrir antes |
 | Foto em branco | Carrega só ao rolar | `mostrar` a foto e `esperar` 800 |
 | Animação já terminou | Rodou antes da gravação | Rolar até ela com calma ou recarregar a seção |
 | Clique abriu outra aba | O link tem `target="_blank"` | Mostrar o botão sem clicar |

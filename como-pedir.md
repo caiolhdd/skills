@@ -20,6 +20,8 @@ O que o criador do Claude Code, a Anthropic e quem usa todo dia recomendam, com 
 
 Não precisa decorar nem falar como robô. Boris Cherny, criador do Claude Code, resume assim: fale como falaria com um colega e diga o que quer, quanto esforço vale a pena e como conferir se ficou certo [1]. Diga o objetivo, não cada passo [2].
 
+Antes de criar, as skills de carrossel, reel, orçamento e portfólio também conferem [cinco pontos](criar-carrossel/antes-de-criar.md): o que a peça vende, o que o ramo já faz, a dor de quem compra, se os exemplos mostram todo o público e o tom. Quanto disso já vier no pedido, menos perguntas.
+
 ## Diga que resposta você quer
 
 | Em vez de | Peça |
@@ -100,6 +102,8 @@ Truques que perderam força nos modelos atuais: escrever em maiúsculas, "pense 
 
 **criar-contrato**
 > Este é o orçamento aprovado e esta é a conversa. Me diga o que já está combinado, com a origem de cada item, e o que falta decidir. Só depois escreva o contrato.
+
+> Me mandaram este contrato para assinar, e sou eu quem presta o serviço. Comece pelo mais perigoso, com o trecho exato e o texto que devo pedir no lugar. Diga também o que falta nele.
 
 **criar-letra-no-telao**
 > Faça o vídeo desta letra para projetar na igreja. O áudio 1 é o playback e o 2 é a versão cantada, só para marcar o tempo. Mande a folha com a letra antes do vídeo.

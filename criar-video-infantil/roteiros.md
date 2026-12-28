@@ -2,6 +2,26 @@
 
 Histórias curtas e originais para adaptar. Confirme nomes, quantidade de crianças e crença da família antes de usar.
 
+## A espinha da história
+
+| Parte | Pergunta | Exemplo |
+| --- | --- | --- |
+| Começo | O que a criança quer? | Ver a semente nascer |
+| Virada | O que atrapalha? | Demora, e vem a chuva |
+| Final | O que ela descobriu? | Cuidar também é esperar |
+| Objeto | O que volta diferente? | O copinho, que agora é de outra criança |
+
+A fala infantil é mais lenta: conte perto de 2 palavras por segundo e deixe espaço para a risada. Uma ideia por frase, e a imagem conta o que a voz não diz.
+
+## Passar de uma cena para outra
+
+Escolha uma por emenda e não misture muitas no mesmo vídeo:
+
+- **Mesmo objeto:** o balão sai por um lado e entra pelo outro.
+- **Mesma forma:** o sol vira a tampa do copinho.
+- **Olhar:** o personagem olha para fora da tela, e a próxima mostra o que ele viu.
+- **Som antes:** ouve-se a chuva e só depois ela aparece.
+
 ## Aniversário (30 s)
 
 | Tempo | Cena | O que se ouve |
