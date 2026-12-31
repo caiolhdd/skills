@@ -10,7 +10,7 @@ const arquivos = (pasta) => readdirSync(pasta, { withFileTypes: true }).flatMap(
 });
 const skills = readdirSync('.').filter((p) => existsSync(join(p, 'SKILL.md')));
 const plugin = JSON.parse(readFileSync('.claude-plugin/plugin.json', 'utf8'));
-const readme = readFileSync('README.md', 'utf8');
+const readmes = ['README.md', 'README.pt-BR.md'].map((nome) => [nome, readFileSync(nome, 'utf8')]);
 
 if (plugin.skills.slice().sort().join() !== skills.map((s) => `./${s}`).sort().join()) erros.push('plugin.json: a lista de skills não bate com as pastas');
 for (const skill of skills) {
@@ -20,7 +20,7 @@ for (const skill of skills) {
   if (nome !== skill) erros.push(`${skill}: o nome no SKILL.md é "${nome}"`);
   if (!descricao || descricao.length > 200) erros.push(`${skill}: descrição com ${descricao.length} caracteres (de 1 a 200)`);
   if (!existsSync(join(skill, 'README.md'))) erros.push(`${skill}: falta o README.md`);
-  if (!readme.includes(`(${skill}/)`)) erros.push(`${skill}: falta na tabela do README.md`);
+  for (const [nome, readme] of readmes) if (!readme.includes(`(${skill}/)`)) erros.push(`${skill}: falta na tabela do ${nome}`);
 }
 
 const PROIBIDO = [[/\bsk_[a-z0-9]{20,}/i, 'parece uma chave de API'], [/\/mnt\/|\/home\/\w/, 'caminho de uma máquina']];

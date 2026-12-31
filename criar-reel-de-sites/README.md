@@ -1,5 +1,7 @@
 # Reel de portfólio
 
+> **In English:** A vertical video of digital projects running on screen, with script, narration and cover. [Main page in English](../README.md)
+
 Mostra seus projetos digitais funcionando na tela, num vídeo vertical com título, câmera, narração e capa.
 
 ![Quadros de um reel com dois sites fictícios](exemplo/previa.gif)
@@ -25,7 +27,7 @@ Mostra seus projetos digitais funcionando na tela, num vídeo vertical com títu
 
 Node 18+, Playwright, ffmpeg e, para a voz, Python 3.9+ e uma chave da ElevenLabs.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

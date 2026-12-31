@@ -1,5 +1,7 @@
 # Carrossel do Instagram
 
+> **In English:** Instagram carousels and stories from real photos. You approve the text first, then one slide, then the rest. [Main page in English](../README.md)
+
 Transforma material real em carrossel ou stories com texto que vende. Você aprova primeiro o texto, depois uma tela, e só então saem as outras.
 
 ![Carrossel de seis telas de uma padaria fictícia](exemplo/previa.jpg)
@@ -38,7 +40,7 @@ Rodei uma vez cada, com o mesmo modelo e as mesmas fotos, sem retoque. O pedido 
 
 Node 18+, Playwright.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

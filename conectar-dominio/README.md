@@ -1,5 +1,7 @@
 # Domínio na Vercel
 
+> **In English:** Connects a domain to a Vercel project and finds out why an address does not open. [Main page in English](../README.md)
+
 Liga um domínio a um projeto na Vercel e descobre por que o endereço não abre.
 
 ## Peça assim
@@ -23,6 +25,6 @@ Liga um domínio a um projeto na Vercel e descobre por que o endereço não abre
 
 Conta na Vercel e acesso ao painel do domínio.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 O passo a passo que o Claude segue está no [SKILL.md](SKILL.md).

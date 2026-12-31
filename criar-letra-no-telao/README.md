@@ -1,5 +1,7 @@
 # Letra de música no telão
 
+> **In English:** A lyrics video for a projector: large text on black, one line at a time, in time with the music. [Main page in English](../README.md)
+
 Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por tela, no tempo da música.
 
 ![Uma tela do vídeo de exemplo](exemplo/previa.gif)
@@ -25,7 +27,7 @@ Faz o vídeo de letra para projetar: fundo preto, letra grande e um verso por te
 
 Node 18+, Playwright e ffmpeg.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

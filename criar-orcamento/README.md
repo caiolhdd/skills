@@ -1,5 +1,7 @@
 # Orçamento e proposta em PDF
 
+> **In English:** Quotes and proposals in PDF. Prices are confirmed first, and code does the maths. [Main page in English](../README.md)
+
 Monta o documento com os valores confirmados antes e as contas feitas por código.
 
 ![Orçamento de um estúdio fictício](exemplo/previa.jpg)
@@ -25,7 +27,7 @@ O cliente fechou? O contrato é com a skill [criar-contrato](../criar-contrato/)
 
 Node 18+, Playwright.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

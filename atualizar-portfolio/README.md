@@ -1,5 +1,7 @@
 # Projeto no portfólio
 
+> **In English:** Adds, updates or removes a project on a portfolio site, using only facts that can be checked and with permission. [Main page in English](../README.md)
+
 Inclui, tira ou atualiza um projeto no seu site, só com o que dá para conferir e com autorização.
 
 ## Peça assim
@@ -22,6 +24,6 @@ Inclui, tira ou atualiza um projeto no seu site, só com o que dá para conferir
 
 O código do seu site e um navegador para as telas.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 O passo a passo que o Claude segue está no [SKILL.md](SKILL.md).

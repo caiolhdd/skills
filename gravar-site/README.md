@@ -1,5 +1,7 @@
 # Tour do site em vídeo
 
+> **In English:** A video tour of a website, with cursor, scrolling, clicks and typing. It rehearses every step before recording. [Main page in English](../README.md)
+
 Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 
 ![Três momentos do tour de uma livraria fictícia](exemplo/previa.gif)
@@ -23,7 +25,7 @@ Grava um site em uso no computador, com cursor, rolagem, cliques e digitação.
 
 Node 18+, Playwright e ffmpeg.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

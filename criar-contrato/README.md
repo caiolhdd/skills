@@ -1,5 +1,7 @@
 # Contrato de prestação de serviço
 
+> **In English:** Service contracts, amendments, terminations and delivery terms in PDF, based on Brazilian law. A draft, not legal advice. [Main page in English](../README.md)
+
 Pergunta o que foi combinado, explica a parte jurídica em linguagem simples e só então monta o contrato em PDF. Também faz termo de entrega, aditivo e distrato.
 
 ![Páginas de um contrato fictício](exemplo/previa.jpg)
@@ -33,7 +35,7 @@ O que foi combinado: partes, valor, parcelas, escopo e prazo. Para o PDF, Node 1
 
 O resultado é um rascunho e não substitui um advogado. Guarde os contratos fora de repositório: eles têm CPF e endereço.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 
