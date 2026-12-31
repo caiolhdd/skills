@@ -116,11 +116,12 @@ function alvosVisiveis() {
     rolar: (p) => rolar(p.px, p.ms ?? 1500),
     topo: async (p) => rolar(-(await pagina.evaluate(() => scrollY)), p.ms ?? 1500),
     mostrar: (p) => irAte(pagina.locator(p.seletor).first()),
-    clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await pagina.waitForTimeout(300); await a.click(); },
-    digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
-    escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); await a.selectOption(p.opcao); },
+    clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: clique em ${p.seletor}`); return; } await pagina.waitForTimeout(300); await a.click(); },
+    digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: digitação em ${p.seletor}`); return; } await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
+    escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: seleção em ${p.seletor}`); return; } await a.selectOption(p.opcao); },
   };
   const falhas = [];
+  const simuladas = [];
   for (const [i, passo] of roteiro.passos.entries()) {
     if (!Object.hasOwn(ACOES, passo.acao)) throw new Error(`Passo ${i + 1}: ação desconhecida "${passo.acao}"`);
     try {
@@ -143,7 +144,8 @@ function alvosVisiveis() {
       '-vf', `scale=640:-2,tile=${colunas}x${Math.ceil(total / colunas)}:padding=8:color=gray`, '-frames:v', '1', '-update', '1', saida]);
     rmSync(pasta, { recursive: true });
     if (falhas.length) throw new Error(`${falhas.length} de ${total} passos com erro:\n${falhas.join('\n')}`);
-    return console.log(`${saida}: ${total} passos, todos certos. Pode gravar.`);
+    if (simuladas.length) console.log(`Ações de interação simuladas (não executadas):\n${simuladas.join('\n')}`);
+    return console.log(`${saida}: ${total} passos validados. Nenhum clique, digitação ou seleção foi executado no ensaio.`);
   }
   const fim = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
