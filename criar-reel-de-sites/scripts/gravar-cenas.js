@@ -22,11 +22,14 @@ const BASE = pathToFileURL(resolve(arquivoDoRoteiro));
 const CENAS = Object.fromEntries(roteiro.cenas.map((c) => [c.id, c.gravacao]));
 
 const suave = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-const cursor = () => {
-  const c = document.createElement('div');
+// Cria o cursor se a página for nova: um clique pode ter aberto outra.
+const cursor = ({ x, y }) => {
+  const c = document.getElementById('cursor-do-reel') ?? document.createElement('div');
+  c.style.transform = `translate(${x - 5}px,${y - 3}px)`;
+  if (c.isConnected) return;
   c.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 12-7 1 4 7-3 1-4-7-5 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
   c.id = 'cursor-do-reel';
-  c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transition:none;animation:none';
+  c.style.cssText = `position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transition:none;animation:none;transform:${c.style.transform}`;
   document.documentElement.append(c);
 };
 
@@ -50,7 +53,6 @@ async function gravar(navegador, id) {
   const topo = (await p.evaluate((s) => (s ? document.querySelector(s).getBoundingClientRect().top + scrollY : 0), cena.ancora ?? null)) + (cena.desloca ?? 0);
   await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), topo);
   await p.waitForTimeout(1200);
-  await p.evaluate(cursor);
   const cdp = await contexto.newCDPSession(p);
   await cdp.send('Animation.enable');
   await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.3 });
@@ -82,13 +84,20 @@ async function gravar(navegador, id) {
           if (permitirCliqueInterno !== true) throw new Error(`${id}: clique em ${seletor} bloqueado. Veja o que ele faz no site e, se só mostra algo, ponha "permitirCliqueInterno": true na ação.`);
           protecao.bloquearEnvios();
           await p.mouse.click(pos.x, pos.y);
+          await p.waitForTimeout(300); // tempo de um link começar a abrir a outra página
+          await p.waitForLoadState('load');
         }
         fila.shift(); destino = null;
       }
     }
     protecao.conferirSite();
     await p.mouse.move(pos.x, pos.y);
-    await p.evaluate(({ x, y }) => { document.getElementById('cursor-do-reel').style.transform = `translate(${x - 5}px,${y - 3}px)`; }, pos);
+    await p.evaluate(cursor, pos).catch(async (erro) => {
+      if (!/context was destroyed|navigation/i.test(erro.message)) throw erro;
+      await p.waitForLoadState('load'); // a página trocou bem neste quadro
+      protecao.conferirSite();
+      await p.evaluate(cursor, pos);
+    });
     await p.clock.runFor(Math.round(1000 / QPS));
     await p.screenshot({ path: join(pasta, `${String(q).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 88 });
   }

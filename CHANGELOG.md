@@ -4,6 +4,7 @@
 
 - **gravar-site**: o ensaio não clica nem digita mais. Com `--ensaio --interagir`, ele clica, mas não sai do site nem envia dados.
 - **criar-reel-de-sites**: clique só com `"permitirCliqueInterno": true` na ação, e a gravação barra envio de dados e saída do site. **Roteiros antigos com clique precisam dessa linha.**
+- **criar-reel-de-sites**: clique em link que abre outra página do site não derruba mais a gravação.
 - Testes que tentam burlar esse bloqueio rodam a cada envio.
 
 ## 1.7.0 (28/12/2026)
