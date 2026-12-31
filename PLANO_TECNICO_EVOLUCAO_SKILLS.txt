@@ -1,0 +1,413 @@
+PLANO TÉCNICO DE EVOLUÇÃO — REPOSITÓRIO SKILLS Projeto: caiolhdd/skills
+Branch de referência: main Versão observada na análise: v1.7.0 Objetivo:
+evoluir o repositório para uma base multiagente, mantendo
+compatibilidade com Claude Code e preparando adaptadores para Codex e
+outros agentes. Estratégia: evolução incremental, com mudanças pequenas,
+testáveis e revisáveis. Prioridade inicial: segurança e confiabilidade
+dos fluxos de navegador.
+
+====================================================================== 1.
+DIRETRIZES DE EXECUÇÃO
+======================================================================
+
+1.  Não reescrever o repositório inteiro.
+2.  Não criar novas skills até estabilizar e padronizar as 11
+    existentes.
+3.  Não introduzir TypeScript, Docker, microsserviços ou dependências
+    pesadas sem uma necessidade comprovada.
+4.  Preservar o comportamento atual das skills, exceto quando uma
+    correção de segurança exigir mudança.
+5.  Manter scripts e regras de negócio compartilhados independentes do
+    agente de IA.
+6.  Criar adaptadores específicos para cada agente, sem duplicar a
+    lógica principal.
+7.  Trabalhar em branch própria. Não fazer commits diretamente na main.
+8.  Antes de cada alteração: inspecionar o código, identificar impacto e
+    definir como testar.
+9.  Depois de cada alteração: executar os testes pertinentes e registrar
+    o resultado.
+10. Não declarar uma correção como concluída sem evidência de teste.
+
+Skills existentes: - atualizar-portfolio - conectar-dominio -
+criar-carrossel - criar-contrato - criar-letra-no-telao -
+criar-narracao - criar-orcamento - criar-reel-de-servico -
+criar-reel-de-sites - criar-video-infantil - gravar-site
+
+======================================================================
+2. FASE 1 — SEGURANÇA E CONFIABILIDADE Prioridade: CRÍTICA
+======================================================================
+
+Objetivo: Impedir que ensaios e gravações automatizadas executem ações
+perigosas ou inesperadas em sites reais.
+
+2.1. Auditar o modo de ensaio de gravar-site
+
+Arquivo prioritário: gravar-site/scripts/gravar-tour.js
+
+Ponto identificado na análise: O modo –ensaio percorre ações como
+clicar, digitar e escolher. Portanto, não deve ser tratado como um
+dry-run seguro sem confirmar o comportamento de cada ação.
+
+Tarefas: [ ] Mapear todas as ações aceitas pelo roteiro. [ ] Separar
+ações somente de leitura das ações que alteram estado. [ ] No modo
+–ensaio, bloquear por padrão clicar, digitar, escolher, enviar
+formulários e qualquer ação que altere dados. [ ] Se uma ação de escrita
+for indispensável ao ensaio, exigir uma opção explícita de autorização.
+[ ] Adicionar uma opção de simulação que registre o que seria executado
+sem interagir com a página. [ ] Exibir no relatório quais ações foram
+simuladas e quais foram bloqueadas. [ ] Garantir que o modo de gravação
+normal mantenha o comportamento esperado, sujeito às proteções
+definidas.
+
+Critério de aceite: Executar um roteiro de teste contendo esperar,
+rolar, clicar, digitar e escolher. No modo de ensaio, nenhuma ação de
+escrita ou clique deve ser executada sem autorização explícita. O
+relatório deve mostrar claramente o que foi simulado ou bloqueado.
+
+2.2. Auditar os cliques em criar-reel-de-sites
+
+Arquivo prioritário: criar-reel-de-sites/scripts/gravar-cenas.js
+
+Ponto identificado na análise: O roteiro pode executar p.mouse.click(…)
+quando a propriedade clicar está habilitada. Há comentário indicando que
+o fluxo apenas navega e não envia formulários ou abre links externos,
+mas essa garantia precisa ser imposta pelo código, não apenas
+documentada.
+
+Tarefas: [ ] Identificar todos os pontos em que o Playwright pode
+clicar, navegar ou preencher campos. [ ] Definir uma política de
+navegação permitida. [ ] Bloquear submissão de formulários por padrão. [
+] Bloquear links externos por padrão, salvo lista de domínios
+autorizados. [ ] Bloquear cliques em controles potencialmente
+destrutivos ou transacionais. [ ] Criar opção explícita para autorizar
+uma interação específica. [ ] Registrar no log a ação bloqueada e o
+motivo. [ ] Atualizar os comentários e a documentação para refletir
+exatamente o comportamento real.
+
+Critério de aceite: Um roteiro de teste não deve conseguir enviar
+formulário, sair do domínio autorizado ou executar uma ação destrutiva
+sem autorização explícita.
+
+2.3. Validar entradas e limites
+
+Aplicar nos scripts que recebem parâmetros de terminal, arquivos JSON,
+roteiros, URLs, nomes de arquivos e valores de usuário.
+
+Tarefas: [ ] Validar a existência e o formato dos arquivos de entrada. [
+] Validar URLs e protocolos permitidos. [ ] Definir limites de tamanho
+para textos, listas e arquivos. [ ] Validar seletores antes de executar
+ações. [ ] Definir timeouts máximos e mensagens de erro úteis. [ ]
+Evitar execução de comandos construídos diretamente com conteúdo não
+confiável. [ ] Tratar caminhos de arquivo para impedir gravação fora dos
+diretórios esperados. [ ] Garantir limpeza de processos temporários em
+caso de erro.
+
+Critério de aceite: Entradas inválidas devem produzir erro claro e
+encerramento controlado, sem travar o processo nem executar comandos
+inesperados.
+
+2.4. Segurança de segredos e dependências
+
+Tarefas: [ ] Adicionar verificação automatizada de segredos ao CI, por
+exemplo Gitleaks. [ ] Verificar se arquivos .env, tokens, chaves
+privadas e credenciais estão ignorados pelo Git. [ ] Criar .env.example
+somente com nomes de variáveis e valores fictícios. [ ] Revisar
+permissões e versões das dependências. [ ] Avaliar dependências sem uso
+e remover somente após confirmar que não são necessárias. [ ] Documentar
+como configurar credenciais localmente.
+
+Critério de aceite: O CI deve falhar quando detectar um segredo real em
+arquivos versionados, com procedimento documentado para tratar falsos
+positivos.
+
+======================================================================
+3. FASE 2 — PADRONIZAÇÃO DAS SKILLS Prioridade: ALTA
+======================================================================
+
+Objetivo: Fazer com que as 11 skills tenham estrutura, documentação e
+experiência de uso consistentes.
+
+3.1. Criar um padrão oficial de SKILL.md
+
+Estrutura recomendada para cada skill:
+
+Nome da skill
+
+Objetivo
+
+O que a skill resolve e qual resultado entrega.
+
+Quando usar
+
+Situações em que o agente deve ativar a skill.
+
+Quando não usar
+
+Limites e situações em que outra ferramenta é mais adequada.
+
+Entradas necessárias
+
+Dados obrigatórios, opcionais e exemplos.
+
+Pré-requisitos
+
+Dependências, credenciais, programas e permissões.
+
+Fluxo de execução
+
+Passos numerados, em ordem.
+
+Aprovações e ações sensíveis
+
+O que exige confirmação explícita do usuário.
+
+Saídas
+
+Arquivos, formatos, locais de gravação e resumo final.
+
+Erros comuns
+
+Causas prováveis e como recuperar.
+
+Exemplos
+
+Exemplos mínimos de uso.
+
+Segurança
+
+Restrições de arquivos, rede, navegador, credenciais e execução.
+
+Tarefas: [ ] Criar um modelo oficial em
+docs/templates/SKILL.template.md. [ ] Comparar as 11 skills com o
+modelo. [ ] Identificar informações ausentes ou contraditórias. [ ]
+Padronizar nomes de parâmetros, mensagens e exemplos. [ ] Garantir que
+cada skill documente dependências e permissões. [ ] Garantir que ações
+externas ou irreversíveis exijam aprovação.
+
+3.2. Criar uma matriz de compatibilidade
+
+Criar docs/COMPATIBILIDADE.md com: - Skill. - Compatibilidade com Claude
+Code. - Compatibilidade com Codex. - Compatibilidade com outros
+agentes. - Dependências externas. - Limitações conhecidas. - Status dos
+testes.
+
+Não marcar compatibilidade como concluída sem executar testes reais no
+agente correspondente.
+
+======================================================================
+4. FASE 3 — NÚCLEO COMPARTILHADO Prioridade: ALTA
+======================================================================
+
+Objetivo: Reduzir duplicação e permitir que diferentes agentes utilizem
+os mesmos scripts e regras.
+
+Antes de mover arquivos: [ ] Mapear funções repetidas nas 11 skills. [ ]
+Identificar dependências entre scripts. [ ] Identificar quais módulos já
+existem em .github/comum/. [ ] Criar testes para funções compartilhadas
+antes de refatorar. [ ] Não mover código apenas por estética.
+
+Componentes compartilhados candidatos:
+
+-   Browser Engine: inicialização do navegador, sessões, timeouts,
+    navegação e políticas de segurança.
+-   PDF/Document Engine: geração, leitura e validação de documentos,
+    quando houver lógica realmente comum.
+-   Audio Engine: integração de narração, validação de áudio e
+    tratamento de arquivos.
+-   Media Engine: operações comuns de vídeo, imagem, FFmpeg e
+    composição.
+-   Validation Engine: validação de entradas, arquivos, URLs e dados.
+-   Approval Engine: padronização de confirmações para operações
+    sensíveis.
+-   Logging Engine: logs consistentes, níveis de severidade e
+    identificação da execução.
+
+Tarefas: [ ] Criar um inventário de funções compartilháveis. [ ]
+Selecionar primeiro uma duplicação simples e de baixo risco. [ ] Extrair
+o componente para a pasta comum existente ou para uma estrutura
+documentada. [ ] Atualizar as skills consumidoras. [ ] Criar testes
+unitários. [ ] Comparar os resultados antes e depois da refatoração. [ ]
+Repetir gradualmente para os demais componentes.
+
+Critério de aceite: A extração não deve mudar a saída funcional das
+skills. Os testes devem demonstrar equivalência para os casos cobertos.
+
+======================================================================
+5. FASE 4 — TESTES E CI Prioridade: ALTA
+======================================================================
+
+Objetivo: Transformar os testes em uma proteção real contra regressões.
+
+5.1. Organizar os níveis de teste
+
+Testes unitários: - Funções de validação. - Formatação de dados. -
+Conversões. - Cálculos. - Regras de negócio sem navegador ou serviços
+externos.
+
+Testes de integração: - Comunicação entre scripts. - Leitura e gravação
+de arquivos. - Integração com Playwright. - Integração com FFmpeg. -
+Geração de documentos e mídias.
+
+Testes comportamentais das skills: - Se o agente pede informações
+obrigatórias. - Se respeita limites e restrições. - Se solicita
+aprovação antes de ações sensíveis. - Se gera os arquivos esperados. -
+Se trata entradas inválidas corretamente.
+
+5.2. Evals
+
+A análise identificou 16 cenários de avaliação. É necessário confirmar
+quais são executados pelo workflow atual.
+
+Tarefas: [ ] Inventariar os 16 cenários existentes. [ ] Identificar
+quais são apenas arquivos de referência e quais são executáveis. [ ]
+Definir um comando único para executar as avaliações. [ ] Criar
+critérios objetivos de aprovação. [ ] Integrar ao GitHub Actions os
+testes que possam rodar de forma determinística. [ ] Separar testes que
+exigem API, credenciais ou agente externo. [ ] Publicar um resumo
+legível dos resultados no CI.
+
+5.3. Pipeline recomendado
+
+Em cada Pull Request: [ ] Validar estrutura e metadados das skills. [ ]
+Executar testes JavaScript. [ ] Executar testes Python, quando
+aplicável. [ ] Executar verificações de segurança. [ ] Executar testes
+de integração disponíveis. [ ] Executar avaliações comportamentais
+automatizáveis. [ ] Gerar resumo do resultado.
+
+Critério de aceite: Uma alteração que quebre validação, testes ou
+segurança deve impedir o merge, salvo exceção documentada e aprovada.
+
+======================================================================
+6. FASE 5 — ARQUITETURA MULTIAGENTE Prioridade: MÉDIA
+======================================================================
+
+Objetivo: Permitir que as skills sejam usadas por diferentes agentes sem
+duplicar scripts e regras de negócio.
+
+Princípio: A lógica principal fica nos scripts e módulos compartilhados.
+Cada agente recebe apenas uma camada de instruções e integração
+compatível com seu formato.
+
+Tarefas: [ ] Mapear o formato atual de instalação e descoberta no Claude
+Code. [ ] Documentar a interface de execução de cada skill. [ ]
+Identificar diferenças de descoberta, parâmetros, permissões e
+ferramentas entre agentes. [ ] Criar adaptadores por agente somente
+quando necessários. [ ] Manter os mesmos scripts centrais sempre que
+possível. [ ] Testar cada adaptador no agente correspondente. [ ]
+Documentar limitações e diferenças.
+
+Estrutura conceitual sugerida, sem obrigação de reorganizar tudo
+imediatamente:
+
+skills/ atualizar-portfolio/ conectar-dominio/ criar-carrossel/
+criar-contrato/ criar-letra-no-telao/ criar-narracao/ criar-orcamento/
+criar-reel-de-servico/ criar-reel-de-sites/ criar-video-infantil/
+gravar-site/
+
+shared/ browser/ validation/ media/ audio/ documents/ logging/ approval/
+
+adapters/ claude-code/ codex/ other-agents/
+
+docs/ architecture/ guides/ templates/
+
+evals/ …
+
+IMPORTANTE: Essa estrutura é uma proposta de destino. Não mover
+diretórios na primeira etapa. Primeiro mapear dependências e preparar
+testes. Preservar caminhos atuais enquanto isso reduzir risco.
+
+======================================================================
+7. FASE 6 — VERSIONAMENTO E RELEASES Prioridade: MÉDIA
+======================================================================
+
+Objetivo: Tornar as mudanças rastreáveis e previsíveis.
+
+Tarefas: [ ] Adotar SemVer: MAJOR.MINOR.PATCH. [ ] Criar CHANGELOG.md. [
+] Criar tags Git para versões estáveis. [ ] Criar GitHub Releases com
+resumo das alterações. [ ] Documentar mudanças incompatíveis. [ ]
+Registrar versões mínimas de Node.js, Python e ferramentas externas. [ ]
+Definir política de suporte e atualização.
+
+Critério de aceite: Toda versão publicada deve ter tag, changelog,
+instruções de atualização e lista de mudanças relevantes.
+
+======================================================================
+8. ORDEM DE EXECUÇÃO RECOMENDADA
+======================================================================
+
+ETAPA 1 — Diagnóstico e proteção 1. Criar branch
+feature/security-hardening. 2. Registrar estado atual dos testes. 3.
+Auditar gravar-tour.js. 4. Auditar gravar-cenas.js. 5. Criar testes
+reproduzindo os riscos. 6. Implementar bloqueios e autorizações
+explícitas. 7. Atualizar documentação. 8. Abrir Pull Request com
+evidências.
+
+ETAPA 2 — Validação 1. Auditar entradas dos scripts. 2. Padronizar
+tratamento de erros. 3. Revisar caminhos de arquivos. 4. Revisar
+comandos externos. 5. Adicionar scanner de segredos. 6. Ajustar CI.
+
+ETAPA 3 — Padrão documental 1. Criar template de SKILL.md. 2. Auditar as
+11 skills. 3. Padronizar as documentações. 4. Criar matriz de
+compatibilidade.
+
+ETAPA 4 — Testes e núcleo comum 1. Inventariar funções repetidas. 2.
+Cobrir funções com testes. 3. Extrair um componente por vez. 4. Integrar
+testes ao CI. 5. Automatizar avaliações comportamentais possíveis.
+
+ETAPA 5 — Multiagente e releases 1. Definir interface comum. 2. Criar
+adaptadores. 3. Validar em cada agente. 4. Adotar SemVer e changelog. 5.
+Publicar versão estável.
+
+======================================================================
+9. PRIMEIRA TAREFA PARA EXECUTAR NO REPOSITÓRIO
+======================================================================
+
+Começar exclusivamente pela FASE 1. Não fazer refatoração estrutural
+nesta primeira entrega.
+
+Passo a passo: 1. Criar uma branch a partir da main atual. 2. Ler
+integralmente: - gravar-site/scripts/gravar-tour.js -
+criar-reel-de-sites/scripts/gravar-cenas.js - os respectivos SKILL.md -
+os testes relacionados, se existirem. 3. Descrever o fluxo de cada ação
+do navegador. 4. Identificar quais ações podem alterar dados ou sair do
+domínio. 5. Criar testes que reproduzam os comportamentos de risco. 6.
+Implementar modo de ensaio realmente seguro. 7. Implementar política de
+cliques e navegação segura no gravador de cenas. 8. Atualizar
+documentação e exemplos. 9. Executar testes e registrar resultados. 10.
+Preparar Pull Request com: - resumo do problema; - arquivos alterados; -
+decisões de segurança; - testes executados; - limitações restantes.
+
+Não alterar outras skills nesta primeira entrega, salvo dependência
+direta e comprovada.
+
+======================================================================
+10. PROMPT PARA EXECUÇÃO COM UM AGENTE DE CÓDIGO
+======================================================================
+
+Você está trabalhando no repositório caiolhdd/skills.
+
+Use este arquivo como plano de execução. Trabalhe de forma incremental e
+segura.
+
+Comece pela seção 9 — PRIMEIRA TAREFA PARA EXECUTAR NO REPOSITÓRIO.
+
+Regras obrigatórias: - Inspecione o código antes de alterar. - Não
+presuma que comentários representam garantias implementadas. - Não faça
+alterações diretamente na main. - Crie uma branch de trabalho. - Não
+reestruture diretórios nesta primeira entrega. - Não implemente
+funcionalidades não relacionadas à segurança dos navegadores. - Crie ou
+atualize testes para reproduzir e validar cada correção. - Preserve
+compatibilidade com o comportamento atual quando não houver risco. -
+Peça confirmação antes de qualquer ação que possa afetar sites, contas,
+dados ou serviços reais. - Não use credenciais reais nos testes. - Não
+exponha tokens, cookies, senhas ou dados sensíveis nos logs. - Execute
+os testes disponíveis e informe claramente os que não puderam ser
+executados. - Não declare sucesso sem evidência. - Ao terminar,
+apresente resumo, arquivos alterados, testes, riscos restantes e
+proposta de Pull Request. - Não faça merge sem autorização explícita.
+
+Primeiro entregue um diagnóstico técnico curto dos dois scripts
+prioritários e um plano de implementação detalhado. Em seguida, execute
+as correções da Fase 1, desde que o ambiente e as permissões permitam.
+
+FIM DO DOCUMENTO

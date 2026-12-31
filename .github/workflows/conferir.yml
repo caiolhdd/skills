@@ -16,3 +16,16 @@ jobs:
       - run: node .github/ferramentas/sincronizar.mjs --conferir
       - run: node .github/ferramentas/conferir.mjs
       - run: python3 -m py_compile .github/comum/narrar.py
+  navegacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-save --no-audit --no-fund playwright-core && npx playwright-core install --with-deps chromium-headless-shell
+      - run: node --test .github/ferramentas/testar-navegacao.mjs
+      - run: node criar-reel-de-sites/scripts/gravar-cenas.js criar-reel-de-sites/exemplo/roteiro.json /tmp/cenas
+      - run: node gravar-site/scripts/gravar-tour.js --ensaio --interagir gravar-site/exemplo/roteiro.json /tmp/passos.jpg

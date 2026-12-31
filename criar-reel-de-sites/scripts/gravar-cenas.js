@@ -1,8 +1,9 @@
 // Grava as cenas dos sites na versão de computador, quadro a quadro.
 // Uso: node gravar-cenas.js <roteiro.json> <pasta-de-saida> [ids...]
 // O relógio da página anda 1/30 s por quadro, por isso o movimento sai liso em máquina lenta.
-// Só navega: nenhum formulário é enviado e nenhum link de fora é aberto.
+// Não sai do site e, a partir do primeiro clique, não envia dados: quem garante é proteger-navegacao.js.
 const { abrirNavegador } = require('./navegador.js');
+const { protegerNavegacao } = require('./proteger-navegacao.js');
 const { mkdirSync, readFileSync, rmSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -15,17 +16,20 @@ if (!saida) throw new Error('Uso: node gravar-cenas.js <roteiro.json> <pasta> [i
 const roteiro = JSON.parse(readFileSync(arquivoDoRoteiro, 'utf8'));
 // Em cada cena do roteiro, "gravacao" diz o que filmar:
 // url; ancora: seletor da seção que abre a cena; desloca: ajuste em px; rola: [quadro inicial, final, px];
-// acoes: [{ quadro, seletor, clicar }], com seletor do Playwright (CSS, "text=Comprar", "role=button[name=...]").
+// acoes: [{ quadro, seletor, clicar, permitirCliqueInterno }], com seletor do Playwright (CSS, "text=Comprar", "role=button[name=...]").
 // Endereço sem https:// é um arquivo ao lado do roteiro.
 const BASE = pathToFileURL(resolve(arquivoDoRoteiro));
 const CENAS = Object.fromEntries(roteiro.cenas.map((c) => [c.id, c.gravacao]));
 
 const suave = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-const cursor = () => {
-  const c = document.createElement('div');
+// Cria o cursor se a página for nova: um clique pode ter aberto outra.
+const cursor = ({ x, y }) => {
+  const c = document.getElementById('cursor-do-reel') ?? document.createElement('div');
+  c.style.transform = `translate(${x - 5}px,${y - 3}px)`;
+  if (c.isConnected) return;
   c.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 12-7 1 4 7-3 1-4-7-5 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
   c.id = 'cursor-do-reel';
-  c.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transition:none;animation:none';
+  c.style.cssText = `position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transition:none;animation:none;transform:${c.style.transform}`;
   document.documentElement.append(c);
 };
 
@@ -34,9 +38,11 @@ async function gravar(navegador, id) {
   const pasta = join(saida, id);
   rmSync(pasta, { recursive: true, force: true });
   mkdirSync(pasta, { recursive: true });
-  const contexto = await navegador.newContext({ viewport: TELA, deviceScaleFactor: 1.5, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+  const contexto = await navegador.newContext({ viewport: TELA, deviceScaleFactor: 1.5, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
   const p = await contexto.newPage();
+  const protecao = await protegerNavegacao(contexto, p);
   await p.goto(new URL(cena.url, BASE).href, { waitUntil: 'load', timeout: 60_000 });
+  protecao.fixarSite();
   await p.waitForTimeout(1500);
   // Desce a página antes para as fotos preguiçosas chegarem.
   if (cena.ancora) {
@@ -47,7 +53,6 @@ async function gravar(navegador, id) {
   const topo = (await p.evaluate((s) => (s ? document.querySelector(s).getBoundingClientRect().top + scrollY : 0), cena.ancora ?? null)) + (cena.desloca ?? 0);
   await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), topo);
   await p.waitForTimeout(1200);
-  await p.evaluate(cursor);
   const cdp = await contexto.newCDPSession(p);
   await cdp.send('Animation.enable');
   await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.3 });
@@ -63,7 +68,7 @@ async function gravar(navegador, id) {
       if (q <= b) await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), topo + px * suave((q - a) / (b - a)));
     }
     if (fila.length) {
-      const { quadro: quando, seletor, clicar } = fila[0];
+      const { quadro: quando, seletor, clicar, permitirCliqueInterno } = fila[0];
       if (q >= quando - 24) {
         if (!destino) {
           const caixa = await p.locator(seletor).first().boundingBox({ timeout: 5000 });
@@ -75,16 +80,29 @@ async function gravar(navegador, id) {
         pos = { x: de.x + (destino.x - de.x) * t, y: de.y + (destino.y - de.y) * t };
       }
       if (q === quando) {
-        if (clicar) await p.mouse.click(pos.x, pos.y);
+        if (clicar) {
+          if (permitirCliqueInterno !== true) throw new Error(`${id}: clique em ${seletor} bloqueado. Veja o que ele faz no site e, se só mostra algo, ponha "permitirCliqueInterno": true na ação.`);
+          protecao.bloquearEnvios();
+          await p.mouse.click(pos.x, pos.y);
+          await p.waitForTimeout(300); // tempo de um link começar a abrir a outra página
+          await p.waitForLoadState('load');
+        }
         fila.shift(); destino = null;
       }
     }
+    protecao.conferirSite();
     await p.mouse.move(pos.x, pos.y);
-    await p.evaluate(({ x, y }) => { document.getElementById('cursor-do-reel').style.transform = `translate(${x - 5}px,${y - 3}px)`; }, pos);
+    await p.evaluate(cursor, pos).catch(async (erro) => {
+      if (!/context was destroyed|navigation/i.test(erro.message)) throw erro;
+      await p.waitForLoadState('load'); // a página trocou bem neste quadro
+      protecao.conferirSite();
+      await p.evaluate(cursor, pos);
+    });
     await p.clock.runFor(Math.round(1000 / QPS));
     await p.screenshot({ path: join(pasta, `${String(q).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 88 });
   }
   await contexto.close();
+  if (protecao.bloqueios.length) console.log(`${id}: bloqueado durante a gravação\n  ${[...new Set(protecao.bloqueios)].join('\n  ')}`);
   console.log(id, 'ok');
 }
 

@@ -93,6 +93,7 @@ O ensaio (`--ensaio`) mostra o que estava visível quando o passo falhou: quase 
 | Sintoma | Causa comum | Solução |
 | --- | --- | --- |
 | Passo com erro de tempo (`Timeout`) | Está dentro de aba ou menu fechado | Clicar para abrir antes |
+| Passo "sem conferir" no ensaio | Depende de um clique, e o ensaio não clica | Rodar com `--ensaio --interagir` |
 | Foto em branco | Carrega só ao rolar | `mostrar` a foto e `esperar` 800 |
 | Animação já terminou | Rodou antes da gravação | Rolar até ela com calma ou recarregar a seção |
 | Clique abriu outra aba | O link tem `target="_blank"` | Mostrar o botão sem clicar |
