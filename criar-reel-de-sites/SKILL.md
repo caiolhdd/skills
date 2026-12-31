@@ -52,7 +52,7 @@ Abra cada projeto e escolha uma coisa que só ele faz. Mande numa tabela: projet
 Os scripts ficam em `scripts/`, na pasta desta skill (`${CLAUDE_SKILL_DIR}`), e precisam de Node, Playwright e ffmpeg. A narração usa Python 3.9 ou mais novo.
 
 1. Copie `exemplo/roteiro.json`. Ali ficam marca, cores, textos, falas, câmera e o que filmar em cada site.
-2. `node scripts/gravar-cenas.js roteiro.json cenas/` grava os sites. Por padrão, cliques ficam bloqueados. Para autorizar um clique, a ação precisa ser um link `<a>` interno, sem formulário, sem `onclick` e sem abrir nova janela, e declarar `permitirCliqueInterno: true`. O script bloqueia navegações para outros domínios e submissões por navegação. Não use links que acionem operações transacionais ou alterem dados.
+2. `node scripts/gravar-cenas.js roteiro.json cenas/` grava os sites. Um clique só acontece com `"permitirCliqueInterno": true` na ação: ponha depois de ver o que o botão faz. A gravação não sai do site e, a partir do primeiro clique, barra envio de dados; o que foi barrado aparece no fim. Isso não cobre pedido GET que muda dados nem WebSocket: nunca clique em concluir compra, apagar ou enviar.
 3. `node scripts/montar.js --quadros 1,5,10 roteiro.json cenas/ quadros.jpg` mostra alguns quadros. Olhe antes de seguir.
 4. `node scripts/montar.js roteiro.json cenas/ previa.mp4` monta a prévia.
 

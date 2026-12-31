@@ -1,8 +1,9 @@
 // Grava as cenas dos sites na versão de computador, quadro a quadro.
 // Uso: node gravar-cenas.js <roteiro.json> <pasta-de-saida> [ids...]
 // O relógio da página anda 1/30 s por quadro, por isso o movimento sai liso em máquina lenta.
-// Só navega: nenhum formulário é enviado e nenhum link de fora é aberto.
+// Não sai do site e, a partir do primeiro clique, não envia dados: quem garante é proteger-navegacao.js.
 const { abrirNavegador } = require('./navegador.js');
+const { protegerNavegacao } = require('./proteger-navegacao.js');
 const { mkdirSync, readFileSync, rmSync } = require('node:fs');
 const { join, resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -15,7 +16,7 @@ if (!saida) throw new Error('Uso: node gravar-cenas.js <roteiro.json> <pasta> [i
 const roteiro = JSON.parse(readFileSync(arquivoDoRoteiro, 'utf8'));
 // Em cada cena do roteiro, "gravacao" diz o que filmar:
 // url; ancora: seletor da seção que abre a cena; desloca: ajuste em px; rola: [quadro inicial, final, px];
-// acoes: [{ quadro, seletor, clicar }], com seletor do Playwright (CSS, "text=Comprar", "role=button[name=...]").
+// acoes: [{ quadro, seletor, clicar, permitirCliqueInterno }], com seletor do Playwright (CSS, "text=Comprar", "role=button[name=...]").
 // Endereço sem https:// é um arquivo ao lado do roteiro.
 const BASE = pathToFileURL(resolve(arquivoDoRoteiro));
 const CENAS = Object.fromEntries(roteiro.cenas.map((c) => [c.id, c.gravacao]));
@@ -34,20 +35,11 @@ async function gravar(navegador, id) {
   const pasta = join(saida, id);
   rmSync(pasta, { recursive: true, force: true });
   mkdirSync(pasta, { recursive: true });
-  const contexto = await navegador.newContext({ viewport: TELA, deviceScaleFactor: 1.5, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
+  const contexto = await navegador.newContext({ viewport: TELA, deviceScaleFactor: 1.5, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block' });
   const p = await contexto.newPage();
+  const protecao = await protegerNavegacao(contexto, p);
   await p.goto(new URL(cena.url, BASE).href, { waitUntil: 'load', timeout: 60_000 });
-  const origemPermitida = new URL(p.url()).origin;
-  // Depois da abertura inicial, impede navegação para outros domínios e submissões por navegação.
-  await p.route('**/*', async (rota) => {
-    const requisicao = rota.request();
-    if (requisicao.isNavigationRequest()) {
-      let destino;
-      try { destino = new URL(requisicao.url()); } catch { return rota.abort(); }
-      if (!['http:', 'https:'].includes(destino.protocol) || destino.origin !== origemPermitida || !['GET', 'HEAD'].includes(requisicao.method())) return rota.abort();
-    }
-    return rota.continue();
-  });
+  protecao.fixarSite();
   await p.waitForTimeout(1500);
   // Desce a página antes para as fotos preguiçosas chegarem.
   if (cena.ancora) {
@@ -87,27 +79,21 @@ async function gravar(navegador, id) {
       }
       if (q === quando) {
         if (clicar) {
-          if (permitirCliqueInterno !== true) throw new Error(`${id}: clique em ${seletor} bloqueado; use permitirCliqueInterno: true somente após revisar o destino.`);
-          const verificacao = await p.locator(seletor).first().evaluate((el) => {
-            if (!(el instanceof HTMLAnchorElement)) return { ok: false, motivo: 'somente links internos <a> são permitidos' };
-            if (el.closest('form')) return { ok: false, motivo: 'link dentro de formulário' };
-            if (el.hasAttribute('onclick') || (el.target && el.target !== '_self')) return { ok: false, motivo: 'link com comportamento adicional ou nova janela' };
-            const url = new URL(el.href, location.href);
-            if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) return { ok: false, motivo: 'destino fora da origem atual' };
-            return { ok: true };
-          });
-          if (!verificacao.ok) throw new Error(`${id}: clique bloqueado em ${seletor}: ${verificacao.motivo}`);
+          if (permitirCliqueInterno !== true) throw new Error(`${id}: clique em ${seletor} bloqueado. Veja o que ele faz no site e, se só mostra algo, ponha "permitirCliqueInterno": true na ação.`);
+          protecao.bloquearEnvios();
           await p.mouse.click(pos.x, pos.y);
         }
         fila.shift(); destino = null;
       }
     }
+    protecao.conferirSite();
     await p.mouse.move(pos.x, pos.y);
     await p.evaluate(({ x, y }) => { document.getElementById('cursor-do-reel').style.transform = `translate(${x - 5}px,${y - 3}px)`; }, pos);
     await p.clock.runFor(Math.round(1000 / QPS));
     await p.screenshot({ path: join(pasta, `${String(q).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 88 });
   }
   await contexto.close();
+  if (protecao.bloqueios.length) console.log(`${id}: bloqueado durante a gravação\n  ${[...new Set(protecao.bloqueios)].join('\n  ')}`);
   console.log(id, 'ok');
 }
 

@@ -65,7 +65,7 @@ O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O
    - `escolher` marca um item de lista: `{ "acao": "escolher", "seletor": "#estado", "opcao": "RJ" }`. `topo` volta ao começo da página.
    - `pausa` é o tempo parado depois do passo, em ms (padrão 900). Dê mais tempo onde há texto para ler.
    - `legenda`, em qualquer passo, escreve uma frase na parte de baixo da tela até o próximo passo com `legenda`. Vazia (`""`), some. Use quando o vídeo vai sem ninguém explicando: até 8 palavras, dizendo o que o visitante ganha, não onde você clicou.
-2. **Ensaie:** `node scripts/gravar-tour.js --ensaio roteiro.json passos.jpg`. Ele passa por tudo depressa, sem gravar, lista **todos** os passos com erro de uma vez, com o que estava visível na hora, e entrega uma foto de cada passo. Corrija até sair "todos certos".
+2. **Ensaie:** `node scripts/gravar-tour.js --ensaio roteiro.json passos.jpg`. Ele passa por tudo depressa, sem gravar, lista **todos** os passos com erro de uma vez, com o que estava visível na hora, e entrega uma foto de cada passo. O ensaio não clica nem digita, então o que só aparece depois de um clique sai como "sem conferir". Para conferir isso também, use `--ensaio --interagir`: ele clica e digita, mas não sai do site e barra envio de dados (não cobre pedido GET que muda dados nem WebSocket). Corrija até sair "todos certos".
 3. Grave: `node scripts/gravar-tour.js roteiro.json saida.mp4`.
 4. Tire quadros e olhe: `ffmpeg -i saida.mp4 -vf "fps=1/3,scale=480:-1,tile=4x4" -frames:v 1 quadros.jpg`. Em vídeo de até 20 s, use `fps=1`.
 
@@ -76,7 +76,7 @@ O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O
 - O cursor e os cliques fazem sentido para quem nunca viu o site.
 - Todo pedido do cliente aparece.
 - Assista uma vez sem parar. Onde você quis pular, corte ou encurte a `pausa`.
-- O modo `--ensaio` valida seletores e posições, mas **não clica, não digita e não seleciona**. Essas ações são apenas listadas como simuladas. A gravação normal executa as ações do roteiro: use somente dados fictícios e ambiente autorizado; não conclua compras nem envie mensagens reais.
+- Os dados digitados são fictícios. A gravação clica de verdade e não tem bloqueio: o roteiro nunca conclui compra real nem envia mensagem.
 - O fim para na ação principal do site ou de volta ao topo.
 
 Pediram um GIF, para e-mail ou README? Só de um trecho curto: `ffmpeg -ss 5 -t 6 -i saida.mp4 -vf "fps=12,scale=800:-1,split[a][b];[a]palettegen[p];[b][p]paletteuse" trecho.gif`.

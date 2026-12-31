@@ -1,7 +1,9 @@
 // Grava um tour de um site no computador, com cursor visível. Uso: node gravar-tour.js roteiro.json saida.mp4
-//   node gravar-tour.js --ensaio roteiro.json passos.jpg   passa por tudo sem gravar: lista todos os passos com erro e mostra uma foto de cada um
+//   node gravar-tour.js --ensaio roteiro.json passos.jpg   passa por tudo sem gravar nem clicar: lista todos os passos com erro e mostra uma foto de cada um
+//   node gravar-tour.js --ensaio --interagir roteiro.json passos.jpg   também clica e digita, sem sair do site nem enviar dados
 // roteiro.json: { "url": "https://...", "tela": { "largura": 1920, "altura": 1080 }, "ocultar": ["#cookies"], "passos": [{ "acao": "...", ... }] }
 const { abrirNavegador } = require('./navegador.js');
+const { protegerNavegacao } = require('./proteger-navegacao.js');
 const { execFileSync } = require('node:child_process');
 const { mkdtempSync, readFileSync, writeFileSync, rmSync } = require('node:fs');
 const { tmpdir } = require('node:os');
@@ -11,8 +13,11 @@ const { pathToFileURL } = require('node:url');
 const QUADROS_POR_SEGUNDO = 30;
 const argumentos = process.argv.slice(2);
 const ensaio = argumentos[0] === '--ensaio' && Boolean(argumentos.shift());
+const interagir = argumentos[0] === '--interagir' && Boolean(argumentos.shift());
+if (interagir && !ensaio) throw new Error('--interagir só vale depois de --ensaio');
+const simular = ensaio && !interagir;
 const [arquivoDoRoteiro, saida] = argumentos;
-if (!arquivoDoRoteiro || !saida) throw new Error('Uso: node gravar-tour.js [--ensaio] roteiro.json saida');
+if (!arquivoDoRoteiro || !saida) throw new Error('Uso: node gravar-tour.js [--ensaio [--interagir]] roteiro.json saida');
 const roteiro = JSON.parse(readFileSync(arquivoDoRoteiro, 'utf8'));
 const { largura = 1440, altura = 900 } = roteiro.tela ?? {};
 // O H.264 só aceita medidas pares.
@@ -64,12 +69,14 @@ function alvosVisiveis() {
 (async () => {
   const pasta = mkdtempSync(join(tmpdir(), 'tour-'));
   const navegador = await abrirNavegador();
-  const contexto = await navegador.newContext({ viewport: TELA, locale: 'pt-BR' });
+  const contexto = await navegador.newContext({ viewport: TELA, locale: 'pt-BR', ...(ensaio && { serviceWorkers: 'block' }) });
   await contexto.addInitScript(cursorNaPagina, CENTRO);
   const pagina = await contexto.newPage();
+  const protecao = ensaio && await protegerNavegacao(contexto, pagina);
   pagina.setDefaultTimeout(ensaio ? 4_000 : 10_000);
   // Endereço sem https:// é um arquivo ao lado do roteiro.
   await pagina.goto(new URL(roteiro.url, pathToFileURL(resolve(arquivoDoRoteiro))).href, { waitUntil: 'load' });
+  if (ensaio) { protecao.fixarSite(); protecao.bloquearEnvios(); }
   // Na página toda e depois de cada navegação: aviso de cookies e balão de conversa costumam chegar atrasados.
   const ocultar = async () => { if (roteiro.ocultar?.length) await pagina.addStyleTag({ content: `${roteiro.ocultar.join(',')}{display:none!important}` }); };
   await ocultar();
@@ -116,22 +123,25 @@ function alvosVisiveis() {
     rolar: (p) => rolar(p.px, p.ms ?? 1500),
     topo: async (p) => rolar(-(await pagina.evaluate(() => scrollY)), p.ms ?? 1500),
     mostrar: (p) => irAte(pagina.locator(p.seletor).first()),
-    clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: clique em ${p.seletor}`); return; } await pagina.waitForTimeout(300); await a.click(); },
-    digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: digitação em ${p.seletor}`); return; } await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
-    escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (ensaio) { simuladas.push(`Passo ${simuladas.length + 1}: seleção em ${p.seletor}`); return; } await a.selectOption(p.opcao); },
+    clicar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (simular) return; await pagina.waitForTimeout(300); await a.click(); },
+    digitar: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (simular) return; await a.click(); await a.pressSequentially(p.texto, { delay: 70 }); },
+    escolher: async (p) => { const a = pagina.locator(p.seletor).first(); await irAte(a); if (simular) return; await a.selectOption(p.opcao); },
   };
   const falhas = [];
   const simuladas = [];
+  const semConferir = []; // depois de um clique simulado, o alvo pode só não ter aparecido ainda
   for (const [i, passo] of roteiro.passos.entries()) {
     if (!Object.hasOwn(ACOES, passo.acao)) throw new Error(`Passo ${i + 1}: ação desconhecida "${passo.acao}"`);
     try {
       if (passo.legenda !== undefined) { legenda = passo.legenda; await legendar(); }
       await ACOES[passo.acao](passo);
+      if (ensaio) protecao.conferirSite();
+      if (simular && ['clicar', 'digitar', 'escolher'].includes(passo.acao)) simuladas.push(`Passo ${i + 1}: ${passo.acao} ${passo.seletor}`);
     } catch (erro) {
       const motivo = `Passo ${i + 1} (${passo.acao} ${passo.seletor ?? ''}): ${erro.message.split('\n')[0]}`;
       if (!ensaio) throw new Error(`${motivo}\nRode com --ensaio para ver todos os passos com erro de uma vez.`);
       const visiveis = await pagina.evaluate(alvosVisiveis).catch(() => []);
-      falhas.push(`${motivo}\n  Visível nessa hora: ${visiveis.join(' | ') || 'nada clicável'}`);
+      (simuladas.length ? semConferir : falhas).push(`${motivo}\n  Visível nessa hora: ${visiveis.join(' | ') || 'nada clicável'}`);
     }
     await pagina.waitForTimeout(ensaio ? 300 : passo.pausa ?? 900);
     if (ensaio) await pagina.screenshot({ path: join(pasta, `p${String(i).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 85 });
@@ -143,9 +153,11 @@ function alvosVisiveis() {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(pasta, 'p%03d.jpg'),
       '-vf', `scale=640:-2,tile=${colunas}x${Math.ceil(total / colunas)}:padding=8:color=gray`, '-frames:v', '1', '-update', '1', saida]);
     rmSync(pasta, { recursive: true });
+    if (simuladas.length) console.log(`Só simulados, sem clicar nem digitar:\n${simuladas.join('\n')}`);
+    if (protecao.bloqueios.length) console.log(`Bloqueado no ensaio:\n${[...new Set(protecao.bloqueios)].join('\n')}`);
+    if (semConferir.length) console.log(`Não deu para conferir, talvez porque dependem de um passo simulado:\n${semConferir.join('\n')}\nPara conferir, rode com --ensaio --interagir.`);
     if (falhas.length) throw new Error(`${falhas.length} de ${total} passos com erro:\n${falhas.join('\n')}`);
-    if (simuladas.length) console.log(`Ações de interação simuladas (não executadas):\n${simuladas.join('\n')}`);
-    return console.log(`${saida}: ${total} passos validados. Nenhum clique, digitação ou seleção foi executado no ensaio.`);
+    return console.log(`${saida}: ${total} passos, ${semConferir.length ? `${semConferir.length} sem conferir` : 'todos certos'}`);
   }
   const fim = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');

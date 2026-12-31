@@ -32,8 +32,8 @@
       "gravacao": {
         "url": "cafe.html",
         "acoes": [
-          {"quadro": 60, "seletor": "#media", "clicar": true},
-          {"quadro": 110, "seletor": "#grossa", "clicar": true}
+          {"quadro": 60, "seletor": "#media", "clicar": true, "permitirCliqueInterno": true},
+          {"quadro": 110, "seletor": "#grossa", "clicar": true, "permitirCliqueInterno": true}
         ]
       }
     }
