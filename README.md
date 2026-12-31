@@ -1,176 +1,91 @@
-# Skills para vender o seu serviço
+# AI skills for people who sell a service
 
-Português · [English](README.en.md)
+[![Checks](https://github.com/caiolhdd/skills/actions/workflows/conferir.yml/badge.svg)](https://github.com/caiolhdd/skills/actions/workflows/conferir.yml)
 
-Onze skills em português para o Claude criar carrossel, reels, narração, vídeos, orçamento e contrato com o material que você já tem. Feitas pelo [Caio](https://github.com/caiolhdd), a partir do que ele usa no dia a dia.
+English · [Português](README.pt-BR.md)
 
-[![Carrossel de uma padaria feito com a skill](criar-carrossel/exemplo/previa.jpg)](criar-carrossel/)
+Eleven skills that help Claude and other AI agents make carousels, videos, quotes and contracts from material you already have. Made by [Caio Gomes](https://www.caio.app.br).
 
-*Cinco fotos e um pedido viraram estas seis telas. A padaria é fictícia.*
+A skill is a folder of instructions and scripts that the agent reads before it starts a job. These tell it what to ask first, when to stop for your approval and what to check before delivering. **They are written in Brazilian Portuguese.** You can ask for the result in another language.
 
-## Comece em 1 minuto
+[![Carousel for a bakery, made with the skill](criar-carrossel/exemplo/previa.jpg)](criar-carrossel/)
 
-Funciona no computador e no celular, sem chave e sem programa para instalar.
+*Five photos and one request became these six slides. The bakery is fictional.*
 
-1. No Claude, ligue a **execução de código** em [Configurações › Capacidades](https://claude.ai/settings/capabilities).
-2. Abra [claude.ai/customize/plugins](https://claude.ai/customize/plugins), toque em **Adicionar › Adicionar marketplace** e digite `caiolhdd/skills`.
-3. Adicione o plugin **skills-do-caio**.
-4. Numa conversa nova, anexe algumas fotos do seu trabalho e peça:
+## Same request, with and without the skill
 
-> Crie um carrossel com estas fotos. Meu negócio é [o quê], falo com [quem] e quero que a pessoa [mande mensagem].
+[![Carousel without the skill on top, with the skill below](criar-carrossel/exemplo/antes-depois.jpg)](criar-carrossel/#o-mesmo-pedido-sem-e-com-a-skill)
 
-As skills ficam na sua conta: você adiciona no navegador e elas aparecem também no app do celular. Usa Claude Code, Codex ou Cursor? Veja [outras formas de instalar](#instalar).
+Same model, same photos, one attempt each. With the skill, the photo fills the slide, the cover says what is for sale and the last slide has one clear call to action. In normal use, the agent also asks for what is missing and shows you the text and one slide before making the rest.
 
-## O mesmo pedido, sem e com a skill
+## Where I used them
 
-[![Carrossel sem a skill em cima e com a skill embaixo](criar-carrossel/exemplo/antes-depois.jpg)](criar-carrossel/#o-mesmo-pedido-sem-e-com-a-skill)
+- **gravar-site** recorded the tour of FUN!, a tour marketplace I'm building. The rehearsal caught a click that didn't work, and showed that the skill gave up on slow pages. I fixed both. [Watch the video](.github/midia/tour-fun.mp4) or [read the script](gravar-site/exemplo/roteiro-fun.json).
+- **criar-orcamento** began as the skill I use for quotes at Mobyze, where I build websites for clients. Its rule about solid colours came from a cover that showed a black block on an iPhone.
 
-Mesmo modelo, mesmas fotos, uma tentativa cada. Com a skill, a foto ocupa a tela, a capa diz o que está à venda e o fim tem um pedido só. [Veja o pedido e a comparação](criar-carrossel/#o-mesmo-pedido-sem-e-com-a-skill).
+## The skills
 
-O maior ganho não aparece na imagem: a skill pergunta o que falta antes de começar e mostra o texto e uma tela para você aprovar. É isso que evita refazer.
-
-## Como pedir melhor
-
-Diga o que quer, mostre exemplos e explique como saber que ficou certo. O guia [como-pedir.md](como-pedir.md) reúne o que o criador do Claude Code, a Anthropic e usuários recomendam, com **um pedido pronto para cada skill**.
-
-## As skills
-
-Cada pasta é uma skill completa, com explicação e, quando há script, um exemplo que roda.
-
-| Skill | Para que serve | Onde funciona melhor |
+| Skill | What it does | Works best on |
 | --- | --- | --- |
-| [**criar-carrossel**](criar-carrossel/) | Carrossel e stories com material real | Celular ou computador |
-| [**criar-reel-de-servico**](criar-reel-de-servico/) | Reel com vídeos e fotos de um trabalho feito | Celular, com vídeos curtos, ou computador |
-| [**criar-reel-de-sites**](criar-reel-de-sites/) | Reel com projetos digitais funcionando na tela | Computador |
-| [**criar-narracao**](criar-narracao/) | Narração em português com a sua conta da ElevenLabs | Computador; no celular, com o áudio feito no site da ElevenLabs |
-| [**gravar-site**](gravar-site/) | Vídeo de um site em uso no computador | Computador |
-| [**criar-video-infantil**](criar-video-infantil/) | Animação com personagens ou retrospectiva com fotos da turma | Computador |
-| [**criar-orcamento**](criar-orcamento/) | Orçamento e proposta em PDF | Celular ou computador |
-| [**criar-contrato**](criar-contrato/) | Contrato, aditivo, distrato e termo de entrega em PDF, e revisão do contrato que você recebeu | Celular ou computador |
+| [**criar-carrossel**](criar-carrossel/) | Instagram carousels and stories from real photos | Phone or computer |
+| [**criar-reel-de-servico**](criar-reel-de-servico/) | Vertical video of a finished job | Phone with short clips, or computer |
+| [**criar-reel-de-sites**](criar-reel-de-sites/) | Vertical video of digital projects running on screen | Computer |
+| [**criar-narracao**](criar-narracao/) | Voice-over in Portuguese with your own ElevenLabs account | Computer; on a phone, with audio made on the ElevenLabs website |
+| [**gravar-site**](gravar-site/) | Video tour of a website in use | Computer |
+| [**criar-video-infantil**](criar-video-infantil/) | Animation with characters, or a class photo retrospective | Computer |
+| [**criar-orcamento**](criar-orcamento/) | Quotes and proposals in PDF | Phone or computer |
+| [**criar-contrato**](criar-contrato/) | Contracts, amendments, terminations and delivery terms in PDF, based on Brazilian law, and review of a contract you received | Phone or computer |
+| [**criar-letra-no-telao**](criar-letra-no-telao/) | Song lyrics for a projector | Phone or computer |
+| [**atualizar-portfolio**](atualizar-portfolio/) | A new project on your portfolio site | Claude Code |
+| [**conectar-dominio**](conectar-dominio/) | Your own domain connected to a Vercel project | Phone or computer |
 
-### Extras
+Samples with sound: [service reel](criar-reel-de-servico/exemplo/video.mp4), [animation](criar-video-infantil/exemplo/video.mp4) and [portfolio reel](criar-reel-de-sites/exemplo/reel.mp4). All the companies in them are fictional.
 
-Saíram de trabalhos meus e podem servir para você.
+## How they work
 
-| Skill | Para que serve | Onde funciona melhor |
-| --- | --- | --- |
-| [**criar-letra-no-telao**](criar-letra-no-telao/) | Letra de música para projetar no telão | Celular ou computador |
-| [**atualizar-portfolio**](atualizar-portfolio/) | Projeto novo no portfólio do seu site | Claude Code |
-| [**conectar-dominio**](conectar-dominio/) | Domínio próprio ligado a um projeto | Celular ou computador |
+1. Questions are numbered, and each one comes with a suggestion.
+2. The text is approved before the visuals.
+3. A still image is approved before anything moves.
+4. One finished item is approved before the whole series.
+5. Nothing is published or sent without a yes for that item.
 
-## Mais exemplos
+Anything that has to be exact runs in code, not in the model. The quote generator calculates totals and instalments. The contract generator stops if a tax ID is invalid, if the instalments don't add up or if a blank was left.
 
-| Reel de serviço | Animação | Reel de portfólio, carrossel e tour |
-| --- | --- | --- |
-| [![Reel de uma padaria](criar-reel-de-servico/exemplo/previa.jpg)](criar-reel-de-servico/exemplo/video.mp4) | [![Nina e o girassol](criar-video-infantil/exemplo/previa.gif)](criar-video-infantil/exemplo/video.mp4) | [![Reel, carrossel e tour](.github/midia/capa.gif)](criar-reel-de-sites/exemplo/reel.mp4) |
-| [Assista com som](criar-reel-de-servico/exemplo/video.mp4) | [Assista com som](criar-video-infantil/exemplo/video.mp4) | [Assista com som](criar-reel-de-sites/exemplo/reel.mp4) |
+## Tests
 
-*Todas as empresas são fictícias.*
+The [evals](evals/) folder has 16 cases, each with a request and the rule for passing: ask for the material first, confirm prices before the PDF, never invent a price, refuse an API key pasted into the chat. I have not published scores yet. To run them in Claude Code, from the repository folder:
 
-## Instalar
+```bash
+claude plugin eval .
+```
 
-O caminho pelo Claude está em [Comece em 1 minuto](#comece-em-1-minuto). Os nomes dos menus podem mudar um pouco conforme a versão do app.
+On every pull request and every push to `main`, GitHub Actions checks the links and the structure of each skill, and scans for API keys.
 
-### Claude Code
+## Install
+
+**Claude, on computer and phone.** Turn on code execution in [Settings › Capabilities](https://claude.ai/settings/capabilities). Then open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), add the marketplace `caiolhdd/skills` and the plugin **skills-do-caio**. It is tied to your account, so the skills also show up in the mobile app.
+
+**Claude Code**
 
 ```bash
 claude plugin marketplace add caiolhdd/skills
 claude plugin install skills-do-caio@caio
 ```
 
-### Codex, Cursor e outros agentes
+**Codex, Cursor and other agents**
 
 ```bash
 npx skills add caiolhdd/skills
 ```
 
-O comando pergunta quais skills e em qual agente instalar.
+The image, video and PDF skills need [Node 18+](https://nodejs.org), Playwright (`npm install -g playwright`), Chrome or Edge, and ffmpeg. Narration also needs [Python 3.9+](https://python.org) and your own key in the `ELEVENLABS_API_KEY` environment variable. No key ships with this repository, and you should never paste yours into a chat.
 
-### Uma skill só
+## More
 
-Copie a pasta dela para `~/.claude/skills/`:
+- [How to ask for better results](como-pedir.md), with a ready-made request for each skill (in Portuguese)
+- [Skills I studied](README.pt-BR.md#skills-que-estudei) to find what mine were missing
+- [Contributing](.github/CONTRIBUTING.md) (in Portuguese) and [issues](https://github.com/caiolhdd/skills/issues)
 
-```bash
-git clone https://github.com/caiolhdd/skills
-mkdir -p ~/.claude/skills
-cp -r skills/criar-carrossel ~/.claude/skills/
-```
+## License
 
-## Preparar o computador
-
-Só para quem usa Claude Code ou outro agente no próprio computador. As skills de imagem, vídeo e PDF usam programas gratuitos. Se faltar algum, o script diz qual é.
-
-| Programa | Para quê | Como instalar |
-| --- | --- | --- |
-| [Node 18+](https://nodejs.org) | Rodar os scripts | Pelo site |
-| Playwright | Gerar telas e PDF | `npm install -g playwright` |
-| Navegador | Usado pelo Playwright | Chrome ou Edge já instalado, ou `npx playwright install chromium` |
-| ffmpeg | Montar vídeo e áudio | macOS: `brew install ffmpeg` · Ubuntu: `sudo apt install ffmpeg` · Windows: `winget install ffmpeg` |
-| [Python 3.9+](https://python.org) | Narração | Pelo site |
-
-## Narração com a ElevenLabs
-
-Cada pessoa usa a própria conta. Nenhuma chave vem neste repositório.
-
-1. Crie uma chave em [elevenlabs.io](https://elevenlabs.io/app/settings/api-keys), com acesso a Text to Speech, Speech to Text e Voices.
-2. Guarde no computador e abra outro terminal:
-
-   ```bash
-   # macOS (zsh)
-   echo 'export ELEVENLABS_API_KEY="sua-chave"' >> ~/.zshrc
-
-   # Windows
-   setx ELEVENLABS_API_KEY "sua-chave"
-   ```
-
-3. Confira pedindo ao Claude: “veja se a minha chave da ElevenLabs está funcionando”.
-
-**No celular**, gere o áudio no site da ElevenLabs e anexe na conversa. A skill entrega o texto pronto para colar e divide o áudio por fala.
-
-Nunca cole a chave numa conversa nem num arquivo que vá para o GitHub.
-
-## O que aprendi pedindo trabalho para a IA
-
-O retrabalho quase sempre começa antes da peça. Por isso, toda skill daqui segue cinco regras:
-
-1. Perguntas numeradas, cada uma com uma sugestão.
-2. Texto aprovado antes do visual.
-3. Imagem parada aprovada antes do movimento.
-4. Um item pronto para validar antes de fazer a série.
-5. Nada é publicado ou enviado sem um ok para aquela peça.
-
-## Testes
-
-A pasta [evals](evals/) tem pedidos reais e o comportamento esperado de cada skill: pedir o material antes de criar, confirmar valores antes do PDF, não inventar preço, recusar uma chave colada na conversa. Para rodar no Claude Code, na pasta do repositório:
-
-```bash
-claude plugin eval .
-```
-
-A cada envio, o GitHub também confere os links, a estrutura das skills e se não entrou nenhuma chave.
-
-## Skills que estudei
-
-Li estas para achar o que faltava nas minhas. As ideias foram reescritas para o Brasil e para quem vende o próprio serviço; nenhum texto foi copiado.
-
-| Assunto | Skills |
-| --- | --- |
-| Carrossel e legenda | [marcolang/instagram-carousel](https://www.skills.sh/marcolang/marketing-skills/instagram-carousel), [coreyhaines31/social](https://www.skills.sh/coreyhaines31/marketingskills/social), [coreyhaines31/copywriting](https://www.skills.sh/coreyhaines31/marketingskills/copywriting) |
-| Reels | [social-media-skills/reels-script](https://www.skills.sh/social-media-skills/skills/reels-script), [charlie947/reels-scripting](https://www.skills.sh/charlie947/social-media-skills/reels-scripting), [coreyhaines31/video](https://www.skills.sh/coreyhaines31/marketingskills/video), [iart-ai/caption-animation](https://www.skills.sh/iart-ai/tiktok-video-skills/caption-animation) |
-| Orçamento | [anthropics/proposal-builder](https://www.skills.sh/anthropics/knowledge-work-plugins/proposal-builder), [jezweb/proposal-writer](https://www.skills.sh/jezweb/claude-skills/proposal-writer), [iart-ai/client-revisions](https://www.skills.sh/iart-ai/freelance-motion-skills/client-revisions) |
-| Contrato | [anthropics/contract-review](https://www.skills.sh/anthropics/knowledge-work-plugins/contract-review), [mohitagw15856/contract-red-flags](https://www.skills.sh/mohitagw15856/pm-claude-skills/contract-red-flags), [alirezarezvani/contract-and-proposal-writer](https://www.skills.sh/alirezarezvani/claude-skills/contract-and-proposal-writer) |
-| Narração | [elevenlabs/text-to-speech](https://www.skills.sh/elevenlabs/skills/text-to-speech), [digitalsamba/elevenlabs](https://www.skills.sh/digitalsamba/agent-video-toolkit/elevenlabs) |
-| Vídeo de site | [affaan-m/ui-demo](https://www.skills.sh/affaan-m/ecc/ui-demo), [vercel-labs/webreel](https://www.skills.sh/vercel-labs/webreel/webreel) |
-| Portfólio | [paramchoudhary/portfolio-case-study-writer](https://www.skills.sh/paramchoudhary/resumeskills/portfolio-case-study-writer), [owl-listener/case-study](https://www.skills.sh/owl-listener/designer-skills/case-study), [jpoindexter/case-study](https://www.skills.sh/jpoindexter/design-case-study-skills/case-study) |
-| Domínio | [vercel/domains](https://www.skills.sh/vercel/vercel-plugin/domains), [guia-matthieu/dns-zonefile-config](https://www.skills.sh/guia-matthieu/clawfu-skills/dns-zonefile-config), [sickn33/dns-management](https://www.skills.sh/sickn33/agentic-awesome-skills/dns-management) |
-| Telão e animação | [iart-ai/kinetic-typography](https://www.skills.sh/iart-ai/kinetic-typography-skills/kinetic-typography), [deenukhan/story-animator](https://www.skills.sh/deenukhan/story-animator/story-animator), [edenfunf/crayon-storybook](https://www.skills.sh/edenfunf/reelmimic/crayon-storybook), [buildwithhanif/claude-animation](https://www.skills.sh/buildwithhanif/claude-animation-skill/claude-animation) |
-
-## Contribuir
-
-Achou um erro ou tem uma ideia? [Abra uma issue](https://github.com/caiolhdd/skills/issues). Para criar uma skill, veja o [guia](.github/CONTRIBUTING.md).
-
-## Licença
-
-[MIT](LICENSE): use, mude e compartilhe. As fontes incluídas (Archivo, Baloo 2, Cinzel, EB Garamond, Montserrat, Playfair Display e Poppins) seguem a [SIL Open Font License](https://openfontlicense.org). As fotos dos exemplos são [CC0](criar-carrossel/exemplo/fotos/CREDITOS.md).
-
-Feito por [Caio](https://github.com/caiolhdd).
+[MIT](LICENSE). Bundled fonts follow the [SIL Open Font License](https://openfontlicense.org). The sample photos are [CC0](criar-carrossel/exemplo/fotos/CREDITOS.md).

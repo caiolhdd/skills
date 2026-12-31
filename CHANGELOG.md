@@ -5,7 +5,7 @@
 - **Cinco checagens antes de criar** em carrossel, reels, orçamento e portfólio: o que a peça vende e para quem, exemplos do ramo, dor de quem compra, público inteiro e tom. Estão em `antes-de-criar.md`, dentro de cada uma dessas skills.
 - **Perfil do negócio**: no fim do trabalho, a skill oferece guardar o que aprendeu, para a próxima peça começar sem perguntas.
 - **`revisar-texto.md`**, em seis skills: o que deixa um texto com cara de IA e o que pôr no lugar.
-- Melhorias a partir da leitura de skills parecidas, [listadas na página inicial](README.md#skills-que-estudei):
+- Melhorias a partir da leitura de skills parecidas, [listadas na página inicial](README.pt-BR.md#skills-que-estudei):
   - **criar-contrato**: roteiro completo para revisar um contrato recebido e duas cláusulas novas, imprevisto e renovação.
   - **criar-orcamento**: como chegar ao preço pelo histórico da pessoa, riscos ditos só a quem vende, formatos de preço, depois do aceite e orçamento perdido.
   - **criar-carrossel**: ligação entre as telas, três estruturas novas e como tirar várias peças de um material longo.

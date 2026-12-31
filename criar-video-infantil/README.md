@@ -1,5 +1,7 @@
 # Vídeo animado infantil
 
+> **In English:** Animation with characters drawn in code, or a retrospective with class photos. [Main page in English](../README.md)
+
 Cria animação com personagens desenhados para festa, escola, igreja ou uma mensagem para uma criança.
 
 ![Nina rega uma semente e nasce um girassol](exemplo/previa.gif)
@@ -26,7 +28,7 @@ Cria animação com personagens desenhados para festa, escola, igreja ou uma men
 
 Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

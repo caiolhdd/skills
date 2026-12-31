@@ -53,6 +53,6 @@ Quando algo voltar, pergunte se vale para o próximo trabalho. Se valer, mude a 
 
 ## Antes de enviar
 
-1. Ponha a pasta em `skills`, no `.claude-plugin/plugin.json`, e na tabela do `README.md`.
+1. Ponha a pasta em `skills`, no `.claude-plugin/plugin.json`, e nas tabelas do `README.md` (inglês) e do `README.pt-BR.md`.
 2. Rode `node .github/ferramentas/conferir.mjs` e `claude plugin validate .`.
 3. Confira que não há chave, nome de cliente, contato nem valor real em lugar nenhum.

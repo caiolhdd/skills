@@ -1,0 +1,10 @@
+{ "url": "https://www.funp.com.br/",
+  "passos": [
+    { "acao": "esperar", "ms": 1200 },
+    { "acao": "mostrar", "seletor": "main a[href^='/passeios/0']", "pausa": 900 },
+    { "acao": "clicar", "seletor": "main a[href^='/passeios/0']", "pausa": 2600 },
+    { "acao": "rolar", "px": 620, "ms": 1600 },
+    { "acao": "esperar", "ms": 1200 },
+    { "acao": "topo" },
+    { "acao": "esperar", "ms": 900 }
+  ] }

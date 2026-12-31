@@ -1,5 +1,7 @@
 # Narração com a ElevenLabs
 
+> **In English:** Voice-over in Brazilian Portuguese with your own ElevenLabs account, split by line, with subtitles. [Main page in English](../README.md)
+
 Grava narração natural em português com a sua conta da ElevenLabs, divide o áudio por fala e confere se os nomes saíram certos.
 
 [Ouça um exemplo](exemplo/narracao-do-reel.mp3), a narração do reel de portfólio.
@@ -25,7 +27,7 @@ Grava narração natural em português com a sua conta da ElevenLabs, divide o �
 
 Python 3.9+, ffmpeg e uma chave da ElevenLabs.
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 

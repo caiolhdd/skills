@@ -1,5 +1,7 @@
 # Reel de serviço
 
+> **In English:** A vertical video of a finished job, such as cleaning or repairs, from real clips and photos. [Main page in English](../README.md)
+
 Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, beleza, conserto.
 
 ![Quatro cenas do reel de uma padaria fictícia](exemplo/previa.jpg)
@@ -26,7 +28,7 @@ Monta um reel com vídeos e fotos reais de um trabalho feito: limpeza, reforma, 
 
 Node 18+, Playwright e ffmpeg. Combina com a skill [criar-narracao](../criar-narracao/).
 
-Para instalar, veja o [guia na página inicial](../README.md#instalar).
+Para instalar, veja o [guia na página inicial](../README.pt-BR.md#instalar).
 
 ## Testar o exemplo
 
