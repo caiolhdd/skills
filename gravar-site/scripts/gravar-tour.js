@@ -68,6 +68,7 @@ function alvosVisiveis() {
   await contexto.addInitScript(cursorNaPagina, CENTRO);
   const pagina = await contexto.newPage();
   pagina.setDefaultTimeout(ensaio ? 4_000 : 10_000);
+  pagina.setDefaultNavigationTimeout(30_000); // site real pode demorar para abrir; o limite curto do ensaio vale só para os passos
   // Endereço sem https:// é um arquivo ao lado do roteiro.
   await pagina.goto(new URL(roteiro.url, pathToFileURL(resolve(arquivoDoRoteiro))).href, { waitUntil: 'load' });
   // Na página toda e depois de cada navegação: aviso de cookies e balão de conversa costumam chegar atrasados.
