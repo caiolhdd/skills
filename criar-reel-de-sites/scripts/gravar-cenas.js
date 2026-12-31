@@ -37,6 +37,17 @@ async function gravar(navegador, id) {
   const contexto = await navegador.newContext({ viewport: TELA, deviceScaleFactor: 1.5, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' });
   const p = await contexto.newPage();
   await p.goto(new URL(cena.url, BASE).href, { waitUntil: 'load', timeout: 60_000 });
+  const origemPermitida = new URL(p.url()).origin;
+  // Depois da abertura inicial, impede navegação para outros domínios e submissões por navegação.
+  await p.route('**/*', async (rota) => {
+    const requisicao = rota.request();
+    if (requisicao.isNavigationRequest()) {
+      let destino;
+      try { destino = new URL(requisicao.url()); } catch { return rota.abort(); }
+      if (!['http:', 'https:'].includes(destino.protocol) || destino.origin !== origemPermitida || !['GET', 'HEAD'].includes(requisicao.method())) return rota.abort();
+    }
+    return rota.continue();
+  });
   await p.waitForTimeout(1500);
   // Desce a página antes para as fotos preguiçosas chegarem.
   if (cena.ancora) {
@@ -63,7 +74,7 @@ async function gravar(navegador, id) {
       if (q <= b) await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), topo + px * suave((q - a) / (b - a)));
     }
     if (fila.length) {
-      const { quadro: quando, seletor, clicar } = fila[0];
+      const { quadro: quando, seletor, clicar, permitirCliqueInterno } = fila[0];
       if (q >= quando - 24) {
         if (!destino) {
           const caixa = await p.locator(seletor).first().boundingBox({ timeout: 5000 });
@@ -75,7 +86,19 @@ async function gravar(navegador, id) {
         pos = { x: de.x + (destino.x - de.x) * t, y: de.y + (destino.y - de.y) * t };
       }
       if (q === quando) {
-        if (clicar) await p.mouse.click(pos.x, pos.y);
+        if (clicar) {
+          if (permitirCliqueInterno !== true) throw new Error(`${id}: clique em ${seletor} bloqueado; use permitirCliqueInterno: true somente após revisar o destino.`);
+          const verificacao = await p.locator(seletor).first().evaluate((el) => {
+            if (!(el instanceof HTMLAnchorElement)) return { ok: false, motivo: 'somente links internos <a> são permitidos' };
+            if (el.closest('form')) return { ok: false, motivo: 'link dentro de formulário' };
+            if (el.hasAttribute('onclick') || (el.target && el.target !== '_self')) return { ok: false, motivo: 'link com comportamento adicional ou nova janela' };
+            const url = new URL(el.href, location.href);
+            if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) return { ok: false, motivo: 'destino fora da origem atual' };
+            return { ok: true };
+          });
+          if (!verificacao.ok) throw new Error(`${id}: clique bloqueado em ${seletor}: ${verificacao.motivo}`);
+          await p.mouse.click(pos.x, pos.y);
+        }
         fila.shift(); destino = null;
       }
     }
