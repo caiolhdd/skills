@@ -76,7 +76,7 @@ O gravador é `scripts/gravar-tour.js` e precisa de Node, Playwright e ffmpeg. O
 - O cursor e os cliques fazem sentido para quem nunca viu o site.
 - Todo pedido do cliente aparece.
 - Assista uma vez sem parar. Onde você quis pular, corte ou encurte a `pausa`.
-- Os dados digitados são fictícios. O ensaio também clica de verdade: vale a mesma regra. O roteiro nunca conclui compra real nem envia mensagem de verdade.
+- O modo `--ensaio` valida seletores e posições, mas **não clica, não digita e não seleciona**. Essas ações são apenas listadas como simuladas. A gravação normal executa as ações do roteiro: use somente dados fictícios e ambiente autorizado; não conclua compras nem envie mensagens reais.
 - O fim para na ação principal do site ou de volta ao topo.
 
 Pediram um GIF, para e-mail ou README? Só de um trecho curto: `ffmpeg -ss 5 -t 6 -i saida.mp4 -vf "fps=12,scale=800:-1,split[a][b];[a]palettegen[p];[b][p]paletteuse" trecho.gif`.
